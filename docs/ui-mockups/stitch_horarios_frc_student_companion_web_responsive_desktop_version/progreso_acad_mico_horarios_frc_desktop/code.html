@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horarios FRC - Progreso Académico</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "surface-bright": "#393939",
+                        "primary-fixed-dim": "#acc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-fixed": "#001a40",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#005cbd",
+                        "on-surface-variant": "#c1c6d6",
+                        "surface-container": "#201f1f",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb867",
+                        "tertiary-fixed-dim": "#acc7ff",
+                        "on-tertiary-fixed-variant": "#2a4676",
+                        "primary-container": "#468fff",
+                        "outline": "#8b919f",
+                        "surface-container-highest": "#353534",
+                        "error-red": "#ffb4ab",
+                        "tertiary-fixed": "#d7e2ff",
+                        "secondary-container": "#845000",
+                        "outline-variant": "#414754",
+                        "on-secondary-fixed": "#2b1700",
+                        "tertiary-container": "#7691c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "primary": "#acc7ff",
+                        "on-primary-fixed-variant": "#004591",
+                        "on-primary-container": "#00285a",
+                        "on-secondary": "#482900",
+                        "surface-variant": "#353534",
+                        "on-tertiary": "#0f2f5e",
+                        "on-secondary-fixed-variant": "#673d00",
+                        "surface-tint": "#acc7ff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001a40",
+                        "on-secondary-container": "#ffcb94",
+                        "on-primary": "#002f67",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "tertiary": "#acc7ff",
+                        "secondary-fixed": "#ffddbb",
+                        "on-tertiary-container": "#052957",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "secondary": "#ffb867"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "max-container": "1440px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Progress Node Specific Styles */
+        .node-aprobada { border-color: #4ade80; background-color: rgba(74, 222, 128, 0.1); }
+        .node-regular { border-color: #facc15; background-color: rgba(250, 204, 21, 0.1); }
+        .node-cursando { border-color: #3D8BFF; background-color: rgba(61, 139, 255, 0.1); }
+        .node-pendiente { border-color: #414754; background-color: #201f1f; }
+        
+        .connection-line {
+            position: absolute;
+            background-color: #414754;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="w-sidebar-width h-screen sticky left-0 top-0 bg-surface dark:bg-surface border-r border-outline-variant dark:border-outline-variant flex flex-col h-full py-6 px-4 z-50">
+<div class="flex items-center gap-3 mb-8 px-4">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small, stylized circular avatar image representing a student profile picture. The image features a modern, clean design with a technical aesthetic, perhaps a stylized abstract human figure or a clean geometric representation of a user, set against a dark background with subtle blue accents. The style should be corporate modern, fitting an academic engineering dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEGQF8hC5TDwtkTh6R9VP_TV17fOy5h9HgQE8Qs_2B1lzcX6th7lL_s81vofOnbhTlAzs1JNO9wQY-bKC8o07CWL8a7BuAzw_wYgDJPpHOGWLkJGcyTrQGAXifSP1v0QSj0DX4M7YTkiX3hSNZ5nisoIUADtFh5bK-FPGcZdimRUA3X3XfGr7EL9DuBypdZGzuQLLpzMMsuRnLSCiHinaP2usddz-m2gDiQFFQE0OXxldDEwHTECIf"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary">Student Dashboard</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineering FRC</p>
+</div>
+</div>
+<ul class="flex-1 space-y-2">
+<li><a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#"><span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span><span class="font-label-lg text-label-lg">Schedule</span></a></li>
+<li><a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#"><span class="material-symbols-outlined" data-icon="book">book</span><span class="font-label-lg text-label-lg">Subjects</span></a></li>
+<li><a class="flex items-center gap-3 bg-primary-container/10 text-primary font-bold px-4 py-3 rounded-lg active:scale-95 transition-transform" href="#"><span class="material-symbols-outlined" data-icon="trending_up" data-weight="fill" style="font-variation-settings: 'FILL' 1;">trending_up</span><span class="font-label-lg text-label-lg">Progress</span></a></li>
+<li><a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#"><span class="material-symbols-outlined" data-icon="share">share</span><span class="font-label-lg text-label-lg">Share</span></a></li>
+<li><a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span><span class="font-label-lg text-label-lg">Profile</span></a></li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopAppBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant flex justify-between items-center px-margin-desktop">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">Horarios FRC</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="h-10 w-64 bg-surface-container rounded border border-outline-variant pl-10 pr-4 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:border-2 transition-all" placeholder="Search subjects..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Canvas Header & Filters -->
+<div class="px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-background z-10">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Plan de Estudios</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ingeniería en Sistemas de Información (Plan 2023)</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-full border border-primary text-primary font-label-lg text-label-lg bg-primary/10 hover:bg-primary/20 transition-colors">Todos</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">Año 1</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">Año 2</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">Año 3</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">Año 4</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">Año 5</button>
+</div>
+</div>
+<!-- Skill Tree Visualizer -->
+<div class="flex-1 overflow-auto px-margin-desktop pb-10 relative scrollbar-hide">
+<!-- Legend -->
+<div class="sticky left-0 top-0 z-20 flex gap-6 mb-8 p-4 bg-surface-container rounded-lg border border-outline-variant inline-flex shadow-lg shadow-black/20">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#4ade80]"></div><span class="font-body-sm text-body-sm text-on-surface">Aprobada</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#facc15]"></div><span class="font-body-sm text-body-sm text-on-surface">Regular</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#3D8BFF]"></div><span class="font-body-sm text-body-sm text-on-surface">Cursando</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#414754]"></div><span class="font-body-sm text-body-sm text-on-surface">Pendiente</span></div>
+</div>
+<!-- Flow Area -->
+<div class="min-w-[1200px] flex gap-12 relative pt-4 pb-12">
+<!-- Year 1 -->
+<div class="flex flex-col gap-6 w-64 z-10">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant border-b border-surface-container-high pb-2 mb-2">AÑO 1</h3>
+<!-- Subject Node: Aprobada -->
+<div class="p-4 rounded-lg border-2 node-aprobada relative group cursor-pointer hover:-translate-y-1 transition-transform bg-surface-container shadow-sm shadow-black/40">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">01</span>
+<span class="material-symbols-outlined text-[#4ade80] text-sm">check_circle</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Análisis Matemático I</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anual • 6 hs</p>
+</div>
+<div class="p-4 rounded-lg border-2 node-aprobada relative group cursor-pointer hover:-translate-y-1 transition-transform bg-surface-container shadow-sm shadow-black/40">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">02</span>
+<span class="material-symbols-outlined text-[#4ade80] text-sm">check_circle</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Álgebra y Geometría Analítica</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anual • 5 hs</p>
+</div>
+<div class="p-4 rounded-lg border-2 node-aprobada relative group cursor-pointer hover:-translate-y-1 transition-transform bg-surface-container shadow-sm shadow-black/40">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">03</span>
+<span class="material-symbols-outlined text-[#4ade80] text-sm">check_circle</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Matemática Discreta</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anual • 3 hs</p>
+</div>
+</div>
+<!-- Year 2 -->
+<div class="flex flex-col gap-6 w-64 z-10">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant border-b border-surface-container-high pb-2 mb-2">AÑO 2</h3>
+<!-- Subject Node: Regular -->
+<div class="p-4 rounded-lg border-2 node-regular relative group cursor-pointer hover:-translate-y-1 transition-transform bg-surface-container shadow-sm shadow-black/40 mt-12">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">11</span>
+<span class="material-symbols-outlined text-[#facc15] text-sm">pending</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Análisis Matemático II</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anual • 5 hs</p>
+</div>
+<!-- Subject Node: Cursando -->
+<div class="p-4 rounded-lg border-2 node-cursando relative group cursor-pointer hover:-translate-y-1 transition-transform bg-surface-container shadow-sm shadow-black/40">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">12</span>
+<span class="material-symbols-outlined text-[#3D8BFF] text-sm">clock_loader_40</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Física I</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anual • 5 hs</p>
+</div>
+</div>
+<!-- Year 3 -->
+<div class="flex flex-col gap-6 w-64 z-10">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant border-b border-surface-container-high pb-2 mb-2">AÑO 3</h3>
+<!-- Subject Node: Pendiente -->
+<div class="p-4 rounded-lg border border-outline-variant node-pendiente relative group cursor-pointer hover:-translate-y-1 transition-transform opacity-70 hover:opacity-100">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">21</span>
+<span class="material-symbols-outlined text-outline text-sm">lock</span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Física II</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anual • 5 hs</p>
+</div>
+</div>
+<!-- Connectors (Simulated with absolute divs for visual effect in standard layout) -->
+<!-- Note: In a real app, these would be drawn via SVG or canvas based on node coordinates -->
+<svg class="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style="min-width: 1200px;">
+<!-- AM1 to AM2 -->
+<path d="M 280 140 C 310 140, 310 200, 340 200" fill="none" stroke="#4ade80" stroke-dasharray="4" stroke-opacity="0.5" stroke-width="2"></path>
+<!-- AGA to AM2 -->
+<path d="M 280 260 C 310 260, 310 200, 340 200" fill="none" stroke="#4ade80" stroke-dasharray="4" stroke-opacity="0.5" stroke-width="2"></path>
+<!-- AM2 to Fis2 -->
+<path d="M 596 200 C 626 200, 626 140, 656 140" fill="none" stroke="#facc15" stroke-dasharray="4" stroke-opacity="0.5" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</main>
+</body></html>

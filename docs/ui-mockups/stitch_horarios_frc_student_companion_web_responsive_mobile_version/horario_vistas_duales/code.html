@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horarios FRC</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+    </style>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#00285a",
+                      "surface-container-lowest": "#0e0e0e",
+                      "inverse-primary": "#005cbd",
+                      "primary-container": "#468fff",
+                      "secondary-fixed": "#ffddba",
+                      "on-secondary-fixed": "#2b1700",
+                      "surface": "#131313",
+                      "on-secondary-fixed-variant": "#673d00",
+                      "on-primary-fixed-variant": "#004591",
+                      "on-primary-fixed": "#001a40",
+                      "surface-container-high": "#2a2a2a",
+                      "primary-fixed-dim": "#acc7ff",
+                      "tertiary": "#c8c6c5",
+                      "on-background": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "outline": "#8b919f",
+                      "surface-tint": "#acc7ff",
+                      "on-error": "#690005",
+                      "on-primary": "#002f67",
+                      "on-tertiary-fixed": "#1b1b1c",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface-container": "#201f1f",
+                      "on-tertiary": "#303030",
+                      "on-tertiary-container": "#2a2a2a",
+                      "surface-dim": "#131313",
+                      "primary-fixed": "#d7e2ff",
+                      "on-surface": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "secondary": "#ffb866",
+                      "inverse-surface": "#e5e2e1",
+                      "on-secondary": "#482900",
+                      "background": "#131313",
+                      "primary": "#acc7ff",
+                      "on-secondary-container": "#3f2300",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-variant": "#353534",
+                      "secondary-fixed-dim": "#ffb866",
+                      "surface-bright": "#393939",
+                      "surface-container-highest": "#353534",
+                      "tertiary-container": "#929090",
+                      "secondary-container": "#cb8011",
+                      "error-container": "#93000a",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-error-container": "#ffdad6",
+                      "on-surface-variant": "#c1c6d6",
+                      "outline-variant": "#414754",
+                      "inverse-on-surface": "#313030"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "gutter": "16px",
+                      "container-max-width": "1200px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<script>
+    function toggleView(view) {
+        const listView = document.getElementById('list-view');
+        const gridView = document.getElementById('grid-view');
+        const btnList = document.getElementById('btn-list');
+        const btnGrid = document.getElementById('btn-grid');
+
+        if (view === 'list') {
+            listView.classList.remove('hidden');
+            gridView.classList.add('hidden');
+            
+            btnList.classList.add('bg-primary', 'text-on-primary');
+            btnList.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            
+            btnGrid.classList.remove('bg-primary', 'text-on-primary');
+            btnGrid.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+        } else {
+            listView.classList.add('hidden');
+            gridView.classList.remove('hidden');
+            
+            btnGrid.classList.add('bg-primary', 'text-on-primary');
+            btnGrid.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            
+            btnList.classList.remove('bg-primary', 'text-on-primary');
+            btnList.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+        }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-lg">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center justify-between px-margin-mobile py-unit w-full h-[64px]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary">menu_book</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary tracking-tight">Horarios FRC</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 transition-transform duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max-width mx-auto">
+<!-- View Toggle -->
+<section class="px-margin-mobile py-4 flex justify-center">
+<div class="flex bg-surface-container-high rounded-full p-1 border border-outline-variant">
+<button class="px-6 py-1.5 rounded-full font-label-caps text-label-caps transition-colors bg-primary text-on-primary" id="btn-list" onclick="toggleView('list')">Lista</button>
+<button class="px-6 py-1.5 rounded-full font-label-caps text-label-caps transition-colors text-on-surface-variant hover:bg-surface-container-high" id="btn-grid" onclick="toggleView('grid')">Grilla</button>
+</div>
+</section>
+<!-- Actions & Tools Section -->
+<section class="px-margin-mobile pb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<!-- Compare Action -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl border border-primary text-primary hover:bg-surface-container-high transition-colors w-full md:w-auto justify-center">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-body-sm text-body-sm font-semibold">Comparar con compañero</span>
+</button>
+</section>
+<!-- List View Container -->
+<div id="list-view">
+<!-- Day Selector (Mobile mostly, acts as filter on desktop) -->
+<section class="px-margin-mobile pb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 snap-x hide-scrollbar" style="scrollbar-width: none;">
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps">LUNES</button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">MARTES</button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">MIÉRCOLES</button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">JUEVES</button>
+<button class="snap-start flex-shrink-0 px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">VIERNES</button>
+</div>
+</section>
+<section class="px-margin-mobile md:px-margin-desktop py-2">
+<!-- Day Header Group: Lunes -->
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 sticky top-[64px] bg-background/90 backdrop-blur-sm py-2 z-10 border-b border-surface-container-high">Lunes</h2>
+<div class="flex flex-col gap-3">
+<!-- Standard Subject Block -->
+<div class="flex w-full min-h-[100px] rounded-xl overflow-hidden bg-surface-container border border-surface-container-high shadow-sm">
+<!-- Color Indicator / Time -->
+<div class="w-20 bg-surface-container-highest flex flex-col justify-center items-center py-2 px-1 border-r border-surface-container-high flex-shrink-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">08:00</span>
+<div class="h-4 w-px bg-outline-variant my-1"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">10:15</span>
+</div>
+<!-- Content -->
+<div class="p-4 flex-1 bg-primary-container/10 flex flex-col justify-center">
+<h3 class="font-body-lg text-body-lg font-bold text-primary mb-1">Análisis Matemático II</h3>
+<div class="flex items-center gap-4 mt-auto">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-caps text-label-caps">AULA 402 - EDIF. CENTRAL</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] uppercase tracking-wider border border-surface-variant">Teórico</span>
+</div>
+</div>
+</div>
+<!-- Subject Block with Manual Correction -->
+<div class="flex w-full min-h-[100px] rounded-xl overflow-hidden bg-surface-container border border-surface-container-high shadow-sm">
+<div class="w-20 bg-surface-container-highest flex flex-col justify-center items-center py-2 px-1 border-r border-surface-container-high flex-shrink-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant">10:30</span>
+<div class="h-4 w-px bg-outline-variant my-1"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12:45</span>
+</div>
+<div class="p-4 flex-1 bg-secondary-container/10 flex flex-col justify-center relative">
+<h3 class="font-body-lg text-body-lg font-bold text-secondary mb-1">Física II</h3>
+<div class="flex items-center gap-4 mt-auto">
+<div class="flex items-center gap-1 text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-caps text-label-caps">LAB 3 - QUÍMICA</span>
+<!-- Correction Indicator -->
+<div class="flex items-center gap-1 ml-1 bg-surface-container px-1.5 py-0.5 rounded-full border border-secondary/30" title="Aula modificada manualmente">
+<span class="material-symbols-outlined text-[14px] text-secondary">edit</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] uppercase tracking-wider border border-surface-variant">Práctico</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Header Group: Martes -->
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 sticky top-[64px] bg-background/90 backdrop-blur-sm py-2 z-10 border-b border-surface-container-high">Martes</h2>
+<div class="flex flex-col gap-3 relative">
+<!-- Timeline background line for overlapping indicator context -->
+<div class="absolute left-10 top-0 bottom-0 w-px bg-surface-variant -z-10 hidden md:block"></div>
+<!-- Overlapping Classes Warning Block 1 -->
+<div class="flex w-full min-h-[100px] rounded-xl overflow-hidden bg-error-container/20 border-l-[4px] border-l-error border-y border-r border-surface-container-high shadow-sm relative">
+<div class="absolute top-2 right-2 text-error animate-pulse" title="Conflicto de horario">
+<span class="material-symbols-outlined icon-fill">warning</span>
+</div>
+<div class="w-20 bg-surface-container-highest flex flex-col justify-center items-center py-2 px-1 border-r border-error/30 flex-shrink-0">
+<span class="font-body-sm text-body-sm text-error">14:00</span>
+<div class="h-4 w-px bg-error/50 my-1"></div>
+<span class="font-body-sm text-body-sm text-error">17:00</span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-center">
+<h3 class="font-body-lg text-body-lg font-bold text-on-error-container mb-1">Sistemas de Representación</h3>
+<div class="flex items-center gap-4 mt-auto">
+<div class="flex items-center gap-1 text-on-error-container/80">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-caps text-label-caps">SALA DE DIBUJO 2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Overlapping Classes Warning Block 2 -->
+<div class="flex w-full min-h-[100px] rounded-xl overflow-hidden bg-error-container/20 border-l-[4px] border-l-error border-y border-r border-surface-container-high shadow-sm relative ml-0 md:ml-4 mt-[-8px] md:mt-0 z-10">
+<div class="absolute top-2 right-2 text-error" title="Conflicto de horario">
+<span class="material-symbols-outlined icon-fill">warning</span>
+</div>
+<div class="w-20 bg-surface-container-highest flex flex-col justify-center items-center py-2 px-1 border-r border-error/30 flex-shrink-0">
+<span class="font-body-sm text-body-sm text-error">15:00</span>
+<div class="h-4 w-px bg-error/50 my-1"></div>
+<span class="font-body-sm text-body-sm text-error">18:00</span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-center">
+<h3 class="font-body-lg text-body-lg font-bold text-on-error-container mb-1">Inglés Técnico I</h3>
+<div class="flex items-center gap-4 mt-auto">
+<div class="flex items-center gap-1 text-on-error-container/80">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-label-caps text-label-caps">AULA 101 - ANEXO</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Grid View Container -->
+<div class="hidden px-margin-mobile md:px-margin-desktop py-2 overflow-x-auto w-full" id="grid-view">
+<div class="min-w-[800px] bg-surface-container rounded-xl border border-surface-container-high p-4 flex gap-4">
+<!-- Time Column -->
+<div class="flex flex-col gap-4 w-16 flex-shrink-0 mt-8">
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">08:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">09:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">10:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">11:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">12:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">13:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">14:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">15:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">16:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">17:00</div>
+<div class="h-20 flex items-center justify-end pr-2 font-body-sm text-on-surface-variant">18:00</div>
+</div>
+<!-- Days Columns -->
+<div class="flex flex-1 gap-2 relative border-l border-surface-container-high pl-2">
+<!-- Grid Lines -->
+<div class="absolute inset-0 z-0 pointer-events-none flex flex-col">
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+<div class="h-20 border-b border-surface-variant/30"></div>
+</div>
+<!-- Lunes -->
+<div class="flex-1 min-w-[120px] relative z-10">
+<h3 class="font-label-caps text-on-surface-variant text-center mb-2">LUNES</h3>
+<!-- Class Card (08:00 - 10:15) -->
+<div class="absolute top-[0px] w-full bg-primary-container/20 border border-primary/30 rounded-lg p-2 h-[180px] shadow-sm flex flex-col">
+<h4 class="font-body-sm font-bold text-primary leading-tight">Análisis Matemático II</h4>
+<div class="mt-auto flex flex-col gap-1">
+<span class="text-[10px] text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">location_on</span> 402 - CENTRAL</span>
+<span class="text-[10px] text-primary bg-primary/10 rounded px-1 w-fit">08:00 - 10:15</span>
+</div>
+</div>
+<!-- Class Card (10:30 - 12:45) -->
+<div class="absolute top-[200px] w-full bg-secondary-container/20 border border-secondary/30 rounded-lg p-2 h-[180px] shadow-sm flex flex-col">
+<h4 class="font-body-sm font-bold text-secondary leading-tight">Física II</h4>
+<div class="absolute top-1 right-1 text-secondary" title="Aula editada"><span class="material-symbols-outlined text-[12px]">edit</span></div>
+<div class="mt-auto flex flex-col gap-1">
+<span class="text-[10px] text-secondary-fixed-dim flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">location_on</span> LAB 3</span>
+<span class="text-[10px] text-secondary bg-secondary/10 rounded px-1 w-fit">10:30 - 12:45</span>
+</div>
+</div>
+</div>
+<!-- Martes -->
+<div class="flex-1 min-w-[120px] relative z-10">
+<h3 class="font-label-caps text-on-surface-variant text-center mb-2">MARTES</h3>
+<!-- Conflict Cards (14:00 - 17:00 and 15:00 - 18:00) -->
+<div class="absolute top-[480px] w-11/12 bg-error-container/30 border border-error/50 rounded-lg p-2 h-[240px] shadow-sm flex flex-col z-20 backdrop-blur-md">
+<div class="absolute top-1 right-1 text-error"><span class="material-symbols-outlined text-[14px]">warning</span></div>
+<h4 class="font-body-sm font-bold text-error leading-tight">Sistemas de Rep...</h4>
+<div class="mt-auto flex flex-col gap-1">
+<span class="text-[10px] text-error/80 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">location_on</span> DIBUJO 2</span>
+<span class="text-[10px] text-error bg-error/10 rounded px-1 w-fit">14:00 - 17:00</span>
+</div>
+</div>
+<div class="absolute top-[560px] w-11/12 right-0 bg-error-container/50 border border-error/70 rounded-lg p-2 h-[240px] shadow-lg flex flex-col z-30 backdrop-blur-md">
+<div class="absolute top-1 right-1 text-error"><span class="material-symbols-outlined text-[14px]">warning</span></div>
+<h4 class="font-body-sm font-bold text-error leading-tight">Inglés Técnico I</h4>
+<div class="mt-auto flex flex-col gap-1">
+<span class="text-[10px] text-error/80 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">location_on</span> 101 - ANEXO</span>
+<span class="text-[10px] text-error bg-error/20 rounded px-1 w-fit">15:00 - 18:00</span>
+</div>
+</div>
+</div>
+<!-- Miércoles -->
+<div class="flex-1 min-w-[120px] relative z-10">
+<h3 class="font-label-caps text-on-surface-variant text-center mb-2">MIÉ</h3>
+</div>
+<!-- Jueves -->
+<div class="flex-1 min-w-[120px] relative z-10">
+<h3 class="font-label-caps text-on-surface-variant text-center mb-2">JUE</h3>
+</div>
+<!-- Viernes -->
+<div class="flex-1 min-w-[120px] relative z-10">
+<h3 class="font-label-caps text-on-surface-variant text-center mb-2">VIE</h3>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant dark:border-outline-variant shadow-lg flex justify-around items-center px-margin-mobile py-2 bg-surface-container-low dark:bg-surface-container-low md:hidden">
+<!-- Active Tab: Horario -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined icon-fill">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Horario</span>
+</a>
+<!-- Inactive Tab: Materias -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 px-4 py-1" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-caps text-label-caps mt-1">Materias</span>
+</a>
+<!-- Inactive Tab: Mapa -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 px-4 py-1" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps mt-1">Mapa</span>
+</a>
+<!-- Inactive Tab: Perfil -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 px-4 py-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Perfil</span>
+</a>
+</nav>
+<!-- Desktop SideNav Placeholder (Hidden on mobile) -->
+<nav class="hidden md:flex fixed left-0 top-[64px] bottom-0 w-[240px] border-r border-outline-variant bg-surface-container-low flex-col py-4 px-2">
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 mb-2 transition-colors" href="#">
+<span class="material-symbols-outlined icon-fill">calendar_month</span>
+<span class="font-body-sm text-body-sm font-semibold">Horario</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mb-2 transition-colors" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-body-sm text-body-sm font-semibold">Materias</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mb-2 transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-sm text-body-sm font-semibold">Mapa</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-sm text-body-sm font-semibold">Perfil</span>
+</a>
+</div>
+</nav>
+<!-- Adjust main container margin for desktop side nav -->
+<style>
+        @media (min-width: 768px) {
+            main {
+                margin-left: 240px;
+                padding-bottom: 32px; /* Remove bottom bar padding on desktop */
+            }
+        }
+    </style>
+</body></html>

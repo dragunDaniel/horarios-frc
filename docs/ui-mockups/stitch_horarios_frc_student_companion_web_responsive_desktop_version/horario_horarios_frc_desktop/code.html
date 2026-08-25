@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horarios FRC - Desktop Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "surface-bright": "#393939",
+                        "primary-fixed-dim": "#acc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-fixed": "#001a40",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#005cbd",
+                        "on-surface-variant": "#c1c6d6",
+                        "surface-container": "#201f1f",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb867",
+                        "tertiary-fixed-dim": "#acc7ff",
+                        "on-tertiary-fixed-variant": "#2a4676",
+                        "primary-container": "#468fff",
+                        "outline": "#8b919f",
+                        "surface-container-highest": "#353534",
+                        "error-red": "#ffb4ab",
+                        "tertiary-fixed": "#d7e2ff",
+                        "secondary-container": "#845000",
+                        "outline-variant": "#414754",
+                        "on-secondary-fixed": "#2b1700",
+                        "tertiary-container": "#7691c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "primary": "#acc7ff",
+                        "on-primary-fixed-variant": "#004591",
+                        "on-primary-container": "#00285a",
+                        "on-secondary": "#482900",
+                        "surface-variant": "#353534",
+                        "on-tertiary": "#0f2f5e",
+                        "on-secondary-fixed-variant": "#673d00",
+                        "surface-tint": "#acc7ff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001a40",
+                        "on-secondary-container": "#ffcb94",
+                        "on-primary": "#002f67",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "tertiary": "#acc7ff",
+                        "secondary-fixed": "#ffddbb",
+                        "on-tertiary-container": "#052957",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "secondary": "#ffb867"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "max-container": "1440px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary font-body-md text-body-md font-label-lg text-label-lg w-sidebar-width h-screen sticky left-0 top-0 border-r border-outline-variant dark:border-outline-variant flex flex-col h-full py-6 px-4">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0">
+<img alt="Student Portrait" class="w-full h-full object-cover" data-alt="A highly detailed close-up professional portrait of a young engineering student with short hair, wearing a dark gray technical jacket, standing in front of a subtly glowing server rack. High-contrast lighting emphasizes the technical, focused mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOJ1jFsZkGBWyraQZ5bvrbRQ9vYIpbCAwUA1I59wDsYBCpA6Dh_LwucCjmUVEm8vZEofjVIOmIonLGTIVww19Mlcpg4CvptfB6lWOokqwFhwnluBfAjJcqBajFuxPQYPb3-drYVtk4Zh3yLzEfmOQHDt8mwX7C4w3ZgfTgOuMLgPdmv8zwwisk1WSORC6n6yievKe2Sn7ARVD3osOJMEAFOwi453T4JdRldkkThuPIO5WpNU9M5A3k"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary truncate">Student Dashboard</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Engineering FRC</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 bg-primary-container/10 text-primary font-bold px-4 py-3 rounded-lg active:scale-95 transition-transform hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                Schedule
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+                Subjects
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+                Progress
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                Share
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profile
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-headline-sm text-headline-sm h-16 w-full sticky top-0 z-40 border-b border-outline-variant dark:border-outline-variant flex justify-between items-center px-margin-desktop w-full">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Horarios FRC</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<select class="bg-surface-container border border-outline-variant text-on-surface text-sm rounded-lg focus:ring-primary focus:border-primary block p-2 h-[40px]">
+<option>Semestre 1 - 2024</option>
+<option>Semestre 2 - 2024</option>
+</select>
+<select class="bg-surface-container border border-outline-variant text-on-surface text-sm rounded-lg focus:ring-primary focus:border-primary block p-2 h-[40px]">
+<option>Ingeniería en Sistemas</option>
+<option>Ingeniería Electrónica</option>
+</select>
+</div>
+<div class="flex items-center gap-2 border-l border-outline-variant pl-6">
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin-desktop overflow-y-auto">
+<!-- Controls Row -->
+<div class="flex justify-between items-center mb-6">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-1">Schedule</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your weekly classes and labs.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high rounded-lg p-1 border border-outline-variant">
+<button class="bg-primary/20 text-primary font-label-lg text-label-lg px-4 py-2 rounded-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">grid_view</span> Grilla
+                    </button>
+<button class="text-on-surface-variant hover:bg-surface-container font-label-lg text-label-lg px-4 py-2 rounded-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">list</span> Lista
+                    </button>
+</div>
+</div>
+<!-- Schedule Grid -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-lg shadow-black/20">
+<div class="grid grid-cols-6 border-b border-outline-variant bg-surface-container-high">
+<div class="p-4 border-r border-outline-variant text-center font-label-caps text-label-caps text-on-surface-variant">Time</div>
+<div class="p-4 border-r border-outline-variant text-center font-label-lg text-label-lg text-on-surface">Lunes</div>
+<div class="p-4 border-r border-outline-variant text-center font-label-lg text-label-lg text-on-surface">Martes</div>
+<div class="p-4 border-r border-outline-variant text-center font-label-lg text-label-lg text-on-surface">Miércoles</div>
+<div class="p-4 border-r border-outline-variant text-center font-label-lg text-label-lg text-on-surface">Jueves</div>
+<div class="p-4 text-center font-label-lg text-label-lg text-on-surface">Viernes</div>
+</div>
+<div class="relative grid grid-cols-6" style="height: 600px;">
+<!-- Time Column -->
+<div class="border-r border-outline-variant bg-surface-container-lowest flex flex-col justify-between py-4 text-center font-label-caps text-label-caps text-on-surface-variant opacity-70">
+<span>08:00</span>
+<span>10:00</span>
+<span>12:00</span>
+<span>14:00</span>
+<span>16:00</span>
+<span>18:00</span>
+<span>20:00</span>
+<span>22:00</span>
+</div>
+<!-- Days Columns (Background Grid) -->
+<div class="border-r border-outline-variant relative"></div>
+<div class="border-r border-outline-variant relative"></div>
+<div class="border-r border-outline-variant relative"></div>
+<div class="border-r border-outline-variant relative"></div>
+<div class="relative"></div>
+<!-- Classes (Absolute positioned based on time. Rough approximation for demo) -->
+<!-- Lunes -->
+<div class="absolute left-[16.66%] top-[10%] w-[16.66%] h-[20%] p-1">
+<div class="bg-[#1C2C40] border-l-4 border-primary h-full rounded-md p-3 flex flex-col justify-between hover:bg-[#253951] transition-colors cursor-pointer group">
+<div>
+<h3 class="font-label-lg text-label-lg text-primary-fixed mb-1 group-hover:text-white transition-colors">Análisis Mat. II</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim line-clamp-1">Aula 402 - Teorico</p>
+</div>
+<span class="inline-flex items-center rounded-full bg-primary/20 px-2 py-1 text-xs font-medium text-primary ring-1 ring-inset ring-primary/20 w-fit">In-Person</span>
+</div>
+</div>
+<!-- Martes -->
+<div class="absolute left-[33.32%] top-[30%] w-[16.66%] h-[25%] p-1">
+<div class="bg-[#2D2214] border-l-4 border-secondary h-full rounded-md p-3 flex flex-col justify-between hover:bg-[#3D2E1A] transition-colors cursor-pointer group">
+<div>
+<h3 class="font-label-lg text-label-lg text-secondary-fixed mb-1 group-hover:text-white transition-colors">Sis. y Org.</h3>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim line-clamp-1">Lab 2 - Practico</p>
+</div>
+<span class="inline-flex items-center rounded-full bg-secondary/20 px-2 py-1 text-xs font-medium text-secondary ring-1 ring-inset ring-secondary/20 w-fit">Virtual</span>
+</div>
+</div>
+<!-- Miercoles -->
+<div class="absolute left-[49.98%] top-[15%] w-[16.66%] h-[15%] p-1">
+<div class="bg-[#2A1D2B] border-l-4 border-tertiary h-full rounded-md p-3 flex flex-col justify-between hover:bg-[#3A283B] transition-colors cursor-pointer group">
+<div>
+<h3 class="font-label-lg text-label-lg text-tertiary-fixed mb-1 group-hover:text-white transition-colors">Física I</h3>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim line-clamp-1">Aula Magna</p>
+</div>
+</div>
+</div>
+<!-- Jueves -->
+<div class="absolute left-[66.64%] top-[50%] w-[16.66%] h-[20%] p-1">
+<div class="bg-[#1C2C40] border-l-4 border-primary h-full rounded-md p-3 flex flex-col justify-between hover:bg-[#253951] transition-colors cursor-pointer group">
+<div>
+<h3 class="font-label-lg text-label-lg text-primary-fixed mb-1 group-hover:text-white transition-colors">Álgebra</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim line-clamp-1">Aula 105</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="mt-8 flex gap-6 items-center bg-surface-container-low p-4 rounded-lg border border-outline-variant w-fit">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ciencias Básicas</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Especialidad</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Electiva</span>
+</div>
+</div>
+</main>
+</div>
+</body></html>

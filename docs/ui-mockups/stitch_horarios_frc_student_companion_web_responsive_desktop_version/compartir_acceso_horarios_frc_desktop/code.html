@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Share Access - Horarios FRC</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "surface-bright": "#393939",
+                        "primary-fixed-dim": "#acc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-fixed": "#001a40",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#005cbd",
+                        "on-surface-variant": "#c1c6d6",
+                        "surface-container": "#201f1f",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb867",
+                        "tertiary-fixed-dim": "#acc7ff",
+                        "on-tertiary-fixed-variant": "#2a4676",
+                        "primary-container": "#468fff",
+                        "outline": "#8b919f",
+                        "surface-container-highest": "#353534",
+                        "error-red": "#ffb4ab",
+                        "tertiary-fixed": "#d7e2ff",
+                        "secondary-container": "#845000",
+                        "outline-variant": "#414754",
+                        "on-secondary-fixed": "#2b1700",
+                        "tertiary-container": "#7691c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "primary": "#acc7ff",
+                        "on-primary-fixed-variant": "#004591",
+                        "on-primary-container": "#00285a",
+                        "on-secondary": "#482900",
+                        "surface-variant": "#353534",
+                        "on-tertiary": "#0f2f5e",
+                        "on-secondary-fixed-variant": "#673d00",
+                        "surface-tint": "#acc7ff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed": "#001a40",
+                        "on-secondary-container": "#ffcb94",
+                        "on-primary": "#002f67",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "tertiary": "#acc7ff",
+                        "secondary-fixed": "#ffddbb",
+                        "on-tertiary-container": "#052957",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "secondary": "#ffb867"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "max-container": "1440px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen sticky left-0 top-0 border-r border-outline-variant dark:border-outline-variant bg-surface dark:bg-surface flex flex-col h-full py-6 px-4">
+<div class="mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary mb-1">Student Dashboard</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineering FRC</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2 font-body-md text-body-md font-label-lg text-label-lg">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Schedule
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+                Subjects
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+                Progress
+            </a>
+<a class="flex items-center gap-3 bg-primary-container/10 text-primary font-bold px-4 py-3 rounded-lg active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="share" style="font-variation-settings: 'FILL' 1;">share</span>
+                Share
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform rounded-lg mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profile
+            </a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="h-16 w-full sticky top-0 z-40 border-b border-outline-variant dark:border-outline-variant bg-surface dark:bg-surface flex justify-between items-center px-margin-desktop w-full">
+<div class="flex items-center">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Horarios FRC</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container border border-outline-variant rounded-full pl-10 pr-4 py-2 text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 cursor-pointer transition-opacity active:opacity-70">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant cursor-pointer ml-2">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an engineering student in high-key lighting, modern dark academic aesthetic, minimal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6-CJXnev7Qsa3pjfoZiGimX2Y5u5ySidtbksFY0fJjewLKWu1hgfTpofrVty1gbIpo5kVFQkayDFNzLxzInT30DhFrmSvDpFine27VwDrS9WrIBCyX4fD0O7mfsERKNTbLTyKkavRkjPJywmR6ywAbqMF0Q8oXnYyt3E9D3NULC1dh1Z8E8KNsKJwna2D8rmYDo0HPjU_sxivfm8ZDz0DXsih_3sjI-I22tOsE4f05vw6rzIJX97h"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop max-w-max-container mx-auto w-full grid grid-cols-12 gap-gutter h-full">
+<!-- Left Column: QR Code -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-8 flex flex-col items-center text-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Your Access Code</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Scan to share your configured schedule and progress.</p>
+<div class="bg-white p-4 rounded-xl mb-6 relative group overflow-hidden">
+<img alt="QR Code" class="w-64 h-64 object-cover rounded-lg border border-gray-200" src="https://lh3.googleusercontent.com/aida/AEtjO1WQHrafWUYzoXk53KELW3o91VHyoSYLcnXAShXzTrVC5zNk7wQPEQySCUTiROAHJtsT3k8qewr66YLp_5gas4bdN4EFvHf4iYBEbY4ZkzgFOCPIKrJijY1EjFS6z0jlWJM-TcKibV7N3Kumxwr-DpRKNbgojTzOhofLOHO6tK0h0UNI0SAx0N7pUJ9ATUd09CPz0gSGgF2JfNBKTJtJUA-bTxD-IY50KMN33ZjSImK0nYLyxbXgRZYk4A"/>
+<div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-xl cursor-pointer backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl">refresh</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">timer</span>
+<span class="font-label-caps text-label-caps">EXPIRES IN 14:59</span>
+</div>
+<button class="w-full bg-[#3D8BFF] hover:bg-[#3D8BFF]/90 text-white font-label-lg text-label-lg py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">qr_code_scanner</span>
+                        Scan Classmate's QR
+                    </button>
+</div>
+</div>
+<!-- Right Column: Settings & Access List -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-6">
+<!-- Privacy Toggles -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Sharing Preferences</h3>
+<div class="space-y-4">
+<label class="flex items-center justify-between cursor-pointer group p-4 border border-outline-variant/50 rounded-lg hover:border-primary/50 transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Share my schedule</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Allow trusted classmates to see your current classes.</span>
+</div>
+<div class="relative inline-block w-12 h-6 rounded-full bg-primary transition-colors">
+<div class="absolute left-1 top-1 w-4 h-4 rounded-full bg-white transition-transform translate-x-6"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer group p-4 border border-outline-variant/50 rounded-lg hover:border-primary/50 transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Share my academic progress</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Include grades and credit completion status.</span>
+</div>
+<div class="relative inline-block w-12 h-6 rounded-full bg-surface-container-highest border border-outline-variant transition-colors">
+<div class="absolute left-1 top-1 w-4 h-4 rounded-full bg-outline-variant transition-transform"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- Access List -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex-1 flex flex-col">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Compañeros con acceso</h3>
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full">3 ACTIVE</span>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- List Item 1 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/50 hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-bright overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="A male engineering student looking focused, side lighting, dark mode aesthetic, high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6ekTV4WjruuoB9GtYWqRaIxp0EFypoKxJ_JM5EBa2GApkUJdO9X-6cJuXV0Xfea1EPemXKLic7wgOSC_sGflor2QyFNQMJHiiPI4xwD8S3mlHLjBMhl0acFATJlAE_5padthHhXb_A4Q-WfBytT9vmfnI8VdytpP-KL7C3CES-77fAZv21jmQLtsdXYEs1ty_uz34lxd-xG5aE4Rq50LDH7nL6oL6lk3HvoL6Zsy0yqN_w8Y57Brl"/>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface font-semibold">Carlos Mendoza</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Full Access • Added 2d ago</p>
+</div>
+</div>
+<button class="text-error font-label-lg text-label-lg px-4 py-2 rounded border border-error/30 hover:bg-error/10 transition-colors">
+                                Revocar
+                            </button>
+</div>
+<!-- List Item 2 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/50 hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-bright overflow-hidden flex items-center justify-center text-primary font-bold">
+                                    AM
+                                </div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface font-semibold">Ana Martinez</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Schedule Only • Added 1w ago</p>
+</div>
+</div>
+<button class="text-error font-label-lg text-label-lg px-4 py-2 rounded border border-error/30 hover:bg-error/10 transition-colors">
+                                Revocar
+                            </button>
+</div>
+<!-- List Item 3 -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-bright overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="A female engineering student in a lab, soft rim lighting, tech environment, dark modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEBOijv2hIezFxO883t6fL5ftVkPdwPFutff3m-oahm1fGT5PTMyJl_6EDL-cAJ_WNPzp57LVvgUqhbxR1tTGb8mMlWi4V8Iyi6UY0M5MKSNa_PkaHpp5WfQ4LLluY8hr1W-qlyYM01g6xDHAE_gx3b4xY9r1UgLDzVQDVngfBmK4ybTWe-sQBSzR-O-6pvG5_mFMfi0E9vds4gqkUI5bvz-s4wICfECZEyEnX6NIIX2SO_xGL0jeZ"/>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface font-semibold">Laura Gomez</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Schedule Only • Added 2mo ago</p>
+</div>
+</div>
+<button class="text-error font-label-lg text-label-lg px-4 py-2 rounded border border-error/30 hover:bg-error/10 transition-colors">
+                                Revocar
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

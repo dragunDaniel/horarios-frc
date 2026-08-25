@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Horarios FRC - Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary": "#acc7ff",
+                        "outline-variant": "#414754",
+                        "surface-container-high": "#2a2a2a",
+                        "outline": "#8b919f",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-container": "#cb8011",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#ffddba",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#ffb866",
+                        "on-error": "#690005",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-container": "#2a2a2a",
+                        "on-primary-fixed-variant": "#004591",
+                        "inverse-on-surface": "#313030",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c1c6d6",
+                        "surface-container-low": "#1c1b1b",
+                        "error-container": "#93000a",
+                        "surface-tint": "#acc7ff",
+                        "secondary": "#ffb866",
+                        "inverse-primary": "#005cbd",
+                        "on-secondary-fixed-variant": "#673d00",
+                        "on-tertiary-fixed": "#1b1b1c",
+                        "primary-container": "#468fff",
+                        "surface-container": "#201f1f",
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#00285a",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-tertiary": "#303030",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface": "#131313",
+                        "tertiary-container": "#929090",
+                        "on-primary-fixed": "#001a40",
+                        "tertiary": "#c8c6c5",
+                        "on-secondary-container": "#3f2300",
+                        "on-secondary": "#482900",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#acc7ff",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "background": "#131313",
+                        "surface-variant": "#353534",
+                        "on-primary": "#002f67",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for schedule */
+        .schedule-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .schedule-scroll::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        .schedule-scroll::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 4px;
+        }
+        
+        /* Schedule Grid Layout */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 60px repeat(6, minmax(140px, 1fr));
+            grid-template-rows: 40px repeat(14, 60px); /* 40px header, 14 hours (08:00 - 22:00) */
+            gap: 1px;
+            background-color: #2a2a2a; /* Grid lines color */
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+        }
+        
+        .grid-cell {
+            background-color: #1c1b1b;
+        }
+        
+        .grid-header {
+            background-color: #201f1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .grid-time {
+            background-color: #201f1f;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 8px;
+            position: sticky;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* Class Block Positioning - Rows based on hours (8:00 = row 2, 9:00 = row 3, etc.) */
+        /* Monday */
+        .class-am2 { grid-column: 2; grid-row: 2 / span 3; } /* 08:00 - 11:00 */
+        .class-sis { grid-column: 2; grid-row: 6 / span 2; } /* 12:00 - 14:00 */
+        
+        /* Tuesday */
+        .class-fis1 { grid-column: 3; grid-row: 11 / span 3; } /* 17:00 - 20:00 */
+        .class-overlap-warning { grid-column: 3; grid-row: 12 / span 2; } /* 18:00 - 20:00 */
+        
+        /* Wednesday */
+        .class-progra { grid-column: 4; grid-row: 3 / span 4; } /* 09:00 - 13:00 */
+        
+        /* Thursday */
+        .class-am2-prac { grid-column: 5; grid-row: 4 / span 2; } /* 10:00 - 12:00 */
+        .class-fis1-prac { grid-column: 5; grid-row: 11 / span 2; } /* 17:00 - 19:00 */
+        
+        /* Friday */
+        .class-ingles { grid-column: 6; grid-row: 10 / span 2; } /* 16:00 - 18:00 */
+
+        /* Comparison Mode Overlay */
+        .comparison-active .class-am2 { opacity: 0.6; }
+        .comparison-active .class-sis { opacity: 0.6; }
+        .comparison-active .class-fis1 { opacity: 0.6; }
+        .comparison-active .class-progra { opacity: 0.6; }
+        .comparison-active .class-am2-prac { opacity: 0.6; }
+        .comparison-active .class-fis1-prac { opacity: 0.6; }
+        .comparison-active .class-ingles { opacity: 0.6; }
+        .comparison-active .class-overlap-warning { opacity: 0.6; }
+        
+        .comp-peer-1 { grid-column: 2; grid-row: 4 / span 2; display: none; } /* Mon 10:00-12:00 */
+        .comp-peer-2 { grid-column: 4; grid-row: 11 / span 3; display: none; } /* Wed 17:00-20:00 */
+        .comp-peer-3 { grid-column: 6; grid-row: 8 / span 2; display: none; } /* Fri 14:00-16:00 */
+        
+        .comparison-active .comp-peer-1,
+        .comparison-active .comp-peer-2,
+        .comparison-active .comp-peer-3 {
+            display: flex;
+            z-index: 5;
+        }
+
+        .striped-bg {
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0,0,0,0.1) 10px,
+                rgba(0,0,0,0.1) 20px
+            );
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background border-b border-outline-variant flex items-center justify-between px-margin-mobile py-unit z-40 h-16 md:px-margin-desktop shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="menu_book">menu_book</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight hidden md:block">Horarios FRC</h1>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight md:hidden">Mi Horario</h1>
+</div>
+<div class="flex items-center gap-4">
+<!-- Desktop Nav Items -->
+<nav class="hidden md:flex gap-6 mr-4">
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#">HORARIO</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">MATERIAS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">MAPA</a>
+</nav>
+<button class="flex items-center gap-2 bg-surface-container-high border border-outline-variant rounded-full px-4 py-2 hover:border-primary transition-colors group" id="compareBtn">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-sm" data-icon="compare_arrows">compare_arrows</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-primary transition-colors hidden sm:inline">Comparar</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-6">
+<!-- Controls & Filters Bar -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+<div class="flex flex-wrap gap-2">
+<div class="bg-surface-container-high rounded-lg px-4 py-2 border border-outline-variant flex items-center gap-2 cursor-pointer hover:border-outline transition-colors">
+<span class="font-body-sm text-on-surface font-semibold">Semestre 1 - 2024</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+<div class="bg-surface-container-high rounded-lg px-4 py-2 border border-outline-variant flex items-center gap-2 cursor-pointer hover:border-outline transition-colors">
+<span class="font-body-sm text-on-surface font-semibold">Ingeniería en Sistemas</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<!-- Mobile Compare Banner (visible when active) -->
+<div class="hidden w-full sm:w-auto bg-tertiary-container/20 border border-tertiary-container rounded-lg px-4 py-2 flex items-center justify-between gap-4" id="compareBanner">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="font-label-caps text-label-caps text-on-surface">Horario de Martín</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" id="closeCompareBtn">
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Schedule Grid Container -->
+<div class="w-full overflow-x-auto schedule-scroll bg-surface-container-low rounded-xl border border-outline-variant shadow-lg relative" id="scheduleContainer">
+<div class="schedule-grid min-w-[800px] h-[700px]">
+<!-- Corner -->
+<div class="grid-header border-b border-r border-outline-variant/30 text-outline font-label-caps text-label-caps text-[10px]">
+                    GMT-3
+                </div>
+<!-- Days Headers -->
+<div class="grid-header border-b border-r border-outline-variant/30 font-label-caps text-label-caps text-on-surface">LUNES</div>
+<div class="grid-header border-b border-r border-outline-variant/30 font-label-caps text-label-caps text-on-surface">MARTES</div>
+<div class="grid-header border-b border-r border-outline-variant/30 font-label-caps text-label-caps text-on-surface">MIÉRCOLES</div>
+<div class="grid-header border-b border-r border-outline-variant/30 font-label-caps text-label-caps text-on-surface">JUEVES</div>
+<div class="grid-header border-b border-r border-outline-variant/30 font-label-caps text-label-caps text-on-surface">VIERNES</div>
+<div class="grid-header border-b border-outline-variant/30 font-label-caps text-label-caps text-on-surface">SÁBADO</div>
+<!-- Time Column -->
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 2;">08:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 3;">09:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 4;">10:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 5;">11:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 6;">12:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 7;">13:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 8;">14:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 9;">15:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 10;">16:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 11;">17:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 12;">18:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 13;">19:00</div>
+<div class="grid-time border-r border-b border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 14;">20:00</div>
+<div class="grid-time border-r border-outline-variant/30 font-label-caps text-label-caps text-outline text-[10px]" style="grid-row: 15;">21:00</div>
+<!-- Empty Grid Cells for background (simplified for demo, usually generated via JS/backend) -->
+<!-- Just filling row 2 to show lines -->
+<div class="grid-cell border-r border-b border-outline-variant/30" style="grid-column: 2; grid-row: 2;"></div>
+<div class="grid-cell border-r border-b border-outline-variant/30" style="grid-column: 3; grid-row: 2;"></div>
+<div class="grid-cell border-r border-b border-outline-variant/30" style="grid-column: 4; grid-row: 2;"></div>
+<div class="grid-cell border-r border-b border-outline-variant/30" style="grid-column: 5; grid-row: 2;"></div>
+<div class="grid-cell border-r border-b border-outline-variant/30" style="grid-column: 6; grid-row: 2;"></div>
+<div class="grid-cell border-b border-outline-variant/30" style="grid-column: 7; grid-row: 2;"></div>
+<!-- CLASS BLOCKS -->
+<!-- Análisis Matemático II -->
+<div class="class-am2 m-1 rounded-lg bg-primary-fixed-dim/20 border-l-4 border-primary p-2 flex flex-col justify-between hover:bg-primary-fixed-dim/30 transition-colors cursor-pointer group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full -mr-8 -mt-8"></div>
+<div>
+<h3 class="font-body-sm font-semibold text-primary-fixed leading-tight">Análisis Mat. II</h3>
+<p class="font-label-caps text-[10px] text-primary/70 mt-1">08:00 - 11:00</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-1 bg-surface-container-high rounded px-1.5 py-0.5 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">Lab 3</span>
+</div>
+</div>
+</div>
+<!-- Sistemas y Organizaciones -->
+<div class="class-sis m-1 rounded-lg bg-secondary-fixed-dim/20 border-l-4 border-secondary p-2 flex flex-col justify-between hover:bg-secondary-fixed-dim/30 transition-colors cursor-pointer">
+<div>
+<h3 class="font-body-sm font-semibold text-secondary-fixed leading-tight">Sis. y Org.</h3>
+<p class="font-label-caps text-[10px] text-secondary/70 mt-1">12:00 - 14:00</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high w-fit rounded px-1.5 py-0.5 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">Aula 104</span>
+</div>
+</div>
+<!-- Física I (Theory) -->
+<div class="class-fis1 m-1 rounded-lg bg-error-container/30 border-l-4 border-error p-2 flex flex-col justify-between hover:bg-error-container/50 transition-colors cursor-pointer">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-body-sm font-semibold text-error leading-tight">Física I</h3>
+<!-- Manual Correction Tag -->
+<div class="bg-surface-container-high border border-outline-variant rounded-full p-0.5 tooltip-trigger group/tt">
+<span class="material-symbols-outlined text-[12px] text-error" data-icon="edit">edit</span>
+</div>
+</div>
+<p class="font-label-caps text-[10px] text-error/70 mt-1">17:00 - 20:00</p>
+</div>
+<div>
+<span class="inline-block font-label-caps text-[8px] bg-error/20 text-error px-1 py-0.5 rounded mb-1">CAMBIO AULA</span>
+<div class="flex items-center gap-1 bg-surface-container-high w-fit rounded px-1.5 py-0.5 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant line-through opacity-50 mr-1">A2</span>
+<span class="font-label-caps text-[9px] text-error font-bold">A5</span>
+</div>
+</div>
+</div>
+<!-- OVERLAPPING CLASS WARNING (Electiva) -->
+<div class="class-overlap-warning ml-4 mt-2 mb-1 mr-1 rounded-lg bg-tertiary-container/30 border-l-4 border-tertiary-fixed border-dashed p-2 flex flex-col justify-between hover:bg-tertiary-container/50 transition-colors cursor-pointer shadow-lg z-10 striped-bg relative">
+<div class="absolute -left-3 -top-2 bg-error rounded-full w-5 h-5 flex items-center justify-center shadow-lg border-2 border-surface-container-low">
+<span class="material-symbols-outlined text-[12px] text-on-error icon-filled" data-icon="warning">warning</span>
+</div>
+<div>
+<h3 class="font-body-sm font-semibold text-tertiary-fixed leading-tight drop-shadow-md">Electiva II</h3>
+<p class="font-label-caps text-[10px] text-tertiary-fixed-dim mt-1 drop-shadow-md">18:00 - 20:00</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high w-fit rounded px-1.5 py-0.5 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">Virtual</span>
+</div>
+</div>
+<!-- Programación -->
+<div class="class-progra m-1 rounded-lg bg-primary-fixed-dim/20 border-l-4 border-primary p-2 flex flex-col justify-between hover:bg-primary-fixed-dim/30 transition-colors cursor-pointer">
+<div>
+<h3 class="font-body-sm font-semibold text-primary-fixed leading-tight">Programación</h3>
+<p class="font-label-caps text-[10px] text-primary/70 mt-1">09:00 - 13:00</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high w-fit rounded px-1.5 py-0.5 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">Lab 1</span>
+</div>
+</div>
+<!-- Análisis Matemático II (Practice) -->
+<div class="class-am2-prac m-1 rounded-lg bg-primary-fixed-dim/10 border-l-2 border-primary border-dashed p-2 flex flex-col justify-between hover:bg-primary-fixed-dim/20 transition-colors cursor-pointer">
+<div>
+<h3 class="font-body-sm font-semibold text-primary-fixed/80 leading-tight">AM II (Prác)</h3>
+<p class="font-label-caps text-[10px] text-primary/60 mt-1">10:00 - 12:00</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high w-fit rounded px-1.5 py-0.5 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-[9px] text-on-surface-variant">Aula 402</span>
+</div>
+</div>
+<!-- PEER COMPARISON BLOCKS (Hidden by default) -->
+<div class="comp-peer-1 m-1 rounded-lg bg-tertiary-fixed-dim/30 border-l-4 border-tertiary-fixed p-2 flex-col justify-between cursor-default striped-bg opacity-90">
+<div>
+<h3 class="font-body-sm font-semibold text-tertiary-fixed leading-tight">Física II (Martín)</h3>
+<p class="font-label-caps text-[10px] text-tertiary/70 mt-1">10:00 - 12:00</p>
+</div>
+</div>
+<div class="comp-peer-2 m-1 rounded-lg bg-tertiary-fixed-dim/30 border-l-4 border-tertiary-fixed p-2 flex-col justify-between cursor-default striped-bg opacity-90">
+<div>
+<h3 class="font-body-sm font-semibold text-tertiary-fixed leading-tight">Química (Martín)</h3>
+<p class="font-label-caps text-[10px] text-tertiary/70 mt-1">17:00 - 20:00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="mt-4 flex flex-wrap gap-4 px-2">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-primary-fixed-dim/50 border border-primary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Ciencias Básicas</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-secondary-fixed-dim/50 border border-secondary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Especialidad</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-tertiary-container/50 border border-tertiary-fixed border-dashed"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Electiva</span>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="warning">warning</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Superposición</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 bg-surface-container-low border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Horario</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps mt-1">Materias</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-caps text-label-caps mt-1">Mapa</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps mt-1">Perfil</span>
+</a>
+</nav>
+<script>
+        // Simple script to toggle comparison mode
+        const compareBtn = document.getElementById('compareBtn');
+        const scheduleContainer = document.getElementById('scheduleContainer');
+        const compareBanner = document.getElementById('compareBanner');
+        const closeCompareBtn = document.getElementById('closeCompareBtn');
+        
+        let isComparing = false;
+
+        function toggleCompare() {
+            isComparing = !isComparing;
+            if (isComparing) {
+                scheduleContainer.classList.add('comparison-active');
+                compareBtn.classList.add('bg-tertiary-container', 'border-tertiary-fixed');
+                compareBtn.classList.remove('bg-surface-container-high');
+                compareBtn.querySelector('span').classList.add('text-tertiary-fixed');
+                compareBanner.classList.remove('hidden');
+            } else {
+                scheduleContainer.classList.remove('comparison-active');
+                compareBtn.classList.remove('bg-tertiary-container', 'border-tertiary-fixed');
+                compareBtn.classList.add('bg-surface-container-high');
+                compareBtn.querySelector('span').classList.remove('text-tertiary-fixed');
+                compareBanner.classList.add('hidden');
+            }
+        }
+
+        compareBtn.addEventListener('click', toggleCompare);
+        closeCompareBtn.addEventListener('click', () => {
+            if (isComparing) toggleCompare();
+        });
+
+        // Scroll to 08:00 on load (approximate)
+        window.addEventListener('load', () => {
+            const scrollContainer = document.querySelector('.schedule-scroll');
+            scrollContainer.scrollTop = 40; // Skip empty space before 8 AM
+        });
+    </script>
+</body></html>

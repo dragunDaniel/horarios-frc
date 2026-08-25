@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Perfil - Horarios FRC</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#ffb866",
+                        "on-secondary-fixed-variant": "#673d00",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#004591",
+                        "surface-dim": "#131313",
+                        "on-tertiary-container": "#2a2a2a",
+                        "inverse-primary": "#005cbd",
+                        "surface-bright": "#393939",
+                        "secondary-container": "#cb8011",
+                        "secondary-fixed": "#ffddba",
+                        "surface-variant": "#353534",
+                        "outline-variant": "#414754",
+                        "primary-container": "#468fff",
+                        "secondary-fixed-dim": "#ffb866",
+                        "on-primary-fixed": "#001a40",
+                        "on-tertiary": "#303030",
+                        "on-background": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary": "#acc7ff",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-secondary-container": "#3f2300",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c1c6d6",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface-tint": "#acc7ff",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary-container": "#00285a",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed": "#1b1b1c",
+                        "surface": "#131313",
+                        "outline": "#8b919f",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-container-highest": "#353534",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#929090",
+                        "tertiary": "#c8c6c5",
+                        "background": "#131313",
+                        "primary-fixed": "#d7e2ff",
+                        "on-primary": "#002f67",
+                        "primary-fixed-dim": "#acc7ff",
+                        "surface-container": "#201f1f",
+                        "on-secondary": "#482900",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-on-surface": "#313030"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "container-max-width": "1200px"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        /* Base styles */
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Material Symbols Fill override */
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface pb-24 min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface flex items-center px-margin-mobile h-16 transition-colors duration-200 z-40">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant rounded-full p-2 cursor-pointer" data-icon="book">book</span>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary tracking-tight">Horarios FRC</h1>
+</div>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto mt-6 flex flex-col gap-8">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center justify-center pt-4">
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-surface-variant shadow-lg">
+<span class="material-symbols-outlined text-5xl text-on-surface-variant">person</span>
+</div>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">Julian Rodriguez</h2>
+<div class="flex items-center gap-2 bg-surface-container py-1.5 px-3 rounded-full border border-surface-variant shadow-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Legajo: <span class="font-semibold text-on-surface">85421</span></span>
+<div class="w-1 h-4 bg-outline-variant rounded-full mx-1"></div>
+<span class="bg-emerald-600 text-white font-label-caps text-label-caps px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    Verificado
+                </span>
+</div>
+</section>
+<!-- Academic Stats Row -->
+<section class="grid grid-cols-3 gap-3 md:gap-6">
+<div class="bg-[#1E1E1E] rounded-xl p-4 flex flex-col items-center justify-center border border-[#2C2C2C] shadow-sm">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">12</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-center leading-tight">Aprobadas</span>
+</div>
+<div class="bg-[#1E1E1E] rounded-xl p-4 flex flex-col items-center justify-center border border-[#2C2C2C] shadow-sm">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary mb-1">5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-center leading-tight">En curso</span>
+</div>
+<div class="bg-[#1E1E1E] rounded-xl p-4 flex flex-col items-center justify-center border border-[#2C2C2C] shadow-sm">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">96</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-center leading-tight">Créditos</span>
+</div>
+</section>
+<!-- Settings List -->
+<section class="mt-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 px-2">Ajustes de cuenta</h3>
+<div class="bg-[#1E1E1E] rounded-xl border border-[#2C2C2C] overflow-hidden">
+<a class="flex items-center justify-between p-4 border-b border-[#2C2C2C] hover:bg-surface-variant transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">settings</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Configuración</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 border-b border-[#2C2C2C] hover:bg-surface-variant transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">help_outline</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Ayuda</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 hover:bg-error/10 transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-error/20 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-error transition-colors">logout</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-medium group-hover:text-error transition-colors">Cerrar Sesión</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-error transition-colors">chevron_right</span>
+</a>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 bg-surface-container dark:bg-surface-container md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform duration-150 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">calendar_month</span>
+<span class="font-label-caps text-label-caps">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform duration-150 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">school</span>
+<span class="font-label-caps text-label-caps">Subjects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform duration-150 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">map</span>
+<span class="font-label-caps text-label-caps">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-weight="fill">person</span>
+<span class="font-label-caps text-label-caps font-bold">Profile</span>
+</a>
+</nav>
+</body></html>
