@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import {
   ReactFlow,
   Controls,
@@ -10,11 +10,12 @@ import {
   addEdge,
   Handle,
   Position,
+  Node,
+  Edge
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { CheckCircle2, Clock, Hourglass, Lock } from 'lucide-react';
 
-// Componente Node personalizado
 const CustomSubjectNode = ({ data }: any) => {
   const getStatusConfig = (status: string) => {
     switch (status) {
@@ -68,53 +69,67 @@ const nodeTypes = {
   subjectNode: CustomSubjectNode,
 };
 
-const initialNodes = [
-  {
-    id: '1',
-    type: 'subjectNode',
-    position: { x: 0, y: 100 },
-    data: { label: 'Análisis Matemático I', codigo: '01', status: 'aprobada', details: 'Anual • 6 hs' },
-  },
-  {
-    id: '2',
-    type: 'subjectNode',
-    position: { x: 0, y: 250 },
-    data: { label: 'Álgebra y Geometría Analítica', codigo: '02', status: 'aprobada', details: 'Anual • 5 hs' },
-  },
-  {
-    id: '3',
-    type: 'subjectNode',
-    position: { x: 350, y: 175 },
-    data: { label: 'Análisis Matemático II', codigo: '11', status: 'regular', details: 'Anual • 5 hs' },
-  },
-  {
-    id: '4',
-    type: 'subjectNode',
-    position: { x: 350, y: 350 },
-    data: { label: 'Física I', codigo: '12', status: 'cursando', details: 'Anual • 5 hs' },
-  },
-  {
-    id: '5',
-    type: 'subjectNode',
-    position: { x: 700, y: 175 },
-    data: { label: 'Física II', codigo: '21', status: 'pendiente', details: 'Anual • 5 hs' },
-  },
-];
-
-const initialEdges = [
-  { id: 'e1-3', source: '1', target: '3', animated: true, style: { stroke: '#4ade80', strokeWidth: 2 } },
-  { id: 'e2-3', source: '2', target: '3', animated: true, style: { stroke: '#4ade80', strokeWidth: 2 } },
-  { id: 'e3-5', source: '3', target: '5', animated: true, style: { stroke: '#facc15', strokeWidth: 2 } },
-];
-
 export default function SubjectGraph() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [loading, setLoading] = useState(true);
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
+  useEffect(() => {
+    fetch("/api/progress", { cache: "no-store" })
+      .then(res => res.json())
+      .then(data => {
+        if (!data.materias) return;
+
+        // Auto layout logic (naive row/col based on level for MVP)
+        const newNodes: Node[] = data.materias.map((m: any, i: number) => {
+          // Find how many items exist in this level before this one
+          const peers = data.materias.filter((x: any) => x.nivel === m.nivel);
+          const indexInLevel = peers.findIndex((x: any) => x.id === m.id);
+
+          return {
+            id: m.id.toString(),
+            type: 'subjectNode',
+            position: { x: (m.nivel - 1) * 350, y: indexInLevel * 150 + 100 },
+            data: { 
+              label: m.nombre, 
+              codigo: m.codigo?.toString().padStart(2, '0') || m.id, 
+              status: m.estado, 
+              details: `${m.modalidad === 'A' ? 'Anual' : 'Cuatrimestral'} • ${m.carga_horaria_semanal} hs` 
+            },
+          };
+        });
+
+        const getEdgeColor = (sourceId: string) => {
+          const sourceNode = data.materias.find((m:any) => m.id.toString() === sourceId);
+          if(sourceNode?.estado === 'aprobada') return '#4ade80';
+          if(sourceNode?.estado === 'regular') return '#facc15';
+          return '#414754';
+        };
+
+        const newEdges: Edge[] = data.correlativas.map((c: any) => ({
+          id: `e${c.source}-${c.target}`,
+          source: c.source.toString(),
+          target: c.target.toString(),
+          animated: true,
+          style: { stroke: getEdgeColor(c.source.toString()), strokeWidth: 2 }
+        }));
+
+        setNodes(newNodes);
+        setEdges(newEdges);
+        setLoading(false);
+      })
+      .catch(console.error);
+  }, [setNodes, setEdges]);
+
   return (
     <div className="w-full h-[600px] border border-outline-variant rounded-xl overflow-hidden bg-background relative">
+      {loading && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/80 text-on-surface-variant font-bold">
+          Cargando Plan de Estudios...
+        </div>
+      )}
       <ReactFlow
         nodes={nodes}
         edges={edges}

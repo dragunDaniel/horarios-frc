@@ -13,7 +13,7 @@ export default async function AcademicProgressPage() {
   }
 
   return (
-    <main className="p-10 max-w-7xl mx-auto font-body-md flex flex-col h-[calc(100vh-2rem)]">
+    <main className="p-10 pb-0 max-w-7xl mx-auto font-body-md flex flex-col h-screen">
       {/* Header & Filters */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
         <div>
