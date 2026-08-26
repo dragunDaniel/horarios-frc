@@ -1,0 +1,73 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getDB } from "@/lib/db/client";
+
+export const runtime = "edge";
+
+export async function GET(req: NextRequest) {
+  const sessionToken = req.cookies.get("session_token")?.value;
+  if (!sessionToken) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  
+  const userId = sessionToken.replace("jwt_placeholder_id_", "");
+
+  try {
+    const db = getDB();
+    
+    // Primero obtener el plan_id del usuario
+    const user = await db.prepare("SELECT plan_id FROM usuarios WHERE id = ?").bind(userId).first();
+    if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+
+    // Obtener todas las materias del plan
+    const { results: materias } = await db.prepare(`
+      SELECT id, nombre, nivel, numero_plan as codigo, carga_horaria_semanal, modalidad
+      FROM materias
+      WHERE plan_id = ?
+      ORDER BY nivel, nombre
+    `).bind(user.plan_id).all();
+
+    // Obtener todas las comisiones de esas materias
+    const { results: comisiones } = await db.prepare(`
+      SELECT c.id, c.materia_id, c.docente, c.aula_oficial
+      FROM comisiones c
+      JOIN materias m ON c.materia_id = m.id
+      WHERE m.plan_id = ?
+    `).bind(user.plan_id).all();
+
+    // Obtener los bloques horarios de esas comisiones
+    const { results: bloques } = await db.prepare(`
+      SELECT b.id, b.comision_id, b.dia_semana, b.hora_inicio, b.hora_fin
+      FROM bloques_horarios b
+      JOIN comisiones c ON b.comision_id = c.id
+      JOIN materias m ON c.materia_id = m.id
+      WHERE m.plan_id = ?
+    `).bind(user.plan_id).all();
+
+    // Obtener inscripciones actuales del usuario
+    const { results: inscripciones } = await db.prepare(`
+      SELECT comision_id FROM inscripciones WHERE usuario_id = ?
+    `).bind(userId).all();
+    const enrolledComisionIds = inscripciones.map((i: any) => i.comision_id);
+
+    // Agrupar todo
+    const subjectsWithDetails = materias.map((m: any) => {
+      const subjectComisiones = comisiones.filter((c: any) => c.materia_id === m.id).map((c: any) => {
+        return {
+          ...c,
+          isEnrolled: enrolledComisionIds.includes(c.id),
+          horarios: bloques.filter((b: any) => b.comision_id === c.id)
+        };
+      });
+
+      return {
+        ...m,
+        comisiones: subjectComisiones
+      };
+    });
+
+    return NextResponse.json(subjectsWithDetails);
+  } catch (error: any) {
+    console.error("Database error:", error);
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+  }
+}
