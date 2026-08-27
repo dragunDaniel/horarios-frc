@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mapa Académico</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#c4c7c8",
+                        "on-secondary-fixed": "#001a43",
+                        "on-tertiary": "#2f3131",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#3a3939",
+                        "secondary-fixed-dim": "#aec6ff",
+                        "surface-container": "#201f1f",
+                        "on-secondary": "#002e6b",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#ffffff",
+                        "tertiary-container": "#e2e2e2",
+                        "surface": "#131313",
+                        "on-background": "#e5e2e1",
+                        "secondary": "#aec6ff",
+                        "surface-dim": "#131313",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "on-secondary-container": "#00275e",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container-highest": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-container": "#636565",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#004397",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-primary-fixed": "#1a1c1c",
+                        "outline": "#8e9192",
+                        "surface-variant": "#353534",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#e2e2e2",
+                        "primary": "#ffffff",
+                        "primary-container": "#e2e2e2",
+                        "on-primary-container": "#636565",
+                        "surface-tint": "#c6c6c7",
+                        "outline-variant": "#444748",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#e2e2e2",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface": "#e5e2e1",
+                        "on-primary": "#2f3131",
+                        "background": "#131313",
+                        "on-primary-fixed-variant": "#454747",
+                        "error-container": "#93000a",
+                        "secondary-container": "#508eff",
+                        "inverse-primary": "#5d5f5f",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "container-max": "1200px",
+                        "stack-sm": "8px",
+                        "section-gap": "64px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        display: ["Inter"],
+                        "label-caps": ["Geist"],
+                        "body-lg": ["Inter"],
+                        mono: ["Geist"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    fontSize: {
+                        display: ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
+                        "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+                        mono: ["13px", { lineHeight: "1.5", letterSpacing: "0", fontWeight: "400" }],
+                        "body-sm": ["14px", { lineHeight: "1.5", letterSpacing: "0", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #000000; color: #ffffff; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .subject-block {
+            background-color: #0a0a0a;
+            border: 1px solid #333333;
+            transition: all 0.2s ease;
+        }
+        .subject-block:hover { border-color: #555555; background-color: #111111; }
+        
+        /* Progress Bar */
+        .progress-bar-bg { background-color: #171717; border: 1px solid #333; border-radius: 999px; height: 6px; width: 100%; max-width: 200px; overflow: hidden; }
+        .progress-bar-fill { background-color: #ffffff; height: 100%; width: 67%; }
+
+        /* Column Visibilty Logic */
+        .col-periphery { opacity: 0.2; position: relative; }
+        .col-periphery::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .col-context { opacity: 0.5; }
+        .col-focus { opacity: 1; }
+        
+        .exception-high-visibility {
+            opacity: 1 !important;
+            border: 1px solid #ffffff !important;
+            background-color: #1a1a1a !important;
+            z-index: 20;
+            position: relative;
+        }
+        
+        .map-container {
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+
+    </style>
+</head>
+<body class="font-body-lg text-on-surface antialiased bg-surface-container-lowest h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest text-primary font-label-caps text-label-caps h-screen w-64 fixed left-0 top-0 border-r border-outline-variant flex flex-col h-full py-stack-lg z-50">
+<div class="px-gutter mb-stack-lg">
+<div class="flex items-center gap-stack-sm mb-stack-sm">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill">school</span>
+</div>
+<div>
+<h1 class="font-mono text-body-lg font-bold text-primary">Engineering Portal</h1>
+<p class="text-on-surface-variant text-[10px] mt-1">v2.4.0</p>
+</div>
+</div>
+</div>
+<div class="flex-1 px-gutter space-y-unit">
+<a class="flex items-center gap-stack-sm py-2 px-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 ease-in-out rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Inicio</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-3 text-primary border-l border-primary bg-surface-container-low transition-all duration-200 ease-in-out rounded-r-DEFAULT -ml-[1px]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" data-weight="fill">analytics</span>
+<span>Situación Académica</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 ease-in-out rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Horarios</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 ease-in-out rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span>Expediente</span>
+</a>
+<a class="flex items-center gap-stack-sm py-2 px-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 ease-in-out rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Configuración</span>
+</a>
+</div>
+<div class="px-gutter mt-auto">
+<button class="w-full bg-primary text-background hover:bg-tertiary-container transition-colors py-2 rounded-DEFAULT mb-stack-md">
+                Submit Request
+            </button>
+<a class="flex items-center gap-stack-sm py-2 px-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 ease-in-out rounded-DEFAULT" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Soporte</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-64 flex flex-col h-full overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-background text-primary font-body-sm text-body-sm w-full h-16 border-b border-outline-variant flex justify-between items-center px-gutter sticky top-0 z-40">
+<div class="flex items-center gap-gutter">
+<div class="font-headline-md text-headline-md font-bold text-primary">Academic Portal</div>
+<!-- Search bar on left -->
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-highest border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-primary text-body-sm focus:outline-none focus:border-outline focus:ring-0 placeholder:text-on-surface-variant" placeholder="Search..." type="text"/>
+</div>
+</div>
+<nav class="flex h-full">
+<a class="flex items-center px-4 text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 h-full" href="#">Documents</a>
+<a class="flex items-center px-4 text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 h-full" href="#">Resources</a>
+</nav>
+<div class="flex items-center gap-stack-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant ml-2 border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist, monochromatic geometric pattern representing a generic user avatar in high contrast black and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFpTCAQitovguxXBoze94-dUn1GgaI9B5g0O1aP58xGGtWtXFvAZbpo70jyRzLlFEsZIfDt_38Z_AlKbu7C-vXdgASFmlxI5mp4kgMJRuvjf5of-AR7V4HvO2b0KbEgsraHhW5XfQ_z-xwcmpm5FiJIrf1kLV7cOtIpL1kVJ7cKhP2pbcp1r78uzsNEp7RI8m_fakUP9Sq8C6dRx-Vyj0GEVJqFgeKxHFV7KR2GOCxB2WSzcRTCnP2"/>
+</div>
+</div>
+</header>
+<!-- Page Header & Controls -->
+<div class="px-gutter pt-stack-lg pb-stack-md flex justify-between items-end border-b border-[#333]">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold tracking-tight mb-2">Mapa académico</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-4">Visualizá tu progreso y recorrido dentro del plan de estudios.</p>
+<div class="flex items-center gap-4">
+<div class="progress-bar-bg">
+<div class="progress-bar-fill"></div>
+</div>
+<span class="font-mono text-mono text-on-surface-variant">32 de 48 materias aprobadas • 67% de avance</span>
+</div>
+</div>
+<!-- Toggle -->
+<div class="flex bg-[#111] p-1 rounded border border-[#333]">
+<button class="px-4 py-1.5 bg-[#222] text-primary font-mono text-[11px] rounded shadow-sm border border-[#444]">
+                    Vista Mapa
+                </button>
+<button class="px-4 py-1.5 text-on-surface-variant font-mono text-[11px] hover:text-primary transition-colors rounded">
+                    Vista Grafo
+                </button>
+</div>
+</div>
+<!-- Main Map Area -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden hide-scrollbar bg-surface-container-lowest map-container py-stack-lg relative">
+<div class="flex px-gutter gap-section-gap min-w-max h-full">
+<!-- 1.º AÑO (Periferia) -->
+<div class="w-64 flex flex-col col-periphery">
+<div class="font-mono text-[10px] text-on-surface-variant mb-6 tracking-widest border-b border-[#333] pb-2 uppercase">1.º AÑO</div>
+<div class="space-y-4">
+<div class="subject-block p-3 rounded exception-high-visibility flex items-start gap-3">
+<span class="material-symbols-outlined text-[#ffcc00] text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<div class="font-body-sm text-primary font-semibold">Matemática I</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Pendiente</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Álgebra</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Lógica</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Programación I</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2.º AÑO (Contexto) -->
+<div class="w-64 flex flex-col col-context">
+<div class="font-mono text-[10px] text-on-surface-variant mb-6 tracking-widest border-b border-[#333] pb-2 uppercase">2.º AÑO</div>
+<div class="space-y-4">
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Matemática II</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Programación II</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Arquitectura</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3.º AÑO (Foco Principal) -->
+<div class="w-64 flex flex-col col-focus">
+<div class="font-mono text-[10px] text-primary font-bold mb-6 tracking-widest border-b border-primary pb-2 uppercase">3.º AÑO</div>
+<div class="space-y-4">
+<div class="subject-block p-3 rounded border-[#555] bg-[#111] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<div>
+<div class="font-body-sm text-primary font-semibold">Estadística</div>
+<div class="font-mono text-[10px] text-primary mt-1">En curso</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded border-[#555] bg-[#111] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<div>
+<div class="font-body-sm text-primary font-semibold">Ing. de Software</div>
+<div class="font-mono text-[10px] text-primary mt-1">En curso</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3 border-[#444]">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">radio_button_unchecked</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Bases de Datos</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Disponible</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3 opacity-50 border-[#222]">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">lock</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Inteligencia Artificial</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Bloqueada</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4.º AÑO (Foco Principal) -->
+<div class="w-64 flex flex-col col-focus">
+<div class="font-mono text-[10px] text-primary font-bold mb-6 tracking-widest border-b border-primary pb-2 uppercase">4.º AÑO</div>
+<div class="space-y-4">
+<div class="subject-block p-3 rounded border-[#555] bg-[#111] flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<div>
+<div class="font-body-sm text-primary font-semibold">Sistemas</div>
+<div class="font-mono text-[10px] text-primary mt-1">En curso</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3 border-[#444]">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">radio_button_unchecked</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Redes</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Disponible</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3 border-[#444]">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">radio_button_unchecked</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Desarrollo</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Disponible</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3 opacity-50 border-[#222]">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">lock</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Machine Learning</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Bloqueada</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 5.º AÑO (Contexto) -->
+<div class="w-64 flex flex-col col-context pr-gutter">
+<div class="font-mono text-[10px] text-on-surface-variant mb-6 tracking-widest border-b border-[#333] pb-2 uppercase">5.º AÑO</div>
+<div class="space-y-4">
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">radio_button_unchecked</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Proyecto Final</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Disponible</div>
+</div>
+</div>
+<div class="subject-block p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5">radio_button_unchecked</span>
+<div>
+<div class="font-body-sm text-on-surface-variant">Tesis</div>
+<div class="font-mono text-[10px] text-on-surface-variant mt-1">Disponible</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

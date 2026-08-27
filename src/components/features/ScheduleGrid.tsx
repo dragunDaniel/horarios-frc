@@ -30,10 +30,8 @@ export default function ScheduleGrid() {
       .catch(console.error);
   }, []);
 
-  // 1=Dom, 2=Lun, 3=Mar, 4=Mie, 5=Jue, 6=Vie, 7=Sab
-  // Tenemos 7 columnas en total (1 de Tiempo + 6 de Días). Ancho por columna = 100/7 = 14.285%
   const getLeft = (dia: number) => {
-    const colIndex = dia - 2; // Lunes (2) -> index 0
+    const colIndex = dia - 2; 
     return `${(colIndex * 14.285) + 14.285}%`;
   };
 
@@ -58,130 +56,132 @@ export default function ScheduleGrid() {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full flex flex-col h-full bg-background pt-4 md:pt-8 md:px-0">
       {/* Controls Row */}
-      <div className="flex justify-between items-center mb-6">
+      <div className="px-gutter flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[#333] pb-stack-sm mb-stack-md gap-4">
         <div>
-          <h1 className="font-headline-md text-2xl font-bold text-on-surface mb-1">Mi Horario</h1>
-          <p className="font-body-md text-on-surface-variant">Gestiona tus clases y laboratorios semanales.</p>
+          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary mb-2">Mi Horario</h1>
+          <p className="font-body-sm text-on-surface-variant">Gestiona tus clases y laboratorios semanales.</p>
         </div>
-        <div className="flex items-center gap-2 bg-surface-container-high rounded-lg p-1 border border-outline-variant">
+        
+        <div className="flex bg-[#111] p-1 rounded border border-[#333] self-start md:self-auto w-full md:w-auto">
           <button 
             onClick={() => setViewMode("grid")}
-            className={`font-medium text-sm px-4 py-2 rounded-md transition-colors flex items-center gap-2 ${viewMode === 'grid' ? 'bg-primary/20 text-primary' : 'text-on-surface-variant hover:bg-surface-container'}`}
+            className={`flex-1 md:flex-none justify-center px-4 py-1.5 font-mono text-[11px] rounded transition-colors flex items-center gap-2 ${viewMode === 'grid' ? 'bg-[#222] text-primary shadow-sm border border-[#444]' : 'text-on-surface-variant hover:text-primary border border-transparent'}`}
           >
-            <Calendar className="w-4 h-4" /> Grilla
+            <Calendar className="w-3.5 h-3.5" /> Grilla
           </button>
           <button 
             onClick={() => setViewMode("list")}
-            className={`font-medium text-sm px-4 py-2 rounded-md transition-colors flex items-center gap-2 ${viewMode === 'list' ? 'bg-primary/20 text-primary' : 'text-on-surface-variant hover:bg-surface-container'}`}
+            className={`flex-1 md:flex-none justify-center px-4 py-1.5 font-mono text-[11px] rounded transition-colors flex items-center gap-2 ${viewMode === 'list' ? 'bg-[#222] text-primary shadow-sm border border-[#444]' : 'text-on-surface-variant hover:text-primary border border-transparent'}`}
           >
-            <List className="w-4 h-4" /> Lista
+            <List className="w-3.5 h-3.5" /> Lista
           </button>
         </div>
       </div>
 
-      {loading ? (
-        <div className="flex h-64 items-center justify-center text-on-surface-variant bg-surface-container/50 border border-outline-variant rounded-xl">
-          Cargando horario...
-        </div>
-      ) : viewMode === "grid" ? (
-        /* Schedule Grid View */
-        <div className="bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto">
-          <div className="min-w-[800px]">
-            <div className="grid grid-cols-7 border-b border-outline-variant bg-surface-container-high">
-              <div className="p-4 border-r border-outline-variant text-center font-bold text-xs tracking-wider text-on-surface-variant">Hora</div>
-              <div className="p-4 border-r border-outline-variant text-center font-semibold text-sm text-on-surface">Lunes</div>
-              <div className="p-4 border-r border-outline-variant text-center font-semibold text-sm text-on-surface">Martes</div>
-              <div className="p-4 border-r border-outline-variant text-center font-semibold text-sm text-on-surface">Miércoles</div>
-              <div className="p-4 border-r border-outline-variant text-center font-semibold text-sm text-on-surface">Jueves</div>
-              <div className="p-4 border-r border-outline-variant text-center font-semibold text-sm text-on-surface">Viernes</div>
-              <div className="p-4 text-center font-semibold text-sm text-on-surface">Sábado</div>
-            </div>
-
-            <div className="relative grid grid-cols-7 h-[600px]">
-              {/* Time Column */}
-              <div className="border-r border-outline-variant bg-surface-container-lowest flex flex-col justify-between py-4 text-center font-bold text-xs tracking-wider text-on-surface-variant opacity-70">
-                <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span>
-                <span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span>
+      <div className="px-gutter pb-24 md:pb-10 flex-1">
+        {loading ? (
+          <div className="flex h-64 items-center justify-center font-mono text-sm text-on-surface-variant bg-[#0a0a0a] border border-[#333] rounded-xl">
+            Cargando horario...
+          </div>
+        ) : viewMode === "grid" ? (
+          /* Schedule Grid View */
+          <div className="bg-[#0a0a0a] border border-[#333] rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto hide-scrollbar">
+            <div className="min-w-[800px]">
+              <div className="grid grid-cols-7 border-b border-[#333] bg-[#111]">
+                <div className="p-4 border-r border-[#333] text-center font-mono text-[10px] tracking-widest text-on-surface-variant uppercase">Hora</div>
+                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Lunes</div>
+                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Martes</div>
+                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Miércoles</div>
+                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Jueves</div>
+                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Viernes</div>
+                <div className="p-4 text-center font-body-sm text-on-surface">Sábado</div>
               </div>
 
-              {/* Days Columns Background */}
-              <div className="border-r border-outline-variant relative"></div>
-              <div className="border-r border-outline-variant relative"></div>
-              <div className="border-r border-outline-variant relative"></div>
-              <div className="border-r border-outline-variant relative"></div>
-              <div className="border-r border-outline-variant relative"></div>
-              <div className="relative"></div>
-
-              {blocks.map((block, idx) => (
-                <div 
-                  key={idx}
-                  className="absolute p-1"
-                  style={{ 
-                    left: getLeft(block.dia_semana), 
-                    top: getTop(block.hora_inicio), 
-                    width: '14.285%', 
-                    height: getHeight(block.hora_inicio, block.hora_fin) 
-                  }}
-                >
-                  <div className="bg-[#1C2C40] border-l-4 border-primary h-full rounded-md p-3 flex flex-col justify-between hover:bg-[#253951] transition-colors cursor-pointer group shadow-sm shadow-black/40">
-                    <div>
-                      <h3 className="font-semibold text-xs md:text-sm text-primary-fixed mb-1 group-hover:text-white transition-colors leading-tight">{block.materia}</h3>
-                      <p className="text-[10px] md:text-xs text-primary-fixed-dim line-clamp-1">{block.aula_oficial} • {block.hora_inicio}</p>
-                    </div>
-                    <span className="inline-flex items-center rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-medium text-primary ring-1 ring-inset ring-primary/20 w-fit">
-                      {block.tipo}
-                    </span>
-                  </div>
+              <div className="relative grid grid-cols-7 h-[600px]">
+                {/* Time Column */}
+                <div className="border-r border-[#333] bg-[#0a0a0a] flex flex-col justify-between py-4 text-center font-mono text-[10px] tracking-widest text-on-surface-variant opacity-70">
+                  <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span>
+                  <span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span>
                 </div>
-              ))}
+
+                {/* Days Columns Background */}
+                <div className="border-r border-[#333] relative"></div>
+                <div className="border-r border-[#333] relative"></div>
+                <div className="border-r border-[#333] relative"></div>
+                <div className="border-r border-[#333] relative"></div>
+                <div className="border-r border-[#333] relative"></div>
+                <div className="relative"></div>
+
+                {blocks.map((block, idx) => (
+                  <div 
+                    key={idx}
+                    className="absolute p-0.5"
+                    style={{ 
+                      left: getLeft(block.dia_semana), 
+                      top: getTop(block.hora_inicio), 
+                      width: '14.285%', 
+                      height: getHeight(block.hora_inicio, block.hora_fin) 
+                    }}
+                  >
+                    <div className="bg-[#111] border border-[#444] h-full rounded p-2 flex flex-col justify-between hover:bg-[#1a1a1a] hover:border-[#666] transition-colors cursor-pointer group shadow-sm">
+                      <div>
+                        <h3 className="font-semibold text-[11px] md:text-xs text-primary mb-1 leading-tight">{block.materia}</h3>
+                        <p className="text-[9px] md:text-[10px] font-mono text-on-surface-variant truncate">{block.aula_oficial} • {block.hora_inicio}</p>
+                      </div>
+                      <span className="inline-block px-1.5 py-0.5 text-[9px] font-mono border border-[#333] bg-[#000] text-on-surface-variant rounded w-fit uppercase">
+                        {block.tipo}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      ) : (
-        /* Schedule List View */
-        <div className="flex flex-col gap-4">
-          {blocks.length === 0 ? (
-             <div className="p-8 text-center text-on-surface-variant bg-surface-container border border-outline-variant rounded-xl">
-               No hay materias inscriptas.
-             </div>
-          ) : (
-            // Agrupar por día para una mejor visualización en lista
-            [2,3,4,5,6,7].map(diaNum => {
-              const materiasDia = blocks.filter(b => b.dia_semana === diaNum).sort((a,b) => a.hora_inicio.localeCompare(b.hora_inicio));
-              if (materiasDia.length === 0) return null;
-              
-              return (
-                <div key={diaNum} className="bg-surface-container border border-outline-variant rounded-xl p-6 shadow-sm shadow-black/20">
-                  <h3 className="font-headline-sm text-lg font-bold text-primary mb-4 border-b border-outline-variant pb-2">
-                    {mapDiaString(diaNum)}
-                  </h3>
-                  <div className="flex flex-col gap-3">
-                    {materiasDia.map((block, idx) => (
-                      <div key={idx} className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors gap-4">
-                        <div>
-                          <h4 className="font-bold text-on-surface text-lg">{block.materia}</h4>
-                          <p className="text-sm text-on-surface-variant">{block.docente}</p>
+        ) : (
+          /* Schedule List View */
+          <div className="flex flex-col gap-4">
+            {blocks.length === 0 ? (
+               <div className="p-8 text-center font-mono text-sm text-on-surface-variant bg-[#0a0a0a] border border-[#333] rounded-xl">
+                 No hay materias inscriptas.
+               </div>
+            ) : (
+              [2,3,4,5,6,7].map(diaNum => {
+                const materiasDia = blocks.filter(b => b.dia_semana === diaNum).sort((a,b) => a.hora_inicio.localeCompare(b.hora_inicio));
+                if (materiasDia.length === 0) return null;
+                
+                return (
+                  <div key={diaNum} className="bg-[#0a0a0a] border border-[#333] rounded-xl p-4 md:p-6 shadow-sm">
+                    <h3 className="font-mono text-[10px] tracking-widest text-on-surface-variant mb-4 border-b border-[#333] pb-2 uppercase">
+                      {mapDiaString(diaNum)}
+                    </h3>
+                    <div className="flex flex-col gap-3">
+                      {materiasDia.map((block, idx) => (
+                        <div key={idx} className="flex flex-col md:flex-row items-start md:items-center justify-between p-3 md:p-4 bg-[#111] border border-[#222] rounded-lg hover:border-[#444] transition-colors gap-3">
+                          <div className="flex-1 w-full">
+                            <h4 className="font-bold text-primary font-body-sm mb-1">{block.materia}</h4>
+                            <p className="text-[11px] font-mono text-on-surface-variant truncate">{block.docente}</p>
+                          </div>
+                          <div className="flex flex-wrap md:flex-nowrap gap-2 w-full md:w-auto">
+                            <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-[#000] py-1 px-2.5 rounded border border-[#333]">
+                              <Clock className="w-3.5 h-3.5" /> {block.hora_inicio} - {block.hora_fin}
+                            </span>
+                            <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-[#000] py-1 px-2.5 rounded border border-[#333]">
+                              <MapPin className="w-3.5 h-3.5" /> 
+                              <span className="truncate max-w-[120px]">{block.aula_oficial}</span>
+                            </span>
+                          </div>
                         </div>
-                        <div className="grid grid-cols-2 gap-3 min-w-[280px]">
-                          <span className="flex items-center justify-center gap-2 text-sm text-on-surface bg-surface-container py-1.5 px-3 rounded-full border border-outline-variant">
-                            <Clock className="w-4 h-4 text-primary" /> {block.hora_inicio} - {block.hora_fin}
-                          </span>
-                          <span className="flex items-center justify-center gap-2 text-sm text-on-surface bg-surface-container py-1.5 px-3 rounded-full border border-outline-variant">
-                            <MapPin className="w-4 h-4 text-secondary" /> 
-                            <span className="truncate max-w-[100px]">{block.aula_oficial}</span>
-                          </span>
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
-              );
-            })
-          )}
-        </div>
-      )}
+                );
+              })
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

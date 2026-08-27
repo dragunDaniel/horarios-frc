@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>University Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#454747",
+                      "error-container": "#93000a",
+                      "on-primary": "#2f3131",
+                      "surface-variant": "#353534",
+                      "error": "#ffb4ab",
+                      "primary-container": "#e2e2e2",
+                      "on-secondary-fixed-variant": "#004397",
+                      "tertiary-fixed": "#e2e2e2",
+                      "surface": "#131313",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "secondary": "#aec6ff",
+                      "surface-container-high": "#2a2a2a",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-container": "#00275e",
+                      "primary-fixed": "#e2e2e2",
+                      "tertiary": "#ffffff",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#131313",
+                      "inverse-surface": "#e5e2e1",
+                      "on-secondary": "#002e6b",
+                      "background": "#131313",
+                      "inverse-primary": "#5d5f5f",
+                      "outline": "#8e9192",
+                      "surface-tint": "#c6c6c7",
+                      "on-surface-variant": "#c4c7c8",
+                      "secondary-fixed-dim": "#aec6ff",
+                      "on-tertiary": "#2f3131",
+                      "tertiary-container": "#e2e2e2",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "surface-container-low": "#1c1b1b",
+                      "on-tertiary-container": "#636565",
+                      "on-primary-container": "#636565",
+                      "on-background": "#e5e2e1",
+                      "primary": "#ffffff",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-error": "#690005",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-secondary-fixed": "#001a43",
+                      "surface-container": "#201f1f",
+                      "secondary-container": "#508eff",
+                      "inverse-on-surface": "#313030",
+                      "on-primary-fixed": "#1a1c1c",
+                      "outline-variant": "#444748",
+                      "primary-fixed-dim": "#c6c6c7",
+                      "surface-bright": "#3a3939",
+                      "on-primary-fixed-variant": "#454747",
+                      "surface-container-highest": "#353534"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "4px",
+                      "section-gap": "64px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "16px",
+                      "stack-md": "16px",
+                      "container-max": "1200px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Geist"
+                      ],
+                      "mono": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #000000;
+        }
+        .card-bg {
+            background-color: #0a0a0a;
+        }
+        .thin-border {
+            border: 1px solid #333333;
+        }
+      </style>
+</head>
+<body class="text-on-surface font-body-lg antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-stack-lg bg-background border-r border-outline-variant text-primary h-screen w-64 fixed left-0 top-0 z-50">
+<div class="px-gutter mb-stack-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-primary mb-unit">Engineering Portal</h1>
+<p class="text-label-caps font-label-caps text-on-surface-variant">v2.4.0</p>
+</div>
+<ul class="flex flex-col gap-unit w-full">
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-primary border-l border-primary bg-surface-container-low transition-all duration-150 ease-in-out w-full" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-caps font-label-caps">Inicio</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-150 ease-in-out w-full" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-caps font-label-caps">Situación Académica</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-150 ease-in-out w-full" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-caps font-label-caps">Horarios</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-150 ease-in-out w-full" href="#">
+<span class="material-symbols-outlined" data-icon="import_contacts">import_contacts</span>
+<span class="text-label-caps font-label-caps">Materias</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-gutter py-stack-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all duration-150 ease-in-out w-full" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-label-caps font-label-caps">Perfil</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto px-gutter flex items-center gap-stack-sm">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover thin-border" data-alt="A detailed headshot of a university student looking professional and focused, set against a dark grey background. High contrast, sharp lighting, modern engineering student aesthetic. Monochromatic tones with a hint of cool blue light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtM5g0CzKQWi_pVJwPmRJGdKC6jl6N42p_lh6H2wiDWedzynJu9GdWwi3KdzblCKZDU_NI3UWAJ-IxKDbDOO1neLYQFTM21alGsNKrbKiGwWjwgNNcbJvclx26NNOElum6OokNQK98DqFg9uRI42zxVb7rR6BpYsYwICCo696g5Jx191qANFAFtLY9GbKJXcbhHhD-b4qOHCD4DGKKI-MqUCFZ5ikTdRyy3VfI4QBJg73KOB97sLHj"/>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Julián R.</span>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="hidden md:flex justify-between items-center px-gutter h-16 ml-64 bg-background border-b border-outline-variant text-primary fixed top-0 right-0 w-[calc(100%-16rem)] z-40 transition-opacity duration-200">
+<div class="flex-1 flex items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-stack-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-[#0a0a0a] border border-[#333333] text-primary rounded pl-10 pr-4 py-1 text-body-sm focus:outline-none focus:border-primary transition-colors" placeholder="Buscar..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Student avatar" class="w-8 h-8 rounded-full object-cover thin-border ml-stack-sm" data-alt="A detailed headshot of a university student looking professional and focused, set against a dark grey background. High contrast, sharp lighting, modern engineering student aesthetic. Monochromatic tones with a hint of cool blue light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkDQ3AT0nq9Tgdescks0i4kpLhHBXfv_SwR8XAkyezTUn3NNSGpZLE7ALGV0VYws779i167eD5J9Gwz_MMp76xVxQF8Zp3L-VFNES76_JcBtXLB0FYoMGvAQ42XYRyE65NleTjsvTI4blpJTBn5BOzvX_ThjLvTaRwUsnNospoZYXEcb-YLLR7Cy_0y_yl0YvqXHDgBG1cw2N8sIPC6bWdSdI2cAWFDkALw62Zkk-ZSlpl5uZUAgF7"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 md:ml-64 px-gutter pb-section-gap max-w-container-max mx-auto">
+<!-- Welcome Header -->
+<header class="mb-section-gap">
+<h2 class="text-display font-display text-primary mb-stack-sm">Bienvenido, Julián</h2>
+<p class="text-headline-md font-headline-md text-on-surface-variant">Resumen académico del semestre actual.</p>
+</header>
+<!-- Academic Stats Row (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-section-gap">
+<div class="card-bg thin-border p-gutter rounded flex flex-col justify-between h-40 hover:bg-[#111111] transition-colors group">
+<div class="flex justify-between items-start mb-stack-md">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider group-hover:text-primary transition-colors">Materias Aprobadas</h3>
+<span class="material-symbols-outlined text-on-surface-variant">task_alt</span>
+</div>
+<div class="flex items-baseline gap-unit">
+<span class="text-display font-display text-primary">12</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">/ 40</span>
+</div>
+</div>
+<div class="card-bg thin-border p-gutter rounded flex flex-col justify-between h-40 hover:bg-[#111111] transition-colors group">
+<div class="flex justify-between items-start mb-stack-md">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider group-hover:text-primary transition-colors">Promedio General</h3>
+<span class="material-symbols-outlined text-on-surface-variant">trending_up</span>
+</div>
+<div class="flex items-baseline gap-unit">
+<span class="text-display font-display text-primary">8.42</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">histórico</span>
+</div>
+</div>
+<div class="card-bg thin-border p-gutter rounded flex flex-col justify-between h-40 hover:bg-[#111111] transition-colors group relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-transparent to-[#111111] opacity-50"></div>
+<div class="relative z-10 flex justify-between items-start mb-stack-md">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider group-hover:text-primary transition-colors">Créditos</h3>
+<span class="material-symbols-outlined text-on-surface-variant">toll</span>
+</div>
+<div class="relative z-10 flex flex-col gap-stack-sm">
+<div class="flex items-baseline gap-unit">
+<span class="text-display font-display text-primary">96</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">/ 240</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-[#222222] rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 40%;"></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-t border-[#333333] mb-section-gap"/>
+<!-- Recent Activity Section -->
+<section>
+<div class="flex justify-between items-end mb-stack-lg">
+<h3 class="text-headline-md font-headline-md text-primary">Actividad Reciente</h3>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary flex items-center gap-unit transition-colors" href="#">
+                    Ver todo <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Activity List -->
+<div class="card-bg thin-border rounded flex flex-col">
+<div class="p-stack-md border-b border-[#333333]">
+<h4 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider">Últimas Calificaciones</h4>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between p-stack-md border-b border-[#222222] hover:bg-[#111111] transition-colors">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded bg-[#171717] thin-border flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<div>
+<p class="text-body-lg font-body-lg text-primary font-medium">Análisis Matemático II</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Segundo Parcial</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block bg-[#171717] thin-border text-primary px-2 py-1 rounded text-mono font-mono mb-1">8.5</span>
+<p class="text-label-caps font-label-caps text-on-surface-variant">Hace 2 días</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-stack-md border-b border-[#222222] hover:bg-[#111111] transition-colors">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded bg-[#171717] thin-border flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="text-body-lg font-body-lg text-primary font-medium">Estructuras de Datos</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Trabajo Práctico 3</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block bg-[#171717] thin-border text-primary px-2 py-1 rounded text-mono font-mono mb-1">9.0</span>
+<p class="text-label-caps font-label-caps text-on-surface-variant">Hace 5 días</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-stack-md hover:bg-[#111111] transition-colors">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded bg-[#171717] thin-border flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<p class="text-body-lg font-body-lg text-primary font-medium">Física I</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Primer Parcial</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block bg-[#171717] thin-border text-primary px-2 py-1 rounded text-mono font-mono mb-1">7.0</span>
+<p class="text-label-caps font-label-caps text-on-surface-variant">Hace 1 semana</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Schedule Mini -->
+<div class="card-bg thin-border rounded flex flex-col">
+<div class="p-stack-md border-b border-[#333333]">
+<h4 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider">Próximos Eventos</h4>
+</div>
+<div class="p-gutter flex-1 flex flex-col gap-stack-md relative">
+<!-- Timeline Line -->
+<div class="absolute left-8 top-gutter bottom-gutter w-px bg-[#333333]"></div>
+<div class="relative pl-stack-lg flex gap-stack-md items-start">
+<div class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-[#0a0a0a]"></div>
+<div>
+<p class="text-label-caps font-label-caps text-primary mb-1">Hoy, 14:00 - 16:00</p>
+<div class="bg-[#171717] thin-border p-stack-md rounded">
+<p class="text-body-lg font-body-lg text-primary">Sistemas Operativos</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-unit mt-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Lab 4, Pabellón B
+                                    </p>
+</div>
+</div>
+</div>
+<div class="relative pl-stack-lg flex gap-stack-md items-start">
+<div class="absolute left-[-5px] top-1 w-3 h-3 rounded-full bg-[#333333] ring-4 ring-[#0a0a0a]"></div>
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">Mañana, 09:00 - 11:30</p>
+<div class="bg-transparent border border-[#222222] p-stack-md rounded opacity-70">
+<p class="text-body-lg font-body-lg text-primary">Álgebra Lineal</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-unit mt-1">
+<span class="material-symbols-outlined text-[14px]">event_note</span> Entrega TP Final
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

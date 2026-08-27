@@ -1,0 +1,117 @@
+"use client";
+
+import { useEffect, useState, useMemo } from 'react';
+import { CheckCircle2, Clock, Lock, Circle, AlertTriangle } from 'lucide-react';
+
+export default function HorizontalMap() {
+  const [loading, setLoading] = useState(true);
+  const [materias, setMaterias] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/progress", { cache: "no-store" })
+      .then(res => res.json())
+      .then((data: any) => {
+        if (data.materias) {
+          setMaterias(data.materias);
+        }
+        setLoading(false);
+      })
+      .catch(console.error);
+  }, []);
+
+  // Compute active focus years
+  const focusYears = useMemo(() => {
+    const years = new Set<number>();
+    materias.forEach(m => {
+      if (m.estado === 'cursando') {
+        years.add(m.nivel);
+      }
+    });
+    // If no subjects in progress, fallback to highest regular/aprobada + 1, or just 1
+    if (years.size === 0) {
+      let maxApprovedYear = 0;
+      materias.forEach(m => {
+        if (m.estado === 'aprobada' || m.estado === 'regular') {
+          maxApprovedYear = Math.max(maxApprovedYear, m.nivel);
+        }
+      });
+      years.add(Math.min(maxApprovedYear + 1, 5));
+    }
+    return Array.from(years);
+  }, [materias]);
+
+  const minFocusYear = Math.min(...focusYears);
+  const maxFocusYear = Math.max(...focusYears);
+
+  // Group by year
+  const yearsArray = [1, 2, 3, 4, 5];
+  const materiasByYear = yearsArray.map(year => {
+    return {
+      year,
+      subjects: materias.filter(m => m.nivel === year).sort((a, b) => a.id - b.id)
+    };
+  });
+
+  const getVisibilityClass = (year: number) => {
+    if (year >= minFocusYear && year <= maxFocusYear) return "col-focus";
+    if (year === minFocusYear - 1 || year === maxFocusYear + 1) return "col-context";
+    return "col-periphery";
+  };
+
+  const getStatusUI = (status: string, isException = false) => {
+    if (status === 'aprobada') return { icon: CheckCircle2, color: "text-on-surface-variant", label: "Aprobada", border: "border-[#222]" };
+    if (status === 'regular') return { icon: CheckCircle2, color: "text-primary", label: "Regular", border: "border-[#333]" };
+    if (status === 'cursando') return { icon: Clock, color: "text-primary", label: "En curso", border: "border-[#555] bg-[#111]" };
+    // Pendiente
+    if (isException) return { icon: AlertTriangle, color: "text-primary", label: "Pendiente", border: "exception-high-visibility", isAlert: true };
+    return { icon: Lock, color: "text-[#555]", label: "Pendiente", border: "border-[#222] opacity-50" };
+  };
+
+  if (loading) {
+    return <div className="flex-1 flex items-center justify-center font-mono text-sm text-on-surface-variant">Cargando mapa...</div>;
+  }
+
+  return (
+    <div className="flex-1 overflow-x-auto hide-scrollbar map-container py-stack-md relative h-full">
+      <div className="flex px-gutter gap-section-gap min-w-max h-full">
+        {materiasByYear.map(({ year, subjects }) => {
+          const visibilityClass = getVisibilityClass(year);
+          return (
+            <div key={year} className={`w-64 flex flex-col ${visibilityClass}`}>
+              <div className="font-mono text-[10px] text-on-surface-variant mb-6 tracking-widest border-b border-[#333] pb-2 uppercase">
+                {year}.º AÑO
+              </div>
+              <div className="space-y-4">
+                {subjects.map(subject => {
+                  // If it's a pending subject in a periphery/context year AND it's before our focus year, it's an exception!
+                  const isException = (visibilityClass === 'col-periphery' || visibilityClass === 'col-context') 
+                                      && subject.estado === 'pendiente' 
+                                      && year < minFocusYear;
+                  
+                  const ui = getStatusUI(subject.estado, isException);
+                  const Icon = ui.icon;
+
+                  return (
+                    <div key={subject.id} className={`subject-block p-3 rounded flex items-start gap-3 ${ui.border}`}>
+                      <Icon className={`w-4 h-4 mt-0.5 ${ui.color}`} />
+                      <div>
+                        <div className={`font-body-sm ${ui.isAlert ? 'text-primary font-semibold' : (subject.estado === 'cursando' ? 'text-primary font-semibold' : 'text-on-surface-variant')}`}>
+                          {subject.nombre}
+                        </div>
+                        {(subject.estado === 'cursando' || isException) && (
+                          <div className={`font-mono text-[10px] mt-1 ${ui.isAlert ? 'text-primary' : (subject.estado === 'cursando' ? 'text-primary' : 'text-on-surface-variant')}`}>
+                            {ui.label}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

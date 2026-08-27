@@ -3,7 +3,6 @@
 import { useEffect, useCallback, useState } from 'react';
 import {
   ReactFlow,
-  Controls,
   Background,
   useNodesState,
   useEdgesState,
@@ -14,53 +13,25 @@ import {
   Edge
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { CheckCircle2, Clock, Hourglass, Lock } from 'lucide-react';
 
-const CustomSubjectNode = ({ data }: any) => {
-  const getStatusConfig = (status: string) => {
-    switch (status) {
-      case 'aprobada':
-        return { 
-          borderColor: 'border-[#4ade80]', 
-          bg: 'bg-[#4ade80]/10', 
-          icon: <CheckCircle2 className="w-4 h-4 text-[#4ade80]" />
-        };
-      case 'regular':
-        return { 
-          borderColor: 'border-[#facc15]', 
-          bg: 'bg-[#facc15]/10', 
-          icon: <Hourglass className="w-4 h-4 text-[#facc15]" />
-        };
-      case 'cursando':
-        return { 
-          borderColor: 'border-[#3D8BFF]', 
-          bg: 'bg-[#3D8BFF]/10', 
-          icon: <Clock className="w-4 h-4 text-[#3D8BFF]" />
-        };
-      default: // pendiente
-        return { 
-          borderColor: 'border-outline-variant', 
-          bg: 'bg-surface-container', 
-          icon: <Lock className="w-4 h-4 text-outline" />,
-          opacity: 'opacity-70'
-        };
-    }
-  };
-
-  const config = getStatusConfig(data.status);
+const CustomSubjectNode = ({ data, selected }: any) => {
+  const isHovered = data.isHovered;
+  const isDimmed = data.isDimmed;
+  
+  const opacity = isDimmed ? 'opacity-20' : 'opacity-100';
+  const border = (isHovered || selected) ? 'border-primary' : 'border-[#333]';
+  const bg = (isHovered || selected) ? 'bg-[#1a1a1a]' : 'bg-[#0a0a0a]';
+  const textColor = (isHovered || selected) ? 'text-primary' : 'text-on-surface-variant';
 
   return (
-    <div className={`w-[250px] p-4 rounded-lg border-2 ${config.borderColor} ${config.bg} ${config.opacity || ''} shadow-sm shadow-black/40 relative group bg-surface-container hover:-translate-y-1 transition-transform duration-200`}>
-      <Handle type="target" position={Position.Left} className="w-2 h-2 !bg-outline-variant" />
-      
-      <div className="flex justify-between items-start mb-2">
-        <span className="text-sm text-on-surface-variant font-bold">{data.codigo}</span>
-        {config.icon}
-      </div>
-      <h4 className="text-sm font-bold text-on-surface mb-1">{data.label}</h4>
-      <p className="text-xs text-on-surface-variant">{data.details}</p>
-      
-      <Handle type="source" position={Position.Right} className="w-2 h-2 !bg-outline-variant" />
+    <div 
+      className={`w-[180px] p-3 rounded border ${border} ${bg} ${opacity} transition-all duration-300 shadow-sm relative group bg-surface-container`}
+      onMouseEnter={data.onMouseEnter}
+      onMouseLeave={data.onMouseLeave}
+    >
+      <Handle type="target" position={Position.Left} className="w-1 h-1 !bg-transparent !border-none" />
+      <h4 className={`text-xs font-mono tracking-tight ${textColor}`}>{data.label}</h4>
+      <Handle type="source" position={Position.Right} className="w-1 h-1 !bg-transparent !border-none" />
     </div>
   );
 };
@@ -73,6 +44,8 @@ export default function SubjectGraph() {
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [loading, setLoading] = useState(true);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  const [originalData, setOriginalData] = useState<any>(null);
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
@@ -81,53 +54,81 @@ export default function SubjectGraph() {
       .then(res => res.json())
       .then((data: any) => {
         if (!data.materias) return;
-
-        // Auto layout logic (naive row/col based on level for MVP)
-        const newNodes: Node[] = data.materias.map((m: any, i: number) => {
-          // Find how many items exist in this level before this one
-          const peers = data.materias.filter((x: any) => x.nivel === m.nivel);
-          const indexInLevel = peers.findIndex((x: any) => x.id === m.id);
-
-          return {
-            id: m.id.toString(),
-            type: 'subjectNode',
-            position: { x: (m.nivel - 1) * 350, y: indexInLevel * 150 + 100 },
-            data: { 
-              label: m.nombre, 
-              codigo: m.codigo?.toString().padStart(2, '0') || m.id, 
-              status: m.estado, 
-              details: `${m.modalidad === 'A' ? 'Anual' : 'Cuatrimestral'} • ${m.carga_horaria_semanal} hs` 
-            },
-          };
-        });
-
-        const getEdgeColor = (sourceId: string) => {
-          const sourceNode = data.materias.find((m:any) => m.id.toString() === sourceId);
-          if(sourceNode?.estado === 'aprobada') return '#4ade80';
-          if(sourceNode?.estado === 'regular') return '#facc15';
-          return '#414754';
-        };
-
-        const newEdges: Edge[] = data.correlativas.map((c: any) => ({
-          id: `e${c.source}-${c.target}`,
-          source: c.source.toString(),
-          target: c.target.toString(),
-          animated: true,
-          style: { stroke: getEdgeColor(c.source.toString()), strokeWidth: 2 }
-        }));
-
-        setNodes(newNodes);
-        setEdges(newEdges);
+        setOriginalData(data);
         setLoading(false);
       })
       .catch(console.error);
-  }, [setNodes, setEdges]);
+  }, []);
+
+  useEffect(() => {
+    if (!originalData) return;
+    const { materias, correlativas } = originalData;
+
+    // Calculate connected edges and nodes for hover effect
+    const connectedEdges = new Set<string>();
+    const connectedNodes = new Set<string>();
+    
+    if (hoveredNode) {
+      connectedNodes.add(hoveredNode);
+      correlativas.forEach((c: any) => {
+        if (c.source.toString() === hoveredNode || c.target.toString() === hoveredNode) {
+          connectedEdges.add(`e${c.source}-${c.target}`);
+          connectedNodes.add(c.source.toString());
+          connectedNodes.add(c.target.toString());
+        }
+      });
+    }
+
+    const newNodes: Node[] = materias.map((m: any, i: number) => {
+      const peers = materias.filter((x: any) => x.nivel === m.nivel);
+      const indexInLevel = peers.findIndex((x: any) => x.id === m.id);
+      
+      const idStr = m.id.toString();
+      const isDimmed = hoveredNode !== null && !connectedNodes.has(idStr);
+      const isHovered = hoveredNode === idStr;
+
+      return {
+        id: idStr,
+        type: 'subjectNode',
+        position: { x: (m.nivel - 1) * 220, y: indexInLevel * 80 + 50 },
+        data: { 
+          label: m.nombre,
+          isHovered,
+          isDimmed,
+          onMouseEnter: () => setHoveredNode(idStr),
+          onMouseLeave: () => setHoveredNode(null)
+        },
+      };
+    });
+
+    const newEdges: Edge[] = correlativas.map((c: any) => {
+      const edgeId = `e${c.source}-${c.target}`;
+      const isDimmed = hoveredNode !== null && !connectedEdges.has(edgeId);
+      const isHighlighted = hoveredNode !== null && connectedEdges.has(edgeId);
+      
+      return {
+        id: edgeId,
+        source: c.source.toString(),
+        target: c.target.toString(),
+        animated: isHighlighted,
+        style: { 
+          stroke: isHighlighted ? '#ffffff' : '#333333', 
+          strokeWidth: isHighlighted ? 2 : 1,
+          opacity: isDimmed ? 0.1 : 1,
+          transition: 'all 0.3s ease'
+        }
+      };
+    });
+
+    setNodes(newNodes);
+    setEdges(newEdges);
+  }, [originalData, hoveredNode, setNodes, setEdges]);
 
   return (
-    <div className="w-full h-[600px] border border-outline-variant rounded-xl overflow-hidden bg-background relative">
+    <div className="w-full h-[600px] border border-[#333] rounded-xl overflow-hidden bg-[#000] relative">
       {loading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/80 text-on-surface-variant font-bold">
-          Cargando Plan de Estudios...
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/80 font-mono text-sm text-on-surface-variant">
+          Generando grafo...
         </div>
       )}
       <ReactFlow
@@ -139,19 +140,11 @@ export default function SubjectGraph() {
         nodeTypes={nodeTypes}
         fitView
         colorMode="dark"
-        className="bg-background"
+        className="bg-black"
+        minZoom={0.2}
       >
-        <Background color="#2a2a2a" gap={16} />
-        <Controls className="bg-surface-container border-outline-variant fill-on-surface" />
+        <Background color="#111" gap={20} size={1} />
       </ReactFlow>
-
-      {/* Legend */}
-      <div className="absolute top-4 left-4 z-10 flex gap-4 p-3 bg-surface-container/90 backdrop-blur-md rounded-lg border border-outline-variant shadow-lg shadow-black/20">
-        <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#4ade80]"></div><span className="text-xs text-on-surface">Aprobada</span></div>
-        <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#facc15]"></div><span className="text-xs text-on-surface">Regular</span></div>
-        <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#3D8BFF]"></div><span className="text-xs text-on-surface">Cursando</span></div>
-        <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#414754]"></div><span className="text-xs text-on-surface">Pendiente</span></div>
-      </div>
     </div>
   );
 }

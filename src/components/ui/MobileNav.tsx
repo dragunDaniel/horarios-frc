@@ -1,75 +1,84 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { 
-  Menu, X, Calendar, TrendingUp, Users, Share2, Edit, CheckSquare, LogOut, Settings
+  Calendar, TrendingUp, Users, Settings, PlusCircle
 } from "lucide-react";
+import { useState } from "react";
 
 export default function MobileNav() {
-  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const [showAddMenu, setShowAddMenu] = useState(false);
+
+  const navItems = [
+    { href: "/dashboard", icon: Calendar, label: "Horario" },
+    { href: "/dashboard/academico", icon: TrendingUp, label: "Progreso" },
+    { href: "action:add", icon: PlusCircle, label: "Añadir", special: true },
+    { href: "/dashboard/companeros", icon: Users, label: "Red" },
+    { href: "/dashboard/perfil", icon: Settings, label: "Ajustes" },
+  ];
 
   return (
     <>
-      {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 bg-surface-container-low border-b border-surface-container-high sticky top-0 z-40">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+      {/* Mobile Top Header */}
+      <div className="md:hidden flex items-center justify-between px-gutter h-16 bg-background/80 backdrop-blur-md border-b border-[#333] sticky top-0 z-40">
+        <div className="flex items-center gap-stack-sm">
+          <div className="w-8 h-8 rounded bg-[#1a1a1a] border border-[#333] flex items-center justify-center">
             <Calendar className="w-4 h-4 text-primary" />
           </div>
-          <h2 className="text-on-surface font-headline-sm text-lg font-bold">Horarios FRC</h2>
+          <h2 className="font-mono text-body-lg font-bold text-primary">Horarios FRC</h2>
         </div>
-        <button onClick={() => setIsOpen(true)} className="p-2 bg-surface-container rounded-md border border-outline-variant">
-          <Menu className="w-5 h-5 text-on-surface" />
-        </button>
       </div>
 
-      {/* Fullscreen Mobile Menu Overlay */}
-      {isOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-surface flex flex-col animate-in fade-in zoom-in-95 duration-200">
-          <div className="flex items-center justify-between p-4 border-b border-surface-container-high">
-            <h2 className="text-on-surface font-headline-sm text-lg font-bold ml-2">Menú Principal</h2>
-            <button onClick={() => setIsOpen(false)} className="p-2 bg-surface-container rounded-md border border-outline-variant">
-              <X className="w-5 h-5 text-on-surface" />
-            </button>
-          </div>
-
-          <nav className="flex-1 overflow-y-auto p-4 space-y-2">
-            <div className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2 mt-2 px-2">Principal</div>
-            <Link onClick={() => setIsOpen(false)} href="/dashboard" className="flex items-center gap-3 text-on-surface px-4 py-3 bg-surface-container hover:bg-surface-container-high rounded-lg">
-              <Calendar className="w-5 h-5 text-primary" /> <span className="font-semibold">Mi Horario</span>
+      {/* Floating Add Menu (Glassmorphism Modal) */}
+      {showAddMenu && (
+        <div className="md:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowAddMenu(false)}>
+          <div className="w-full bg-[#111] border border-[#333] rounded-xl p-4 flex flex-col gap-2 animate-in slide-in-from-bottom-4" onClick={(e) => e.stopPropagation()}>
+            <div className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider mb-2">Acciones</div>
+            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-horario" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
+              <Calendar className="w-5 h-5" /> <span className="font-body-sm">Armar Horario</span>
             </Link>
-            <Link onClick={() => setIsOpen(false)} href="/dashboard/academico" className="flex items-center gap-3 text-on-surface px-4 py-3 bg-surface-container hover:bg-surface-container-high rounded-lg">
-              <TrendingUp className="w-5 h-5 text-primary" /> <span className="font-semibold">Situación Académica</span>
+            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-academico" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
+              <TrendingUp className="w-5 h-5" /> <span className="font-body-sm">Actualizar Estado Académico</span>
             </Link>
-
-            <div className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2 mt-6 px-2">Social</div>
-            <Link onClick={() => setIsOpen(false)} href="/dashboard/companeros" className="flex items-center gap-3 text-on-surface px-4 py-3 bg-surface-container hover:bg-surface-container-high rounded-lg">
-              <Users className="w-5 h-5 text-primary" /> <span className="font-semibold">Compañeros</span>
-            </Link>
-            <Link onClick={() => setIsOpen(false)} href="/dashboard/compartir" className="flex items-center gap-3 text-on-surface px-4 py-3 bg-surface-container hover:bg-surface-container-high rounded-lg">
-              <Share2 className="w-5 h-5 text-primary" /> <span className="font-semibold">Compartir</span>
-            </Link>
-
-            <div className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2 mt-6 px-2">Carga de Datos</div>
-            <Link onClick={() => setIsOpen(false)} href="/dashboard/configurar-horario" className="flex items-center gap-3 text-on-surface px-4 py-3 bg-surface-container hover:bg-surface-container-high rounded-lg">
-              <Edit className="w-5 h-5 text-primary" /> <span className="font-semibold">Armar Horario</span>
-            </Link>
-            <Link onClick={() => setIsOpen(false)} href="/dashboard/configurar-academico" className="flex items-center gap-3 text-on-surface px-4 py-3 bg-surface-container hover:bg-surface-container-high rounded-lg">
-              <CheckSquare className="w-5 h-5 text-primary" /> <span className="font-semibold">Actualizar Estado</span>
-            </Link>
-          </nav>
-
-          <div className="p-4 border-t border-surface-container-high space-y-2">
-            <Link onClick={() => setIsOpen(false)} href="/dashboard/perfil" className="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant bg-surface-container">
-              <Settings className="w-5 h-5" /> Configuración
-            </Link>
-            <button onClick={() => setIsOpen(false)} className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-error bg-error/10">
-              <LogOut className="w-5 h-5" /> Cerrar Sesión
-            </button>
+            <button onClick={() => setShowAddMenu(false)} className="mt-2 text-on-surface-variant font-body-sm py-2">Cancelar</button>
           </div>
         </div>
       )}
+
+      {/* Bottom Navigation Bar */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-[#333] z-40 pb-safe">
+        <nav className="flex justify-around items-center h-full px-2">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            const Icon = item.icon;
+            
+            if (item.special) {
+              return (
+                <button 
+                  key="add-btn"
+                  onClick={() => setShowAddMenu(!showAddMenu)}
+                  className="flex flex-col items-center justify-center w-12 h-12 -mt-6 rounded-full bg-primary text-background shadow-lg shadow-primary/20 border-4 border-background"
+                >
+                  <Icon className="w-6 h-6" />
+                </button>
+              );
+            }
+
+            return (
+              <Link 
+                key={item.href} 
+                href={item.href}
+                className={`flex flex-col items-center justify-center w-16 h-full gap-1 transition-colors ${isActive ? 'text-primary' : 'text-on-surface-variant hover:text-on-surface'}`}
+              >
+                <Icon className={`w-5 h-5 ${isActive ? 'fill-primary/10' : ''}`} />
+                <span className="text-[10px] font-mono tracking-tighter">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
     </>
   );
 }
