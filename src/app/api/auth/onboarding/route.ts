@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   try {
     env = getRequestContext().env;
   } catch (e) {
-    env = process.env;
+    env = typeof process !== 'undefined' ? process.env : {};
   }
   
   const db = env.DB;
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     // 2. Establecemos la cookie real de sesión
     response.cookies.set("session_token", `jwt_placeholder_id_${result?.id}`, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
       path: "/",
       maxAge: 60 * 60 * 24 * 7 // 1 semana
     });

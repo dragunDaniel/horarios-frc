@@ -12,8 +12,7 @@ export function getDB(): D1Database {
   try {
     env = getRequestContext().env as unknown as CloudflareEnv;
   } catch (e) {
-    // Fallback para el entorno local con `next dev`
-    env = process.env as unknown as CloudflareEnv;
+    env = typeof process !== 'undefined' ? process.env as unknown as CloudflareEnv : {} as CloudflareEnv;
   }
 
   if (!env || !env.DB) {

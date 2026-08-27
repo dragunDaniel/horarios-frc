@@ -15,12 +15,12 @@ export async function GET(req: NextRequest) {
   }
 
   // 2. Extraer variables de entorno (Bindings de Cloudflare)
-  let env: CloudflareEnv;
+  let env: any;
   try {
-    env = getRequestContext().env as CloudflareEnv;
+    env = getRequestContext().env;
   } catch (e) {
     // Fallback para entorno de desarrollo local con 'next dev'
-    env = process.env as unknown as CloudflareEnv;
+    env = typeof process !== 'undefined' ? process.env : {};
   }
 
   const clientId = env.GOOGLE_CLIENT_ID;
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
     // TODO: Firmar un JWT real con env.SESSION_SECRET usando Web Crypto API u oslo
     response.cookies.set("session_token", `jwt_placeholder_id_${userResult.id}`, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
       path: "/",
       maxAge: 60 * 60 * 24 * 7 // 1 semana
     });
@@ -88,7 +88,7 @@ export async function GET(req: NextRequest) {
     // TODO: En producción, esto debe estar cifrado (JWE) para evitar su manipulación.
     response.cookies.set("onboarding_data", tempOnboardingData, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
       path: "/",
       maxAge: 60 * 30 // 30 minutos
     });
