@@ -1,5 +1,4 @@
 -- Limpiar datos existentes
-DELETE FROM horarios_comision;
 DELETE FROM bloques_horarios;
 DELETE FROM comisiones;
 
@@ -22,41 +21,8 @@ INSERT INTO comisiones (id, materia_id, periodo_id, docente, aula_oficial) VALUE
 (113, 3, 1, 'Prof. 1K3', '1K3'),
 (114, 7, 1, 'Prof. 1K3', '1K3');
 
--- Inserción de horarios_comision (comision_id, dia_semana, hora_inicio, hora_fin)
+-- Inserción de bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin)
 -- Lunes=2, Martes=3, Miercoles=4, Jueves=5, Viernes=6
-INSERT INTO horarios_comision (comision_id, dia_semana, hora_inicio, hora_fin) VALUES
-(100, 2, '08:00', '10:25'),
-(100, 3, '08:00', '09:30'),
-(101, 2, '10:25', '12:50'),
-(101, 4, '12:05', '14:00'),
-(102, 3, '09:40', '11:10'),
-(102, 4, '09:40', '12:05'),
-(103, 5, '08:00', '10:25'),
-(103, 6, '10:25', '12:50'),
-(104, 5, '10:25', '12:50'),
-(104, 6, '08:00', '10:25'),
-(105, 4, '09:40', '11:10'),
-(105, 6, '11:20', '14:00'),
-(106, 2, '10:25', '12:50'),
-(106, 6, '08:00', '09:30'),
-(107, 4, '11:20', '14:00'),
-(107, 6, '09:40', '11:10'),
-(108, 5, '08:00', '10:25'),
-(108, 3, '10:25', '12:50'),
-(109, 3, '08:00', '10:25'),
-(109, 5, '10:25', '12:50'),
-(110, 2, '10:25', '12:05'),
-(110, 3, '08:00', '10:25'),
-(111, 2, '08:00', '10:25'),
-(111, 3, '10:25', '12:05'),
-(112, 3, '12:05', '14:00'),
-(112, 6, '08:00', '10:25'),
-(113, 4, '08:00', '10:25'),
-(113, 5, '10:25', '12:50'),
-(114, 4, '10:25', '12:50'),
-(114, 5, '08:00', '10:25');
-
--- También para bloques_horarios por si acaso
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES
 (100, 2, '08:00', '10:25'),
 (100, 3, '08:00', '09:30'),
