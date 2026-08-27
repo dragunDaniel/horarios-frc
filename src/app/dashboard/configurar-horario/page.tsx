@@ -10,6 +10,7 @@ export default function ConfigurarHorarioPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [selectedMateria, setSelectedMateria] = useState<any | null>(null);
+  const [loadingEnroll, setLoadingEnroll] = useState<number | null>(null);
   
   const fetchMaterias = () => {
     fetch("/api/subjects")
@@ -32,13 +33,15 @@ export default function ConfigurarHorarioPage() {
   const router = useRouter();
   
   const handleEnroll = async (comision_id: number, enroll: boolean) => {
+    setLoadingEnroll(comision_id);
     await fetch("/api/schedule/enroll", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ comision_id, enroll })
     });
     fetchMaterias();
-    router.refresh(); 
+    router.refresh();
+    setLoadingEnroll(null);
   };
 
   const filteredMaterias = materias.filter(m => {
@@ -156,9 +159,18 @@ export default function ConfigurarHorarioPage() {
                         </div>
                         <button
                           onClick={() => handleEnroll(c.id, !c.isEnrolled)}
-                          className={`w-full sm:w-auto px-4 py-1.5 rounded font-mono text-[11px] font-bold transition-colors shrink-0 border ${c.isEnrolled ? 'bg-[#2a1111] text-error hover:bg-[#331111] border-[#552222]' : 'bg-primary text-background hover:bg-tertiary-container border-primary'}`}
+                          disabled={loadingEnroll === c.id}
+                          className={`w-full sm:w-auto px-4 py-1.5 rounded font-mono text-[11px] font-bold transition-colors shrink-0 border relative flex items-center justify-center min-w-[120px] ${c.isEnrolled ? 'bg-[#2a1111] text-error hover:bg-[#331111] border-[#552222]' : 'bg-primary text-background hover:bg-tertiary-container border-primary'} ${loadingEnroll === c.id ? 'opacity-70 cursor-wait' : ''}`}
                         >
-                          {c.isEnrolled ? 'Dar de Baja' : 'Inscribirme'}
+                          {loadingEnroll === c.id ? (
+                            <div className="flex gap-1 items-center justify-center h-4">
+                              <span className="w-1.5 h-1.5 rounded-full bg-current animate-[bounce_1s_infinite_0ms]"></span>
+                              <span className="w-1.5 h-1.5 rounded-full bg-current animate-[bounce_1s_infinite_200ms]"></span>
+                              <span className="w-1.5 h-1.5 rounded-full bg-current animate-[bounce_1s_infinite_400ms]"></span>
+                            </div>
+                          ) : (
+                            c.isEnrolled ? 'Anular Cursado' : 'Registrar Cursado'
+                          )}
                         </button>
                       </div>
 
