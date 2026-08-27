@@ -106,15 +106,30 @@ export default function SubjectGraph() {
       const isDimmed = hoveredNode !== null && !connectedEdges.has(edgeId);
       const isHighlighted = hoveredNode !== null && connectedEdges.has(edgeId);
       
+      const reqState = c.estado_requerido || 'aprobada';
+      const isApprovedReq = reqState === 'aprobada';
+      const isSourceHovered = c.source.toString() === hoveredNode;
+      
+      // Highlight colors
+      const highlightColor = isApprovedReq ? '#4ade80' : '#facc15';
+      const labelText = isSourceHovered 
+        ? (isApprovedReq ? 'Habilita si Aprobada' : 'Habilita si Regular')
+        : (isApprovedReq ? 'Requiere Aprobada' : 'Requiere Regular');
+      
       return {
         id: edgeId,
         source: c.source.toString(),
         target: c.target.toString(),
         animated: isHighlighted,
+        label: isHighlighted ? labelText : undefined,
+        labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
+        labelBgStyle: { fill: '#0a0a0a', fillOpacity: 0.8, stroke: '#333' },
+        labelBgBorderRadius: 4,
+        labelBgPadding: [4, 2],
         style: { 
-          stroke: isHighlighted ? '#ffffff' : '#333333', 
+          stroke: isHighlighted ? highlightColor : '#333333', 
           strokeWidth: isHighlighted ? 2 : 1,
-          opacity: isDimmed ? 0.1 : 1,
+          opacity: isDimmed ? 0.05 : 1,
           transition: 'all 0.3s ease'
         }
       };
