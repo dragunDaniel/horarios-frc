@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import { CheckCircle2, Clock, Lock, Circle, AlertTriangle } from 'lucide-react';
 
 export default function HorizontalMap() {
   const [loading, setLoading] = useState(true);
   const [materias, setMaterias] = useState<any[]>([]);
+  const mapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch("/api/progress", { cache: "no-store" })
@@ -67,12 +68,36 @@ export default function HorizontalMap() {
     return { icon: Lock, color: "text-[#555]", label: "Pendiente", border: "border-[#222] opacity-50" };
   };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!mapRef.current) return;
+    const { clientWidth, scrollWidth } = mapRef.current;
+    if (scrollWidth <= clientWidth) return;
+
+    const rect = mapRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    
+    // We add a bit of padding (e.g. 10%) so you don't have to go to the VERY edge
+    const padding = clientWidth * 0.1;
+    let percentage = (x - padding) / (clientWidth - padding * 2);
+    percentage = Math.max(0, Math.min(1, percentage));
+    
+    const maxScroll = scrollWidth - clientWidth;
+    
+    // Optional: Add smooth transition via css scroll-behavior, or just direct assignment
+    mapRef.current.scrollLeft = maxScroll * percentage;
+  };
+
   if (loading) {
-    return <div className="flex-1 flex items-center justify-center font-mono text-sm text-on-surface-variant">Cargando mapa...</div>;
+    return <div className="flex-1 flex items-center justify-center font-mono text-[11px] text-on-surface-variant">Cargando mapa...</div>;
   }
 
   return (
-    <div className="flex-1 overflow-x-auto hide-scrollbar map-container py-stack-md relative h-full">
+    <div 
+      ref={mapRef}
+      onMouseMove={handleMouseMove}
+      className="flex-1 overflow-x-auto hide-scrollbar map-container py-stack-md relative h-full select-none"
+      style={{ scrollBehavior: 'smooth' }}
+    >
       <div className="flex px-gutter gap-section-gap min-w-max h-full">
         {materiasByYear.map(({ year, subjects }) => {
           const visibilityClass = getVisibilityClass(year);
@@ -83,7 +108,6 @@ export default function HorizontalMap() {
               </div>
               <div className="space-y-4">
                 {subjects.map(subject => {
-                  // If it's a pending subject in a periphery/context year AND it's before our focus year, it's an exception!
                   const isException = (visibilityClass === 'col-periphery' || visibilityClass === 'col-context') 
                                       && subject.estado === 'pendiente' 
                                       && year < minFocusYear;
@@ -93,13 +117,13 @@ export default function HorizontalMap() {
 
                   return (
                     <div key={subject.id} className={`subject-block p-3 rounded flex items-start gap-3 ${ui.border}`}>
-                      <Icon className={`w-4 h-4 mt-0.5 ${ui.color}`} />
+                      <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${ui.color}`} />
                       <div>
-                        <div className={`font-body-sm ${ui.isAlert ? 'text-primary font-semibold' : (subject.estado === 'cursando' ? 'text-primary font-semibold' : 'text-on-surface-variant')}`}>
+                        <div className={`font-body-sm leading-tight ${ui.isAlert ? 'text-primary font-bold' : (subject.estado === 'cursando' ? 'text-primary font-bold' : 'text-on-surface-variant')}`}>
                           {subject.nombre}
                         </div>
                         {(subject.estado === 'cursando' || isException) && (
-                          <div className={`font-mono text-[10px] mt-1 ${ui.isAlert ? 'text-primary' : (subject.estado === 'cursando' ? 'text-primary' : 'text-on-surface-variant')}`}>
+                          <div className={`font-mono text-[10px] mt-1.5 uppercase tracking-widest ${ui.isAlert ? 'text-primary' : 'text-primary'}`}>
                             {ui.label}
                           </div>
                         )}

@@ -79,18 +79,63 @@ export default function SubjectGraph() {
       });
     }
 
-    const newNodes: Node[] = materias.map((m: any, i: number) => {
+    // Pre-calculate hovered node original position and connected sets
+    let hoveredOrigX = 0;
+    let hoveredOrigY = 0;
+    const prereqs: string[] = [];
+    const dependents: string[] = [];
+    
+    if (hoveredNode) {
+      const hNode = materias.find((x: any) => x.id.toString() === hoveredNode);
+      if (hNode) {
+         const peers = materias.filter((x: any) => x.nivel === hNode.nivel);
+         const indexInLevel = peers.findIndex((x: any) => x.id === hNode.id);
+         hoveredOrigX = (hNode.nivel - 1) * 250; // Increased base horizontal spacing
+         hoveredOrigY = indexInLevel * 80 + 50;
+      }
+      
+      correlativas.forEach((c: any) => {
+        if (c.target.toString() === hoveredNode) prereqs.push(c.source.toString());
+        if (c.source.toString() === hoveredNode) dependents.push(c.target.toString());
+      });
+    }
+
+    const newNodes: Node[] = materias.map((m: any) => {
       const peers = materias.filter((x: any) => x.nivel === m.nivel);
       const indexInLevel = peers.findIndex((x: any) => x.id === m.id);
+      
+      const origX = (m.nivel - 1) * 250;
+      const origY = indexInLevel * 80 + 50;
+      let x = origX;
+      let y = origY;
       
       const idStr = m.id.toString();
       const isDimmed = hoveredNode !== null && !connectedNodes.has(idStr);
       const isHovered = hoveredNode === idStr;
 
+      if (hoveredNode && !isDimmed) {
+         if (isHovered) {
+             x = hoveredOrigX;
+             y = hoveredOrigY;
+         } else if (prereqs.includes(idStr)) {
+             const idx = prereqs.indexOf(idStr);
+             const total = prereqs.length;
+             x = hoveredOrigX - 300;
+             y = hoveredOrigY + (idx - (total - 1) / 2) * 90;
+         } else if (dependents.includes(idStr)) {
+             const idx = dependents.indexOf(idStr);
+             const total = dependents.length;
+             x = hoveredOrigX + 300;
+             y = hoveredOrigY + (idx - (total - 1) / 2) * 90;
+         }
+      }
+
       return {
         id: idStr,
         type: 'subjectNode',
-        position: { x: (m.nivel - 1) * 220, y: indexInLevel * 80 + 50 },
+        position: { x, y },
+        className: 'transition-transform duration-500 ease-in-out',
+        hidden: isDimmed,
         data: { 
           label: m.nombre,
           isHovered,
@@ -121,6 +166,7 @@ export default function SubjectGraph() {
         source: c.source.toString(),
         target: c.target.toString(),
         animated: isHighlighted,
+        hidden: isDimmed, // hide edges of irrelevant nodes
         label: isHighlighted ? labelText : undefined,
         labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
         labelBgStyle: { fill: '#0a0a0a', fillOpacity: 0.8, stroke: '#333' },
@@ -129,7 +175,7 @@ export default function SubjectGraph() {
         style: { 
           stroke: isHighlighted ? highlightColor : '#333333', 
           strokeWidth: isHighlighted ? 2 : 1,
-          opacity: isDimmed ? 0.05 : 1,
+          opacity: 1, // we handle visibility via hidden
           transition: 'all 0.3s ease'
         }
       };
