@@ -24,8 +24,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ user
       return NextResponse.json({ error: "No tienes permiso para ver este perfil" }, { status: 403 });
     }
 
-    let schedule = [];
-    let progress = null;
+    let schedule: any[] = [];
+    let progress: any = null;
 
     if (permiso.comparte_horario) {
       const { results } = await db.prepare(`

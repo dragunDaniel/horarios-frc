@@ -16,7 +16,7 @@ export default async function OnboardingPage() {
   const googleData = JSON.parse(onboardingCookie.value);
   const db = getDB();
   
-  let planes = [];
+  let planes: any[] = [];
   try {
     // Obtenemos los planes activos desde D1
     const { results } = await db.prepare(
