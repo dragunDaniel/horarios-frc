@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Search, Clock, MapPin, User, CheckCircle2 } from "lucide-react";
 
 export default function ConfigurarHorarioPage() {
@@ -29,6 +30,8 @@ export default function ConfigurarHorarioPage() {
     fetchMaterias();
   }, []);
 
+  const router = useRouter();
+  
   const handleEnroll = async (comision_id: number, enroll: boolean) => {
     await fetch("/api/schedule/enroll", {
       method: "POST",
@@ -36,6 +39,7 @@ export default function ConfigurarHorarioPage() {
       body: JSON.stringify({ comision_id, enroll })
     });
     fetchMaterias();
+    router.refresh(); // Actualiza el dashboard cuando regrese
   };
 
   const filteredMaterias = materias.filter(m => m.nombre.toLowerCase().includes(searchTerm.toLowerCase()));

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, Clock, Hourglass, Lock } from "lucide-react";
 
 export default function ConfigurarAcademicoPage() {
@@ -18,7 +19,8 @@ export default function ConfigurarAcademicoPage() {
         setLoading(false);
       });
   }, []);
-
+  const router = useRouter();
+  
   const handleUpdate = async (materia_id: number, estado: string) => {
     // Actualización optimista
     setMaterias(prev => prev.map(m => m.id === materia_id ? { ...m, estado } : m));
@@ -28,6 +30,10 @@ export default function ConfigurarAcademicoPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ materia_id, estado })
     });
+    
+    // Forzar a Next.js a purgar el caché del router en el cliente
+    // para que cuando volvamos al dashboard, el grafo se recargue con fetch
+    router.refresh();
   };
 
   // Agrupar por nivel
