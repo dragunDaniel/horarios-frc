@@ -26,7 +26,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
     if (res.ok) {
       router.push("/dashboard");
     } else {
-      const data = await res.json();
+      const data: any = await res.json();
       setError(data.error || "Ocurrió un error");
       setLoading(false);
     }
