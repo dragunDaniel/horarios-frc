@@ -17,7 +17,7 @@ function CompartirContent() {
   const fetchGranted = () => {
     fetch("/api/shared/granted")
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (Array.isArray(data)) setGranted(data);
       })
       .catch(console.error);
@@ -55,7 +55,7 @@ function CompartirContent() {
       })
     })
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (data.token) {
           setQrToken(data.token);
         }

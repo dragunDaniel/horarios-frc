@@ -21,7 +21,7 @@ export default function ScheduleGrid() {
   useEffect(() => {
     fetch("/api/schedule", { cache: "no-store" })
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (Array.isArray(data)) {
           setBlocks(data);
         }

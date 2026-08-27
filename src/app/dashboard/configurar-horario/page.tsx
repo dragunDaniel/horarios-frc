@@ -13,7 +13,7 @@ export default function ConfigurarHorarioPage() {
   const fetchMaterias = () => {
     fetch("/api/subjects")
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (Array.isArray(data)) {
           setMaterias(data);
           // Actualizar selectedMateria si ya estaba seleccionada

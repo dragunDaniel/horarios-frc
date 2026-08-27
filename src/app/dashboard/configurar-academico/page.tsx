@@ -11,7 +11,7 @@ export default function ConfigurarAcademicoPage() {
   useEffect(() => {
     fetch("/api/progress")
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (data.materias) {
           setMaterias(data.materias);
         }

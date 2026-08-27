@@ -12,7 +12,7 @@ export default function CompanerosPage() {
   useEffect(() => {
     fetch("/api/shared/received", { cache: "no-store" })
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (Array.isArray(data)) setFriends(data);
         setLoading(false);
       });
@@ -27,7 +27,7 @@ export default function CompanerosPage() {
     setFriendData(null);
     fetch(`/api/shared/${selectedFriend}`, { cache: "no-store" })
       .then(res => res.json())
-      .then(data => setFriendData(data));
+      .then((data: any) => setFriendData(data));
   }, [selectedFriend]);
 
   const mapDiaString = (dia: number) => {

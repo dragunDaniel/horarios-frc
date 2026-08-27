@@ -79,7 +79,7 @@ export default function SubjectGraph() {
   useEffect(() => {
     fetch("/api/progress", { cache: "no-store" })
       .then(res => res.json())
-      .then(data => {
+      .then((data: any) => {
         if (!data.materias) return;
 
         // Auto layout logic (naive row/col based on level for MVP)
