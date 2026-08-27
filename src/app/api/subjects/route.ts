@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
 
     // Obtener todas las comisiones de esas materias
     const { results: comisiones } = await db.prepare(`
-      SELECT c.id, c.materia_id, c.docente, c.aula_oficial
+      SELECT c.id, c.materia_id, c.nombre, c.docente, c.aula_oficial
       FROM comisiones c
       JOIN materias m ON c.materia_id = m.id
       WHERE m.plan_id = ?

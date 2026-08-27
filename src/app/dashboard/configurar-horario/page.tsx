@@ -149,7 +149,7 @@ export default function ConfigurarHorarioPage() {
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
                         <div>
                           <div className="flex flex-wrap items-center gap-2 mb-2">
-                            <span className="font-bold text-primary font-body-sm">Comisión {c.id}</span>
+                            <span className="font-bold text-primary font-body-sm">Comisión {c.nombre || c.id}</span>
                             {c.isEnrolled && <span className="bg-[#222] text-primary border border-[#444] font-mono text-[9px] uppercase px-2 py-0.5 rounded">Inscripto</span>}
                           </div>
                           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-mono text-[11px] text-on-surface-variant">

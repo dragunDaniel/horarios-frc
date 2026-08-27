@@ -2,24 +2,24 @@
 DELETE FROM bloques_horarios;
 DELETE FROM comisiones;
 
--- Inserción de comisiones (id, materia_id, periodo_id, docente, aula_oficial)
+-- Inserción de comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial)
 -- 1 = AMI, 2 = Algebra, 3 = LED, 5 = Fisica I, 7 = SPN
-INSERT INTO comisiones (id, materia_id, periodo_id, docente, aula_oficial) VALUES
-(100, 1, 1, 'Prof. 1K1', '1K1'),
-(101, 2, 1, 'Prof. 1K1', '1K1'),
-(102, 5, 1, 'Prof. 1K1', '1K1'),
-(103, 3, 1, 'Prof. 1K1', '1K1'),
-(104, 7, 1, 'Prof. 1K1', '1K1'),
-(105, 1, 1, 'Prof. 1K2', '1K2'),
-(106, 2, 1, 'Prof. 1K2', '1K2'),
-(107, 5, 1, 'Prof. 1K2', '1K2'),
-(108, 3, 1, 'Prof. 1K2', '1K2'),
-(109, 7, 1, 'Prof. 1K2', '1K2'),
-(110, 1, 1, 'Prof. 1K3', '1K3'),
-(111, 2, 1, 'Prof. 1K3', '1K3'),
-(112, 5, 1, 'Prof. 1K3', '1K3'),
-(113, 3, 1, 'Prof. 1K3', '1K3'),
-(114, 7, 1, 'Prof. 1K3', '1K3');
+INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES
+(100, 1, 1, '1K1', 'Prof. 1K1', 'Aula 101'),
+(101, 2, 1, '1K1', 'Prof. 1K1', 'Aula 101'),
+(102, 5, 1, '1K1', 'Prof. 1K1', 'Aula 101'),
+(103, 3, 1, '1K1', 'Prof. 1K1', 'Aula 101'),
+(104, 7, 1, '1K1', 'Prof. 1K1', 'Aula 101'),
+(105, 1, 1, '1K2', 'Prof. 1K2', 'Aula 102'),
+(106, 2, 1, '1K2', 'Prof. 1K2', 'Aula 102'),
+(107, 5, 1, '1K2', 'Prof. 1K2', 'Aula 102'),
+(108, 3, 1, '1K2', 'Prof. 1K2', 'Aula 102'),
+(109, 7, 1, '1K2', 'Prof. 1K2', 'Aula 102'),
+(110, 1, 1, '1K3', 'Prof. 1K3', 'Aula 103'),
+(111, 2, 1, '1K3', 'Prof. 1K3', 'Aula 103'),
+(112, 5, 1, '1K3', 'Prof. 1K3', 'Aula 103'),
+(113, 3, 1, '1K3', 'Prof. 1K3', 'Aula 103'),
+(114, 7, 1, '1K3', 'Prof. 1K3', 'Aula 103');
 
 -- Inserción de bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin)
 -- Lunes=2, Martes=3, Miercoles=4, Jueves=5, Viernes=6

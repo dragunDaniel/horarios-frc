@@ -81,6 +81,7 @@ CREATE TABLE comisiones (
     id                     INTEGER PRIMARY KEY,
     materia_id             INTEGER NOT NULL REFERENCES materias(id),
     periodo_id             INTEGER NOT NULL REFERENCES periodos(id),
+    nombre                 TEXT,
     docente                TEXT,
     aula_oficial           TEXT,
     fecha_actualizacion    TEXT NOT NULL DEFAULT (datetime('now'))
