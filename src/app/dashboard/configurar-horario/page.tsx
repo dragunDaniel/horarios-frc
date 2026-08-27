@@ -56,15 +56,15 @@ export default function ConfigurarHorarioPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen px-gutter pt-stack-md pb-stack-lg bg-background">
-      <div className="mb-stack-md shrink-0 border-b border-[#333] pb-stack-sm">
+    <div className="flex flex-col h-[calc(100vh-64px)] lg:h-screen px-0 lg:px-gutter pt-0 lg:pt-stack-md lg:pb-stack-lg bg-background">
+      <div className="hidden lg:block mb-stack-md shrink-0 border-b border-[#333] pb-stack-sm">
         <h1 className="font-headline-lg font-bold text-primary mb-1">Armar Horario</h1>
         <p className="font-body-sm text-on-surface-variant">Busca tus materias e inscríbete en las comisiones que prefieras.</p>
       </div>
 
-      <div className="flex-1 flex flex-col lg:flex-row gap-stack-md overflow-hidden min-h-0">
+      <div className="flex-1 flex flex-col lg:flex-row gap-0 lg:gap-stack-md overflow-hidden min-h-0">
         {/* Left Panel: Buscador de materias */}
-        <div className="w-full lg:w-1/3 flex flex-col bg-[#0a0a0a] border border-[#333] rounded-xl overflow-hidden shadow-sm shrink-0 h-[40vh] lg:h-full">
+        <div className="w-full lg:w-1/3 flex flex-col bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-hidden shadow-sm shrink-0 h-[40vh] lg:h-full border-b">
           <div className="p-3 border-b border-[#333] bg-[#111] shrink-0 flex flex-col gap-2">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
@@ -122,7 +122,7 @@ export default function ConfigurarHorarioPage() {
         </div>
 
         {/* Right Panel: Detalle de la materia y comisiones */}
-        <div className="w-full lg:w-2/3 bg-[#0a0a0a] border border-[#333] rounded-xl overflow-y-auto shadow-sm p-4 sm:p-6 h-[60vh] lg:h-full">
+        <div className="w-full lg:w-2/3 bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-y-auto shadow-sm p-4 sm:p-6 h-[calc(100vh-64px-40vh)] lg:h-full">
           {!selectedMateria ? (
             <div className="h-full flex items-center justify-center font-mono text-[11px] text-on-surface-variant text-center p-4 border-2 border-dashed border-[#333] rounded-lg">
               Selecciona una materia para ver sus horarios

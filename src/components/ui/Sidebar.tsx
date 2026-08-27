@@ -26,7 +26,7 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-[260px] h-screen bg-[#0a0a0a] border-r border-[#333] hidden md:flex flex-col fixed left-0 top-0 py-6 z-50">
+    <aside className="w-[260px] h-screen bg-[#0a0a0a] border-r border-[#333] hidden lg:flex flex-col fixed left-0 top-0 py-6 z-50">
       <div className="px-6 mb-8">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded bg-[#111] flex items-center justify-center border border-[#333] shrink-0">

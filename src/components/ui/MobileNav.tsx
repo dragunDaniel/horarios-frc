@@ -22,7 +22,7 @@ export default function MobileNav() {
   return (
     <>
       {/* Mobile Top Header */}
-      <div className="md:hidden flex items-center justify-between px-gutter h-16 bg-background/80 backdrop-blur-md border-b border-[#333] sticky top-0 z-40">
+      <div className="lg:hidden flex items-center justify-between px-gutter h-16 bg-background/80 backdrop-blur-md border-b border-[#333] sticky top-0 z-40">
         <div className="flex items-center gap-stack-sm">
           <div className="w-8 h-8 rounded bg-[#1a1a1a] border border-[#333] flex items-center justify-center">
             <Calendar className="w-4 h-4 text-primary" />
@@ -33,7 +33,7 @@ export default function MobileNav() {
 
       {/* Floating Add Menu (Glassmorphism Modal) */}
       {showAddMenu && (
-        <div className="md:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowAddMenu(false)}>
+        <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowAddMenu(false)}>
           <div className="w-full bg-[#111] border border-[#333] rounded-xl p-4 flex flex-col gap-2 animate-in slide-in-from-bottom-4" onClick={(e) => e.stopPropagation()}>
             <div className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider mb-2">Acciones</div>
             <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-horario" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
@@ -42,13 +42,16 @@ export default function MobileNav() {
             <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-academico" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
               <TrendingUp className="w-5 h-5" /> <span className="font-body-sm">Actualizar Estado Académico</span>
             </Link>
+            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/compartir" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
+              <PlusCircle className="w-5 h-5" /> <span className="font-body-sm">Compartir Código QR</span>
+            </Link>
             <button onClick={() => setShowAddMenu(false)} className="mt-2 text-on-surface-variant font-body-sm py-2">Cancelar</button>
           </div>
         </div>
       )}
 
       {/* Bottom Navigation Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-[#333] z-40 pb-safe">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-[#333] z-40 pb-safe">
         <nav className="flex justify-around items-center h-full px-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;

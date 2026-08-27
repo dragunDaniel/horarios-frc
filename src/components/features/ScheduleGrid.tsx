@@ -56,39 +56,39 @@ export default function ScheduleGrid() {
   };
 
   return (
-    <div className="w-full flex flex-col h-full bg-background pt-4 md:pt-8 md:px-0">
+    <div className="w-full flex flex-col h-full bg-background pt-0 lg:pt-8 lg:px-0">
       {/* Controls Row */}
-      <div className="px-gutter flex flex-col md:flex-row justify-between items-start md:items-end border-b border-[#333] pb-stack-sm mb-stack-md gap-4">
-        <div>
-          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary mb-2">Mi Horario</h1>
+      <div className="px-0 lg:px-gutter flex justify-end lg:justify-between items-start lg:items-end lg:border-b border-[#333] lg:pb-stack-sm lg:mb-stack-md gap-4 absolute lg:relative top-2 lg:top-auto right-2 lg:right-auto z-20">
+        <div className="hidden lg:block">
+          <h1 className="font-headline-lg font-bold text-primary mb-2">Mi Horario</h1>
           <p className="font-body-sm text-on-surface-variant">Gestiona tus clases y laboratorios semanales.</p>
         </div>
         
-        <div className="flex bg-[#111] p-1 rounded border border-[#333] self-start md:self-auto w-full md:w-auto">
+        <div className="flex bg-[#111] p-1 rounded border border-[#333] shadow-md shadow-black/50">
           <button 
             onClick={() => setViewMode("grid")}
-            className={`flex-1 md:flex-none justify-center px-4 py-1.5 font-mono text-[11px] rounded transition-colors flex items-center gap-2 ${viewMode === 'grid' ? 'bg-[#222] text-primary shadow-sm border border-[#444]' : 'text-on-surface-variant hover:text-primary border border-transparent'}`}
+            className={`px-3 lg:px-4 py-1.5 font-mono text-[11px] rounded transition-colors flex items-center gap-2 ${viewMode === 'grid' ? 'bg-[#222] text-primary shadow-sm border border-[#444]' : 'text-on-surface-variant hover:text-primary border border-transparent'}`}
           >
-            <Calendar className="w-3.5 h-3.5" /> Grilla
+            <Calendar className="w-3.5 h-3.5" /> <span className="hidden lg:inline">Grilla</span>
           </button>
           <button 
             onClick={() => setViewMode("list")}
-            className={`flex-1 md:flex-none justify-center px-4 py-1.5 font-mono text-[11px] rounded transition-colors flex items-center gap-2 ${viewMode === 'list' ? 'bg-[#222] text-primary shadow-sm border border-[#444]' : 'text-on-surface-variant hover:text-primary border border-transparent'}`}
+            className={`px-3 lg:px-4 py-1.5 font-mono text-[11px] rounded transition-colors flex items-center gap-2 ${viewMode === 'list' ? 'bg-[#222] text-primary shadow-sm border border-[#444]' : 'text-on-surface-variant hover:text-primary border border-transparent'}`}
           >
-            <List className="w-3.5 h-3.5" /> Lista
+            <List className="w-3.5 h-3.5" /> <span className="hidden lg:inline">Lista</span>
           </button>
         </div>
       </div>
 
-      <div className="px-gutter pb-24 md:pb-10 flex-1">
+      <div className="px-0 lg:px-gutter flex-1 h-full min-h-0 relative">
         {loading ? (
           <div className="flex h-64 items-center justify-center font-mono text-sm text-on-surface-variant bg-[#0a0a0a] border border-[#333] rounded-xl">
             Cargando horario...
           </div>
         ) : viewMode === "grid" ? (
           /* Schedule Grid View */
-          <div className="bg-[#0a0a0a] border border-[#333] rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto hide-scrollbar">
-            <div className="min-w-[800px]">
+          <div className="bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto hide-scrollbar h-full w-full absolute inset-0 lg:relative">
+            <div className="min-w-[800px] h-full flex flex-col">
               <div className="grid grid-cols-7 border-b border-[#333] bg-[#111]">
                 <div className="p-4 border-r border-[#333] text-center font-mono text-[10px] tracking-widest text-on-surface-variant uppercase">Hora</div>
                 <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Lunes</div>
@@ -99,7 +99,7 @@ export default function ScheduleGrid() {
                 <div className="p-4 text-center font-body-sm text-on-surface">Sábado</div>
               </div>
 
-              <div className="relative grid grid-cols-7 h-[600px]">
+              <div className="relative grid grid-cols-7 flex-1 min-h-[600px] overflow-y-auto hide-scrollbar">
                 {/* Time Column */}
                 <div className="border-r border-[#333] bg-[#0a0a0a] flex flex-col justify-between py-4 text-center font-mono text-[10px] tracking-widest text-on-surface-variant opacity-70">
                   <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span>
