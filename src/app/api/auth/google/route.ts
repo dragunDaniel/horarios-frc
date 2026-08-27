@@ -26,12 +26,10 @@ export async function GET(req: NextRequest) {
   
   // We would typically set a cookie here with the state to verify it in the callback
   const response = NextResponse.redirect(url);
-  response.cookies.set("oauth_state", state, {
-    httpOnly: true,
-    secure: true, // Always true in production since CF Pages is HTTPS
-    path: "/",
-    maxAge: 60 * 10 // 10 minutes
-  });
+  response.headers.append(
+    "Set-Cookie", 
+    `oauth_state=${state}; HttpOnly; Secure; Path=/; Max-Age=600`
+  );
   
   return response;
 }
