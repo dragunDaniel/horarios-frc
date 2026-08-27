@@ -56,7 +56,7 @@ export default function ConfigurarHorarioPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] lg:h-screen px-0 lg:px-gutter pt-0 lg:pt-stack-md lg:pb-stack-lg bg-background">
+    <div className="flex flex-col h-[calc(100dvh-64px)] lg:h-screen px-0 lg:px-gutter pt-0 lg:pt-stack-md lg:pb-stack-lg bg-background">
       <div className="hidden lg:block mb-stack-md shrink-0 border-b border-[#333] pb-stack-sm">
         <h1 className="font-headline-lg font-bold text-primary mb-1">Armar Horario</h1>
         <p className="font-body-sm text-on-surface-variant">Busca tus materias e inscríbete en las comisiones que prefieras.</p>
@@ -122,7 +122,7 @@ export default function ConfigurarHorarioPage() {
         </div>
 
         {/* Right Panel: Detalle de la materia y comisiones */}
-        <div className="w-full lg:w-2/3 bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-y-auto shadow-sm p-4 sm:p-6 h-[calc(100vh-64px-40vh)] lg:h-full">
+        <div className="w-full lg:w-2/3 bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-y-auto shadow-sm p-4 sm:p-6 pb-24 lg:pb-6 h-[calc(100dvh-64px-40vh)] lg:h-full">
           {!selectedMateria ? (
             <div className="h-full flex items-center justify-center font-mono text-[11px] text-on-surface-variant text-center p-4 border-2 border-dashed border-[#333] rounded-lg">
               Selecciona una materia para ver sus horarios

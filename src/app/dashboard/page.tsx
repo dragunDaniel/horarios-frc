@@ -13,7 +13,7 @@ export default async function DashboardPage() {
     redirect("/");
   }
   return (
-    <main className="p-0 lg:p-10 lg:max-w-7xl mx-auto font-body-md h-[calc(100vh-64px)] lg:h-screen flex flex-col">
+    <main className="p-0 lg:p-10 lg:max-w-7xl mx-auto font-body-md h-[calc(100dvh-64px)] lg:h-screen flex flex-col">
       <ScheduleGrid />
     </main>
   );
