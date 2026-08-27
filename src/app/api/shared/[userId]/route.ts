@@ -18,7 +18,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ user
       SELECT comparte_horario, comparte_situacion_academica
       FROM permisos_compartidos
       WHERE usuario_otorga_id = ? AND usuario_recibe_id = ? AND estado = 'activo'
-    `).bind(amigoId, myUserId).first();
+    `).bind(amigoId, myUserId).first() as any;
 
     if (!permiso) {
       return NextResponse.json({ error: "No tienes permiso para ver este perfil" }, { status: 403 });
@@ -56,7 +56,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ user
     }
 
     // Obtener datos del amigo
-    const amigo = await db.prepare("SELECT nombre_visible, legajo FROM usuarios WHERE id = ?").bind(amigoId).first();
+    const amigo = await db.prepare("SELECT nombre_visible, legajo FROM usuarios WHERE id = ?").bind(amigoId).first() as any;
 
     return NextResponse.json({
       amigo,

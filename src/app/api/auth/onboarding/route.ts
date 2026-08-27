@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       RETURNING id
     `)
     .bind(googleId, legajo, email, nombreVisible, picture, planId)
-    .first();
+    .first() as any;
 
     const response = NextResponse.json({ success: true, userId: result?.id });
     

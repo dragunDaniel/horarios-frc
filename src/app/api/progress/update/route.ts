@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
       `).bind(userId, materia_id).run();
     } else {
       // Usar REPLACE INTO o actualizar
-      const exists = await db.prepare("SELECT id FROM situacion_academica WHERE usuario_id = ? AND materia_id = ?").bind(userId, materia_id).first();
+      const exists = await db.prepare("SELECT id FROM situacion_academica WHERE usuario_id = ? AND materia_id = ?").bind(userId, materia_id).first() as any;
       
       if (exists) {
         await db.prepare(`

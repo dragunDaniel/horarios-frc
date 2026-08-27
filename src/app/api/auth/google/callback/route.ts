@@ -60,7 +60,7 @@ export async function GET(req: NextRequest) {
   // Buscamos si el usuario ya existe en nuestra base de datos
   const userResult = await db.prepare("SELECT id, rol FROM usuarios WHERE google_id = ?")
                              .bind(googleId)
-                             .first();
+                             .first() as any;
 
   let response: NextResponse;
 

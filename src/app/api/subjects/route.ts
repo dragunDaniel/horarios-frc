@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const db = getDB();
     
     // Primero obtener el plan_id del usuario
-    const user = await db.prepare("SELECT plan_id FROM usuarios WHERE id = ?").bind(userId).first();
+    const user = await db.prepare("SELECT plan_id FROM usuarios WHERE id = ?").bind(userId).first() as any;
     if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
 
     // Obtener todas las materias del plan

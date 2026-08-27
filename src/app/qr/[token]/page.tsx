@@ -23,7 +23,7 @@ export default async function QRRedemptionPage({ params }: { params: Promise<{ t
       SELECT usuario_id, comparte_horario, comparte_situacion_academica, fecha_expiracion, estado
       FROM codigos_qr
       WHERE token = ?
-    `).bind(token).first();
+    `).bind(token).first() as any;
 
     if (!qrRecord) {
       return <ErrorScreen message="El código QR no existe o es inválido." />;
@@ -48,7 +48,7 @@ export default async function QRRedemptionPage({ params }: { params: Promise<{ t
     const existingPermiso = await db.prepare(`
       SELECT id FROM permisos_compartidos 
       WHERE usuario_otorga_id = ? AND usuario_recibe_id = ?
-    `).bind(qrRecord.usuario_id, currentUserId).first();
+    `).bind(qrRecord.usuario_id, currentUserId).first() as any;
 
     if (existingPermiso) {
       // Actualizamos el permiso existente

@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     if (enroll) {
       // Inscribir: Verificar que no esté ya inscrito en esa materia (en otra comisión)
       // Primero obtener la materia_id de esta comisión
-      const comision = await db.prepare("SELECT materia_id FROM comisiones WHERE id = ?").bind(comision_id).first();
+      const comision = await db.prepare("SELECT materia_id FROM comisiones WHERE id = ?").bind(comision_id).first() as any;
       if (!comision) return NextResponse.json({ error: "Comisión no encontrada" }, { status: 404 });
 
       // Eliminar inscripciones previas a esta misma materia (para evitar duplicados)
