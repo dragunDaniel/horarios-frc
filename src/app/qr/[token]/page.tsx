@@ -4,7 +4,7 @@ import { getDB } from "@/lib/db/client";
 
 export const runtime = "edge";
 
-export default async function QRRedemptionPage({ params }: { params: { token: string } }) {
+export default async function QRRedemptionPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get("session_token")?.value;

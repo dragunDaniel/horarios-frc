@@ -3,7 +3,7 @@ import { getDB } from "@/lib/db/client";
 
 export const runtime = "edge";
 
-export async function GET(req: NextRequest, { params }: { params: { userId: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ userId: string }> }) {
   const { userId: amigoId } = await params;
   
   const sessionToken = req.cookies.get("session_token")?.value;
