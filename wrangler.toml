@@ -6,4 +6,4 @@ pages_build_output_dir = ".vercel/output/static"
 [[d1_databases]]
 binding = "DB"
 database_name = "horarios-frc-db"
-database_id = "local-db-id"
+database_id = "fdefb09f-34d4-4798-863e-aa6219ad3221"
