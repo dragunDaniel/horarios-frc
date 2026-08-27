@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const userId = sessionToken.replace("jwt_placeholder_id_", "");
 
   try {
-    const { comparte_horario, comparte_situacion_academica } = await req.json();
+    const { comparte_horario, comparte_situacion_academica } = (await req.json()) as any;
     
     // Generar un token aleatorio simple para el MVP
     const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);

@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   const userId = sessionToken.replace("jwt_placeholder_id_", "");
 
   try {
-    const { permiso_id } = await req.json();
+    const { permiso_id } = (await req.json()) as any;
     const db = getDB();
     
     // Revocar (borrado lógico) solo si pertenece al usuario que otorga

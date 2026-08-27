@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { googleId, email, picture } = googleData;
-  const body = await req.json();
+  const body = (await req.json()) as any;
   const { legajo, nombreVisible, planId } = body;
 
   if (!legajo || !nombreVisible || !planId) {

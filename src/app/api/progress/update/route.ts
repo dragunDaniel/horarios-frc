@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const userId = sessionToken.replace("jwt_placeholder_id_", "");
 
   try {
-    const { materia_id, estado } = await req.json(); // estado: 'aprobada' | 'regular' | 'cursando' | 'pendiente'
+    const { materia_id, estado } = (await req.json()) as any; // estado: 'aprobada' | 'regular' | 'cursando' | 'pendiente'
     const db = getDB();
 
     if (estado === 'pendiente') {

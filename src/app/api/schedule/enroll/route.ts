@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const userId = sessionToken.replace("jwt_placeholder_id_", "");
 
   try {
-    const { comision_id, enroll } = await req.json();
+    const { comision_id, enroll } = (await req.json()) as any;
     const db = getDB();
 
     if (enroll) {
