@@ -129,20 +129,26 @@ export default function PerfilPage() {
           <div className="text-center md:text-left flex-1">
             {isEditing ? (
               <div className="space-y-3">
-                <input 
-                  type="text" 
-                  className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm" 
-                  value={editForm.nombre_visible}
-                  onChange={e => setEditForm({...editForm, nombre_visible: e.target.value})}
-                  placeholder="Nombre visible"
-                />
-                <input 
-                  type="text" 
-                  className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm" 
-                  value={editForm.foto_url}
-                  onChange={e => setEditForm({...editForm, foto_url: e.target.value})}
-                  placeholder="URL de la foto"
-                />
+                <div>
+                    <label className="block text-xs font-mono text-on-surface-variant mb-1.5 uppercase tracking-widest">Nombre Visible</label>
+                    <input 
+                      type="text" 
+                      className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm focus:outline-none focus:border-primary transition-colors" 
+                      value={editForm.nombre_visible}
+                      onChange={e => setEditForm({...editForm, nombre_visible: e.target.value})}
+                      placeholder="Daniel"
+                    />
+                  </div>
+                <div>
+                    <label className="block text-xs font-mono text-on-surface-variant mb-1.5 uppercase tracking-widest">URL de Foto de Perfil</label>
+                    <input 
+                      type="text" 
+                      className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm focus:outline-none focus:border-primary transition-colors" 
+                      value={editForm.foto_url}
+                      onChange={e => setEditForm({...editForm, foto_url: e.target.value})}
+                      placeholder="https://..."
+                    />
+                  </div>
                 <div className="flex gap-2">
                   <button 
                     onClick={handleSaveProfile}
