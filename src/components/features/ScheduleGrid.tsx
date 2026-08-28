@@ -22,7 +22,7 @@ export default function ScheduleGrid() {
   useEffect(() => {
     fetch('/api/schedule')
       .then(r => r.json())
-      .then(data => {
+      .then((data: any) => {
         if (!data.error) setBlocks(data);
         setLoading(false);
       })
