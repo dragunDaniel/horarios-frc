@@ -103,7 +103,7 @@ export default function HorizontalMap() {
           const visibilityClass = getVisibilityClass(year);
           return (
             <div key={year} className={`w-64 flex flex-col ${visibilityClass}`}>
-              <div className="font-mono text-[10px] text-on-surface-variant mb-6 tracking-widest border-b border-[#333] pb-2 uppercase">
+              <div className="font-mono text-[10px] text-on-surface-variant mb-6 tracking-widest border-b border-outline-variant pb-2 uppercase">
                 {year}.º AÑO
               </div>
               <div className="space-y-4">

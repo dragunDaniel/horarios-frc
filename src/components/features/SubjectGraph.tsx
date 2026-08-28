@@ -10,8 +10,8 @@ const CustomSubjectNode = ({ data, selected }: any) => {
   const isDimmed = data.isDimmed;
   
   const opacity = isDimmed ? 'opacity-20' : 'opacity-100';
-  const border = (isHovered || selected) ? 'border-primary' : 'border-[#333]';
-  const bg = (isHovered || selected) ? 'bg-[#1a1a1a]' : 'bg-[#0a0a0a]';
+  const border = (isHovered || selected) ? 'border-primary' : 'border-outline-variant';
+  const bg = (isHovered || selected) ? 'bg-surface-container-highest' : 'bg-surface-container-lowest';
   const textColor = (isHovered || selected) ? 'text-primary' : 'text-on-surface-variant';
 
   return (
@@ -49,11 +49,10 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
     }
   }, [nodes, setCenter]);
 
-  // Search logic
+  // Search logic via Select
   useEffect(() => {
-    if (!searchQuery || searchQuery.length < 2) return;
-    const term = searchQuery.toLowerCase();
-    const foundNode = nodes.find(n => (n.data.label as string).toLowerCase().includes(term));
+    if (!searchQuery) return;
+    const foundNode = nodes.find(n => n.id === searchQuery);
     if (foundNode) {
       setHoveredNode(foundNode.id);
       centerNode(foundNode.id);
@@ -187,6 +186,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
       setTimeout(() => fitView({ duration: 800 }), 50);
     } else {
       setHoveredNode(node.id);
+      setSearchQuery(node.id);
       centerNode(node.id);
     }
   };
@@ -195,13 +195,18 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
     <>
       <div className="absolute top-4 left-4 z-10 w-64 max-w-[calc(100vw-32px)] bg-surface-container/90 backdrop-blur-sm border border-outline-variant rounded-full flex items-center px-4 py-2 shadow-lg">
         <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-        <input 
-          type="text" 
-          placeholder="Buscar materia..." 
+        <select 
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary placeholder:text-on-surface-variant/50"
-        />
+          className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary appearance-none cursor-pointer"
+        >
+          <option value="" className="bg-surface-container text-on-surface-variant">Buscar materia...</option>
+          {originalData?.materias?.map((m: any) => (
+            <option key={m.id} value={m.id.toString()} className="bg-surface-container text-on-surface">
+              {m.nombre}
+            </option>
+          ))}
+        </select>
       </div>
       <ReactFlow
         nodes={nodes}
@@ -212,6 +217,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
         onNodeClick={handleNodeClick}
         onPaneClick={() => {
           setHoveredNode(null);
+          setSearchQuery('');
           fitView({ duration: 800 });
         }}
         nodeTypes={nodeTypes}

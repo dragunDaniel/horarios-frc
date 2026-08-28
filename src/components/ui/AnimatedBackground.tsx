@@ -46,7 +46,7 @@ export default function AnimatedBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+        ctx.fillStyle = `rgba(150, 150, 150, ${p.alpha})`;
         ctx.fill();
       });
 
@@ -61,7 +61,7 @@ export default function AnimatedBackground() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - distance / 1500})`;
+            ctx.strokeStyle = `rgba(150, 150, 150, ${0.2 - distance / 1500})`;
             ctx.stroke();
           }
         }
@@ -80,8 +80,7 @@ export default function AnimatedBackground() {
   return (
     <canvas 
       ref={canvasRef} 
-      className="absolute inset-0 w-full h-full z-0 opacity-40 pointer-events-none"
-      style={{ background: 'radial-gradient(circle at center, #1a1a1a 0%, #000 100%)' }}
+      className="absolute inset-0 w-full h-full z-0 opacity-40 pointer-events-none bg-transparent"
     />
   );
 }

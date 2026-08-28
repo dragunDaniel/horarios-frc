@@ -24,12 +24,12 @@ export default function DualAcademicoView() {
   return (
     <div className="flex flex-col h-full bg-background relative pt-0 lg:pt-8">
       {/* Page Header & Controls */}
-      <div className="px-0 lg:px-gutter pt-0 lg:pt-stack-md lg:pb-stack-sm flex flex-col lg:flex-row justify-end lg:justify-between items-start lg:items-end lg:border-b border-[#333] gap-4">
+      <div className="px-0 lg:px-gutter pt-0 lg:pt-stack-md lg:pb-stack-sm flex flex-col lg:flex-row justify-end lg:justify-between items-start lg:items-end lg:border-b border-outline-variant gap-4">
         <div className="hidden lg:block">
           <h2 className="font-headline-lg font-bold tracking-tight mb-2 text-primary">Situación Académica</h2>
           <p className="text-on-surface-variant font-body-sm mb-4">Visualizá tu progreso y recorrido dentro del plan de estudios.</p>
           <div className="flex items-center gap-3">
-            <div className="w-48 h-1.5 bg-[#111] rounded-full overflow-hidden border border-[#333] hidden lg:block">
+            <div className="w-48 h-1.5 bg-surface-container rounded-full overflow-hidden border border-outline-variant hidden lg:block">
               <div 
                 className="h-full bg-primary transition-all duration-1000 ease-out" 
                 style={{ width: `${progress}%` }}
@@ -46,7 +46,7 @@ export default function DualAcademicoView() {
       </div>
 
       {/* Floating Toggle View Mode */}
-      <div className="absolute bottom-[80px] lg:bottom-10 left-1/2 -translate-x-1/2 z-30 flex bg-[#111]/90 backdrop-blur-sm p-1.5 rounded-full border border-[#444] shadow-xl shadow-black/80">
+      <div className="absolute bottom-[80px] lg:bottom-10 left-1/2 -translate-x-1/2 z-30 flex bg-surface-container/90 backdrop-blur-sm p-1.5 rounded-full border border-outline-variant shadow-xl shadow-black/80">
         <button 
           onClick={() => setView("map")}
           className={`px-4 py-2 font-mono text-[11px] font-bold rounded-full transition-all flex items-center gap-2 ${view === 'map' ? 'bg-[#333] text-primary shadow-sm' : 'text-on-surface-variant hover:text-primary hover:bg-[#222]'}`}

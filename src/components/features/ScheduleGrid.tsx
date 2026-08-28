@@ -68,36 +68,36 @@ export default function ScheduleGrid() {
 
       <div className="px-0 lg:px-gutter flex-1 h-full min-h-0 relative">
         {loading ? (
-          <div className="flex h-64 items-center justify-center font-mono text-sm text-on-surface-variant bg-[#0a0a0a] border border-[#333] rounded-xl">
+          <div className="flex h-64 items-center justify-center font-mono text-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-xl">
             Cargando horario...
           </div>
         ) : viewMode === "grid" ? (
           /* Schedule Grid View */
-          <div className="bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto hide-scrollbar h-full w-full absolute inset-0 lg:relative">
+          <div className="bg-surface-container-lowest lg:border border-outline-variant lg:rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto hide-scrollbar h-full w-full absolute inset-0 lg:relative">
             <div className="min-w-[800px] h-full flex flex-col">
-              <div className="grid grid-cols-7 border-b border-[#333] bg-[#111] z-10 sticky top-0">
-                <div className="p-4 border-r border-[#333] text-center font-mono text-[10px] tracking-widest text-on-surface-variant uppercase">Hora</div>
-                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Lunes</div>
-                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Martes</div>
-                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Miércoles</div>
-                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Jueves</div>
-                <div className="p-4 border-r border-[#333] text-center font-body-sm text-on-surface">Viernes</div>
+              <div className="grid grid-cols-7 border-b border-outline-variant bg-surface-container z-10 sticky top-0">
+                <div className="p-4 border-r border-outline-variant text-center font-mono text-[10px] tracking-widest text-on-surface-variant uppercase">Hora</div>
+                <div className="p-4 border-r border-outline-variant text-center font-body-sm text-on-surface">Lunes</div>
+                <div className="p-4 border-r border-outline-variant text-center font-body-sm text-on-surface">Martes</div>
+                <div className="p-4 border-r border-outline-variant text-center font-body-sm text-on-surface">Miércoles</div>
+                <div className="p-4 border-r border-outline-variant text-center font-body-sm text-on-surface">Jueves</div>
+                <div className="p-4 border-r border-outline-variant text-center font-body-sm text-on-surface">Viernes</div>
                 <div className="p-4 text-center font-body-sm text-on-surface">Sábado</div>
               </div>
 
               <div className="schedule-grid relative grid grid-cols-7 flex-1 min-h-[600px] overflow-y-auto hide-scrollbar pb-32">
                 {/* Time Column */}
-                <div className="border-r border-[#333] bg-[#0a0a0a] flex flex-col justify-between py-4 text-center font-mono text-[10px] tracking-widest text-on-surface-variant opacity-70">
+                <div className="border-r border-outline-variant bg-surface-container-lowest flex flex-col justify-between py-4 text-center font-mono text-[10px] tracking-widest text-on-surface-variant opacity-70">
                   <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span>
                   <span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span>
                 </div>
 
                 {/* Days Columns Background */}
-                <div className="border-r border-[#333] relative"></div>
-                <div className="border-r border-[#333] relative"></div>
-                <div className="border-r border-[#333] relative"></div>
-                <div className="border-r border-[#333] relative"></div>
-                <div className="border-r border-[#333] relative"></div>
+                <div className="border-r border-outline-variant relative"></div>
+                <div className="border-r border-outline-variant relative"></div>
+                <div className="border-r border-outline-variant relative"></div>
+                <div className="border-r border-outline-variant relative"></div>
+                <div className="border-r border-outline-variant relative"></div>
                 <div className="relative"></div>
                 {blocks.map((block, idx) => (
                   <div 
@@ -121,7 +121,7 @@ export default function ScheduleGrid() {
                         <h3 className="font-semibold text-[11px] md:text-xs text-primary mb-1 leading-tight">{block.materia}</h3>
                         <p className="text-[9px] md:text-[10px] font-mono text-on-surface-variant truncate">{block.aula_oficial} • {block.hora_inicio} - {block.hora_fin}</p>
                       </div>
-                      <span className="inline-block px-1.5 py-0.5 text-[9px] font-mono border border-[#333]/50 bg-black/40 text-on-surface-variant rounded w-fit uppercase">
+                      <span className="inline-block px-1.5 py-0.5 text-[9px] font-mono border border-outline-variant/50 bg-black/40 text-on-surface-variant rounded w-fit uppercase">
                         {block.tipo}
                       </span>
                     </div>
@@ -134,7 +134,7 @@ export default function ScheduleGrid() {
           /* Schedule List View */
           <div className="flex flex-col gap-4 pb-32">
             {blocks.length === 0 ? (
-               <div className="p-8 text-center font-mono text-sm text-on-surface-variant bg-[#0a0a0a] border border-[#333] rounded-xl">
+               <div className="p-8 text-center font-mono text-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-xl">
                  No hay materias inscriptas.
                </div>
             ) : (
@@ -143,8 +143,8 @@ export default function ScheduleGrid() {
                 if (materiasDia.length === 0) return null;
                 
                 return (
-                  <div key={diaNum} className="bg-[#0a0a0a] border border-[#333] rounded-xl p-4 md:p-6 shadow-sm">
-                    <h3 className="font-mono text-[10px] tracking-widest text-on-surface-variant mb-4 border-b border-[#333] pb-2 uppercase">
+                  <div key={diaNum} className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 md:p-6 shadow-sm">
+                    <h3 className="font-mono text-[10px] tracking-widest text-on-surface-variant mb-4 border-b border-outline-variant pb-2 uppercase">
                       {mapDiaString(diaNum)}
                     </h3>
                     <div className="flex flex-col gap-3">
@@ -162,10 +162,10 @@ export default function ScheduleGrid() {
                             <p className="text-[11px] font-mono text-on-surface-variant truncate">{block.docente}</p>
                           </div>
                           <div className="flex flex-wrap md:flex-nowrap gap-2 w-full md:w-auto">
-                            <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-black/40 py-1 px-2.5 rounded border border-[#333]/50">
+                            <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-black/40 py-1 px-2.5 rounded border border-outline-variant/50">
                               <Clock className="w-3.5 h-3.5" /> {block.hora_inicio} - {block.hora_fin}
                             </span>
-                            <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-black/40 py-1 px-2.5 rounded border border-[#333]/50">
+                            <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-black/40 py-1 px-2.5 rounded border border-outline-variant/50">
                               <MapPin className="w-3.5 h-3.5" /> 
                               <span className="truncate max-w-[120px]">{block.aula_oficial}</span>
                             </span>
@@ -182,7 +182,7 @@ export default function ScheduleGrid() {
       </div>
 
       {/* Floating Toggle View Mode */}
-      <div className="absolute bottom-[80px] lg:bottom-10 left-1/2 -translate-x-1/2 z-30 flex bg-[#111]/90 backdrop-blur-sm p-1.5 rounded-full border border-[#444] shadow-xl shadow-black/80">
+      <div className="absolute bottom-[80px] lg:bottom-10 left-1/2 -translate-x-1/2 z-30 flex bg-surface-container/90 backdrop-blur-sm p-1.5 rounded-full border border-outline-variant shadow-xl shadow-black/80">
         <button 
           onClick={() => setViewMode("grid")}
           className={`px-4 py-2 font-mono text-[11px] font-bold rounded-full transition-all flex items-center gap-2 ${viewMode === 'grid' ? 'bg-[#333] text-primary shadow-sm' : 'text-on-surface-variant hover:text-primary hover:bg-[#222]'}`}

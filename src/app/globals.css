@@ -155,15 +155,15 @@
 
   /* Subject Blocks */
   .subject-block {
-      @apply bg-[#0a0a0a] border border-[#333333] transition-all duration-200 ease-in-out;
+      @apply bg-surface-container-lowest border border-outline-variant transition-all duration-200 ease-in-out;
   }
   .subject-block:hover { 
-      @apply border-[#555555] bg-[#111111]; 
+      @apply border-outline bg-surface-container; 
   }
 
   /* Progress Bar */
   .progress-bar-bg { 
-      @apply bg-[#171717] border border-[#333333] rounded-full overflow-hidden;
+      @apply bg-[#171717] border border-outline-variant rounded-full overflow-hidden;
       height: 6px; 
       width: 100%; 
       max-width: 200px; 
