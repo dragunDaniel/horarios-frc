@@ -37,6 +37,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchText, setSearchText] = useState('');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
@@ -54,11 +55,23 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
 
   // Center node function
   const centerNode = useCallback((nodeId: string) => {
-    const node = nodes.find(n => n.id === nodeId);
-    if (node) {
-      setCenter(node.position.x + 90, node.position.y + 40, { duration: 800, zoom: 1.2 });
-    }
-  }, [nodes, setCenter]);
+    if (!originalData) return;
+    const connectedNodesIds = new Set<string>();
+    connectedNodesIds.add(nodeId);
+    
+    originalData.correlativas.forEach((c: any) => {
+      if (c.source.toString() === nodeId || c.target.toString() === nodeId) {
+        connectedNodesIds.add(c.source.toString());
+        connectedNodesIds.add(c.target.toString());
+      }
+    });
+    
+    fitView({
+      nodes: Array.from(connectedNodesIds).map(id => ({ id })),
+      duration: 800,
+      padding: 0.2
+    });
+  }, [originalData, fitView]);
 
   // Search logic via Select
   useEffect(() => {
@@ -162,29 +175,34 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
       const isApprovedReq = reqState === 'aprobada';
       const isSourceHovered = c.source.toString() === hoveredNode;
       
-      const highlightColor = isApprovedReq ? '#4ade80' : '#facc15';
-      const labelText = isSourceHovered 
-        ? (isApprovedReq ? 'Habilita si Aprobada' : 'Habilita si Regular')
-        : (isApprovedReq ? 'Requiere Aprobada' : 'Requiere Regular');
-      
-      return {
-        id: edgeId,
-        source: c.source.toString(),
-        target: c.target.toString(),
-        animated: isHighlighted,
-        hidden: isDimmed,
-        label: isHighlighted ? labelText : undefined,
-        labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
-        labelBgStyle: { fill: '#0a0a0a', fillOpacity: 0.8, stroke: '#333' },
-        labelBgBorderRadius: 4,
-        labelBgPadding: [4, 2],
-        style: { 
-          stroke: isHighlighted ? highlightColor : '#333333', 
-          strokeWidth: isHighlighted ? 2 : 1,
-          opacity: 1,
-          transition: 'all 0.3s ease'
-        }
-      };
+      // Google-style vivid colors
+        const highlightColor = isApprovedReq ? '#0f9d58' : '#f4b400';
+        const labelText = isSourceHovered 
+          ? (isApprovedReq ? 'Habilita si Aprobada' : 'Habilita si Regular')
+          : (isApprovedReq ? 'Requiere Aprobada' : 'Requiere Regular');
+        
+        const baseStroke = isDark ? '#333333' : '#cbd5e1';
+        const bgFill = isDark ? '#111111' : '#ffffff';
+        const bgStroke = isDark ? '#333333' : '#e2e8f0';
+        
+        return {
+          id: edgeId,
+          source: c.source.toString(),
+          target: c.target.toString(),
+          animated: true,
+          hidden: isDimmed,
+          label: isHighlighted ? labelText : undefined,
+          labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
+          labelBgStyle: { fill: bgFill, fillOpacity: 0.9, stroke: bgStroke },
+          labelBgBorderRadius: 6,
+          labelBgPadding: [6, 4],
+          style: { 
+            stroke: isHighlighted ? highlightColor : baseStroke, 
+            strokeWidth: isHighlighted ? 2.5 : 1.5,
+            opacity: 1,
+            transition: 'all 0.3s ease'
+          }
+        };
     });
 
     setNodes(newNodes);
@@ -205,31 +223,49 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
 
   return (
     <>
-      <div className="absolute top-4 left-4 z-10 w-64 max-w-[calc(100vw-32px)] bg-surface-container/90 backdrop-blur-sm border border-outline-variant rounded-full flex items-center px-4 py-2 shadow-lg">
-        <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-        <input 
-            type="text"
-            list="materias-list"
-            value={searchText}
-            onChange={(e) => {
-              const val = e.target.value;
-              setSearchText(val);
-              const match = originalData?.materias?.find((m: any) => m.nombre === val);
-              if (match) {
-                setSearchQuery(match.id.toString());
-              } else {
-                setSearchQuery('');
-              }
-            }}
-            placeholder="Buscar materia..."
-            className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary"
-          />
-          <datalist id="materias-list">
-            {originalData?.materias?.map((m: any) => (
-              <option key={m.id} value={m.nombre} />
-            ))}
-          </datalist>
-      </div>
+      <div className="absolute top-4 left-4 z-20 w-64 max-w-[calc(100vw-32px)]">
+          <div className="bg-surface-container/90 backdrop-blur-sm border border-outline-variant rounded-full flex items-center px-4 py-2 shadow-lg">
+            <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
+            <input 
+              type="text"
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setIsDropdownOpen(true);
+              }}
+              onFocus={() => setIsDropdownOpen(true)}
+              onBlur={() => setTimeout(() => setIsDropdownOpen(false), 200)}
+              placeholder="Buscar materia..."
+              className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary"
+            />
+          </div>
+          
+          {isDropdownOpen && searchText.trim() !== '' && (
+            <ul className="absolute top-full left-0 mt-2 w-full max-h-60 overflow-y-auto bg-surface-container border border-outline-variant rounded-xl shadow-xl flex flex-col py-1 z-30 hide-scrollbar">
+              {originalData?.materias
+                ?.filter((m: any) => m.nombre.toLowerCase().includes(searchText.toLowerCase()))
+                .map((m: any) => (
+                  <li 
+                    key={m.id}
+                    onClick={() => {
+                      setSearchText(m.nombre);
+                      setSearchQuery(m.id.toString());
+                      setIsDropdownOpen(false);
+                    }}
+                    className="px-4 py-3 font-mono text-[11px] text-on-surface hover:bg-surface-variant cursor-pointer truncate border-b border-outline-variant/30 last:border-0"
+                  >
+                    {m.nombre}
+                  </li>
+                ))}
+                
+              {originalData?.materias?.filter((m: any) => m.nombre.toLowerCase().includes(searchText.toLowerCase())).length === 0 && (
+                <li className="px-4 py-3 font-mono text-[11px] text-on-surface-variant text-center">
+                  Sin resultados
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
       <ReactFlow
           nodes={nodes}
           edges={edges}
