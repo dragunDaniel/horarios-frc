@@ -1,18 +1,9 @@
 "use client";
-
 import { useEffect, useCallback, useState } from 'react';
-import {
-  ReactFlow,
-  Background,
-  useNodesState,
-  useEdgesState,
-  addEdge,
-  Handle,
-  Position,
-  Node,
-  Edge
-} from '@xyflow/react';
+
+import { ReactFlowProvider, useReactFlow, ReactFlow, Background, useNodesState, useEdgesState, addEdge, Handle, Position, Node, Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import { Search } from 'lucide-react';
 
 const CustomSubjectNode = ({ data, selected }: any) => {
   const isHovered = data.isHovered;
@@ -40,25 +31,34 @@ const nodeTypes = {
   subjectNode: CustomSubjectNode,
 };
 
-export default function SubjectGraph() {
+const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any) => {
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
-  const [loading, setLoading] = useState(true);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [originalData, setOriginalData] = useState<any>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  
+  const { setCenter, fitView } = useReactFlow();
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
+  // Center node function
+  const centerNode = useCallback((nodeId: string) => {
+    const node = nodes.find(n => n.id === nodeId);
+    if (node) {
+      setCenter(node.position.x + 90, node.position.y + 40, { duration: 800, zoom: 1.2 });
+    }
+  }, [nodes, setCenter]);
+
+  // Search logic
   useEffect(() => {
-    fetch("/api/progress", { cache: "no-store" })
-      .then(res => res.json())
-      .then((data: any) => {
-        if (!data.materias) return;
-        setOriginalData(data);
-        setLoading(false);
-      })
-      .catch(console.error);
-  }, []);
+    if (!searchQuery || searchQuery.length < 2) return;
+    const term = searchQuery.toLowerCase();
+    const foundNode = nodes.find(n => n.data.label.toLowerCase().includes(term));
+    if (foundNode) {
+      setHoveredNode(foundNode.id);
+      centerNode(foundNode.id);
+    }
+  }, [searchQuery, nodes, centerNode]);
 
   useEffect(() => {
     if (!originalData) return;
@@ -79,7 +79,6 @@ export default function SubjectGraph() {
       });
     }
 
-    // Pre-calculate hovered node original position and connected sets
     let hoveredOrigX = 0;
     let hoveredOrigY = 0;
     const prereqs: string[] = [];
@@ -90,7 +89,7 @@ export default function SubjectGraph() {
       if (hNode) {
          const peers = materias.filter((x: any) => x.nivel === hNode.nivel);
          const indexInLevel = peers.findIndex((x: any) => x.id === hNode.id);
-         hoveredOrigX = (hNode.nivel - 1) * 250; // Increased base horizontal spacing
+         hoveredOrigX = (hNode.nivel - 1) * 250;
          hoveredOrigY = indexInLevel * 80 + 50;
       }
       
@@ -134,14 +133,12 @@ export default function SubjectGraph() {
         id: idStr,
         type: 'subjectNode',
         position: { x, y },
-        className: 'transition-transform duration-500 ease-in-out',
+        className: 'transition-transform duration-500 ease-in-out cursor-pointer',
         hidden: isDimmed,
         data: { 
           label: m.nombre,
           isHovered,
           isDimmed,
-          onMouseEnter: () => setHoveredNode(idStr),
-          onMouseLeave: () => setHoveredNode(null)
         },
       };
     });
@@ -155,7 +152,6 @@ export default function SubjectGraph() {
       const isApprovedReq = reqState === 'aprobada';
       const isSourceHovered = c.source.toString() === hoveredNode;
       
-      // Highlight colors
       const highlightColor = isApprovedReq ? '#4ade80' : '#facc15';
       const labelText = isSourceHovered 
         ? (isApprovedReq ? 'Habilita si Aprobada' : 'Habilita si Regular')
@@ -166,7 +162,7 @@ export default function SubjectGraph() {
         source: c.source.toString(),
         target: c.target.toString(),
         animated: isHighlighted,
-        hidden: isDimmed, // hide edges of irrelevant nodes
+        hidden: isDimmed,
         label: isHighlighted ? labelText : undefined,
         labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
         labelBgStyle: { fill: '#0a0a0a', fillOpacity: 0.8, stroke: '#333' },
@@ -175,7 +171,7 @@ export default function SubjectGraph() {
         style: { 
           stroke: isHighlighted ? highlightColor : '#333333', 
           strokeWidth: isHighlighted ? 2 : 1,
-          opacity: 1, // we handle visibility via hidden
+          opacity: 1,
           transition: 'all 0.3s ease'
         }
       };
@@ -185,27 +181,77 @@ export default function SubjectGraph() {
     setEdges(newEdges);
   }, [originalData, hoveredNode, setNodes, setEdges]);
 
+  const handleNodeClick = (_: any, node: Node) => {
+    if (hoveredNode === node.id) {
+      setHoveredNode(null);
+      setTimeout(() => fitView({ duration: 800 }), 50);
+    } else {
+      setHoveredNode(node.id);
+      centerNode(node.id);
+    }
+  };
+
   return (
-    <div className="w-full h-[600px] border border-[#333] rounded-xl overflow-hidden bg-[#000] relative">
-      {loading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/80 font-mono text-sm text-on-surface-variant">
-          Generando grafo...
-        </div>
-      )}
+    <>
+      <div className="absolute top-4 left-4 z-10 w-64 max-w-[calc(100vw-32px)] bg-surface-container/90 backdrop-blur-sm border border-outline-variant rounded-full flex items-center px-4 py-2 shadow-lg">
+        <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
+        <input 
+          type="text" 
+          placeholder="Buscar materia..." 
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary placeholder:text-on-surface-variant/50"
+        />
+      </div>
       <ReactFlow
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        onNodeClick={handleNodeClick}
+        onPaneClick={() => {
+          setHoveredNode(null);
+          fitView({ duration: 800 });
+        }}
         nodeTypes={nodeTypes}
         fitView
         colorMode="dark"
         className="bg-black"
         minZoom={0.2}
+        proOptions={{ hideAttribution: true }}
       >
         <Background color="#111" gap={20} size={1} />
       </ReactFlow>
+    </>
+  );
+};
+
+export default function SubjectGraph() {
+  const [loading, setLoading] = useState(true);
+  const [originalData, setOriginalData] = useState<any>(null);
+
+  useEffect(() => {
+    fetch("/api/progress", { cache: "no-store" })
+      .then(res => res.json())
+      .then((data: any) => {
+        if (!data.materias) return;
+        setOriginalData(data);
+        setLoading(false);
+      })
+      .catch(console.error);
+  }, []);
+
+  return (
+    <div className="w-full h-full min-h-[600px] lg:border border-outline-variant lg:rounded-xl overflow-hidden bg-background relative">
+      {loading && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/80 font-mono text-sm text-on-surface-variant">
+          Generando grafo...
+        </div>
+      )}
+      <ReactFlowProvider>
+        <FlowContent originalData={originalData} setOriginalData={setOriginalData} loading={loading} setLoading={setLoading} />
+      </ReactFlowProvider>
     </div>
   );
 }

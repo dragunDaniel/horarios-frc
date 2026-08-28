@@ -1,0 +1,28 @@
+# Tareas de Mejoras UX/UI
+
+- [x] 1. Base de Datos: Cambiar `Seminario Integrador` a `electiva` (SQL).
+- [x] 2. Layout y Header: Reducir tamaño del header y ajustar paddings superiores.
+- [x] 3. Grilla de Horarios:
+  - [x] Agregar padding inferior para el menú.
+  - [x] Mostrar hora de inicio y fin en los bloques.
+  - [x] Refinar ocultamiento del menú inferior.
+- [x] 4. Botón +: Animación de rotación y fade (configurable).
+- [x] 5. Opciones flotantes: Reubicar cambio de vistas (Mapa/Grafo, Grilla/Lista) hacia abajo.
+- [x] 6. Estado Académico: Años (niveles) desplegables.
+- [x] 7. Colores de Materias: Asignación dinámica (hash) y aplicación en Grilla/Listas.
+- [x] 8. Red/Compartir:
+  - [x] Renombrar a "Compañeros" o "Contactos".
+  - [x] Rediseñar sin scroll (Modal borroso para Mostrar QR).
+  - [x] Reparar escáner de QR para que abra la cámara.
+- [x] 9. Ajustes y Perfil:
+  - [x] Migrar colores a variables CSS y agregar Modo Claro.
+  - [x] Toggles de Tema y Animaciones.
+  - [x] Modificar Nombre y Foto (URL).
+  - [x] Construir email con `legajo@sistemas.frc.utn.edu.ar`.
+- [x] 10. Grafo:
+  - [x] Ocultar marca de agua de React Flow.
+  - [x] Buscador integrado.
+  - [x] Auto-centrado al hacer click en nodos.
+- [x] 11. Mapa Académico: Mejorar distinción visual de colores (aprobada/regular/cursando).
+- [x] 12. Configurar Horario: Efecto de difusión (mask-image) arriba y abajo en comisiones.
+- [x] 13. Login: Fondo animado atractivo.

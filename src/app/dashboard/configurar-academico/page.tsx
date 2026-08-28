@@ -81,16 +81,24 @@ export default function ConfigurarAcademicoPage() {
           niveles.map(nivel => {
             const materiasNivel = materias.filter(m => m.nivel === nivel);
             return (
-              <div key={nivel} className="bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-sm shadow-black/20">
-                <div className="bg-surface-container-high px-6 py-4 border-b border-outline-variant flex justify-between items-center">
-                  <h3 className="font-bold text-lg text-primary">Nivel {nivel}</h3>
+              <details key={nivel} open={nivel === 1} className="group bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-sm shadow-black/20">
+                <summary className="list-none cursor-pointer bg-surface-container-high px-6 py-4 border-b border-outline-variant flex justify-between items-center select-none hover:bg-surface-container-highest transition-colors">
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-on-surface-variant transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                    <h3 className="font-bold text-lg text-primary">Nivel {nivel}</h3>
+                  </div>
                   <button 
-                    onClick={() => handleUpdateNivel(nivel, 'aprobada')}
+                    onClick={(e) => {
+                      e.preventDefault(); // Evita que se cierre/abra el detail al clickear el botón
+                      handleUpdateNivel(nivel, 'aprobada');
+                    }}
                     className="text-[10px] sm:text-xs bg-[#4ade80]/10 text-[#4ade80] px-3 py-1.5 rounded font-bold hover:bg-[#4ade80]/20 transition-colors border border-[#4ade80]/30"
                   >
                     Marcar Año Aprobado
                   </button>
-                </div>
+                </summary>
                 <div className="divide-y divide-outline-variant/50">
                   {materiasNivel.map(m => (
                     <div key={m.id} className="p-4 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between hover:bg-surface-container-high/50 transition-colors gap-4">
@@ -131,7 +139,7 @@ export default function ConfigurarAcademicoPage() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </details>
             );
           })
         )}

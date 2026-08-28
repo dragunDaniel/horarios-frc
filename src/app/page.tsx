@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import AnimatedBackground from '@/components/ui/AnimatedBackground';
 
 export default function Home() {
   return (
     <div className="bg-background text-on-surface min-h-screen w-full flex items-center justify-center overflow-hidden font-body-lg relative">
+      <AnimatedBackground />
       <main className="relative z-10 w-full max-w-sm px-6">
         <div className="bg-[#0a0a0a] border border-[#333] rounded-xl p-8 flex flex-col items-center text-center">
           

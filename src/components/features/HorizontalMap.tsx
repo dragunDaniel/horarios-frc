@@ -60,12 +60,12 @@ export default function HorizontalMap() {
   };
 
   const getStatusUI = (status: string, isException = false) => {
-    if (status === 'aprobada') return { icon: CheckCircle2, color: "text-on-surface-variant", label: "Aprobada", border: "border-[#222]" };
-    if (status === 'regular') return { icon: CheckCircle2, color: "text-primary", label: "Regular", border: "border-[#333]" };
-    if (status === 'cursando') return { icon: Clock, color: "text-primary", label: "En curso", border: "border-[#555] bg-[#111]" };
+    if (status === 'aprobada') return { icon: CheckCircle2, color: "text-green-600 dark:text-green-400", label: "Aprobada", border: "bg-green-500/10 border-green-500/20" };
+    if (status === 'regular') return { icon: CheckCircle2, color: "text-yellow-600 dark:text-yellow-400", label: "Regular", border: "bg-yellow-500/10 border-yellow-500/20" };
+    if (status === 'cursando') return { icon: Clock, color: "text-blue-600 dark:text-blue-400", label: "En curso", border: "bg-blue-500/10 border-blue-500/30" };
     // Pendiente
-    if (isException) return { icon: AlertTriangle, color: "text-primary", label: "Pendiente", border: "exception-high-visibility", isAlert: true };
-    return { icon: Lock, color: "text-[#555]", label: "Pendiente", border: "border-[#222] opacity-50" };
+    if (isException) return { icon: AlertTriangle, color: "text-error", label: "Pendiente", border: "border-error/50 bg-error/10", isAlert: true };
+    return { icon: Lock, color: "text-on-surface-variant/50", label: "Pendiente", border: "border-outline-variant/30 opacity-60" };
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {

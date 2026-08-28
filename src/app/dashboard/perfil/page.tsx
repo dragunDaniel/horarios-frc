@@ -1,65 +1,195 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { User, Mail, Moon, Sun, Bell, Shield, Smartphone } from "lucide-react";
+import { User, Mail, Moon, Sun, Bell, Shield, Wind } from "lucide-react";
 
 export default function PerfilPage() {
   const [isDarkMode, setIsDarkMode] = useState(true);
+  const [animationsEnabled, setAnimationsEnabled] = useState(true);
+  
+  const [profile, setProfile] = useState<{
+    nombre_visible: string;
+    foto_url: string | null;
+    legajo: string;
+  } | null>(null);
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({
+    nombre_visible: "",
+    foto_url: ""
+  });
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    // Check if light mode is saved in localStorage
-    const theme = localStorage.getItem("theme");
-    if (theme === "light") {
+    // Theme logic
+    const theme = localStorage.getItem("theme") || "dark";
+    if (theme === "dark") {
+      setIsDarkMode(true);
+      document.documentElement.classList.add("dark");
+    } else {
       setIsDarkMode(false);
-      document.documentElement.classList.add("light-mode");
+      document.documentElement.classList.remove("dark");
     }
+
+    // Animations logic
+    const anims = localStorage.getItem("animationsEnabled");
+    if (anims === "false") {
+      setAnimationsEnabled(false);
+      document.documentElement.style.setProperty("--animation-speed", "0s");
+    } else {
+      setAnimationsEnabled(true);
+      document.documentElement.style.removeProperty("--animation-speed");
+    }
+
+    // Fetch profile
+    fetchProfile();
   }, []);
 
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-    if (isDarkMode) {
-      document.documentElement.classList.add("light-mode");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.classList.remove("light-mode");
-      localStorage.setItem("theme", "dark");
+  const fetchProfile = async () => {
+    try {
+      const res = await fetch("/api/perfil");
+      if (res.ok) {
+        const data = await res.json();
+        setProfile(data);
+        setEditForm({
+          nombre_visible: data.nombre_visible || "",
+          foto_url: data.foto_url || ""
+        });
+      }
+    } catch (err) {
+      console.error("Error fetching profile", err);
     }
   };
 
+  const toggleTheme = () => {
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    if (newMode) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  };
+
+  const toggleAnimations = () => {
+    const newAnims = !animationsEnabled;
+    setAnimationsEnabled(newAnims);
+    if (newAnims) {
+      localStorage.setItem("animationsEnabled", "true");
+      document.documentElement.style.removeProperty("--animation-speed");
+    } else {
+      localStorage.setItem("animationsEnabled", "false");
+      document.documentElement.style.setProperty("--animation-speed", "0s");
+    }
+  };
+
+  const handleSaveProfile = async () => {
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/perfil", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editForm)
+      });
+      if (res.ok) {
+        setProfile((prev) => prev ? { ...prev, ...editForm } : null);
+        setIsEditing(false);
+      } else {
+        alert("Error al guardar el perfil");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error al guardar el perfil");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const email = profile?.legajo ? `${profile.legajo}@sistemas.frc.utn.edu.ar` : "Cargando...";
+
   return (
     <div className="flex flex-col min-h-screen px-gutter pt-stack-md pb-stack-lg bg-background">
-      <div className="mb-stack-lg border-b border-[#333] pb-stack-sm">
+      <div className="mb-stack-lg border-b border-surface-container-high pb-stack-sm">
         <h1 className="font-headline-lg font-bold text-primary mb-1">Configuración</h1>
         <p className="font-body-sm text-on-surface-variant">Administra tus preferencias de cuenta y aplicación.</p>
       </div>
 
       <div className="max-w-3xl space-y-8">
         {/* Profile Card */}
-        <div className="bg-[#0a0a0a] border border-[#333] rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
-          <div className="w-24 h-24 rounded-full bg-[#111] border border-[#333] flex items-center justify-center shrink-0">
-            <User className="w-10 h-10 text-on-surface-variant" />
+        <div className="bg-surface-container-low border border-surface-container-high rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
+          <div className="w-24 h-24 rounded-full bg-surface-container border border-surface-container-high flex items-center justify-center shrink-0 overflow-hidden">
+            {profile?.foto_url ? (
+              <img src={profile.foto_url} alt="Foto de perfil" className="w-full h-full object-cover" />
+            ) : (
+              <User className="w-10 h-10 text-on-surface-variant" />
+            )}
           </div>
           <div className="text-center md:text-left flex-1">
-            <h2 className="font-headline-md font-bold text-primary mb-1">Estudiante UTN FRC</h2>
-            <div className="flex items-center justify-center md:justify-start gap-2 text-on-surface-variant font-mono text-[11px]">
-              <Mail className="w-3 h-3" />
-              <span>estudiante@frc.utn.edu.ar</span>
-            </div>
+            {isEditing ? (
+              <div className="space-y-3">
+                <input 
+                  type="text" 
+                  className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm" 
+                  value={editForm.nombre_visible}
+                  onChange={e => setEditForm({...editForm, nombre_visible: e.target.value})}
+                  placeholder="Nombre visible"
+                />
+                <input 
+                  type="text" 
+                  className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm" 
+                  value={editForm.foto_url}
+                  onChange={e => setEditForm({...editForm, foto_url: e.target.value})}
+                  placeholder="URL de la foto"
+                />
+                <div className="flex gap-2">
+                  <button 
+                    onClick={handleSaveProfile}
+                    disabled={isSaving}
+                    className="px-4 py-2 bg-primary text-background rounded font-body-sm transition-colors disabled:opacity-50"
+                  >
+                    {isSaving ? "Guardando..." : "Guardar"}
+                  </button>
+                  <button 
+                    onClick={() => setIsEditing(false)}
+                    className="px-4 py-2 bg-surface-container hover:bg-surface-container-high border border-surface-container-high rounded font-body-sm text-primary transition-colors"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <h2 className="font-headline-md font-bold text-primary mb-1">
+                  {profile?.nombre_visible || "Estudiante UTN FRC"}
+                </h2>
+                <div className="flex items-center justify-center md:justify-start gap-2 text-on-surface-variant font-mono text-[11px]">
+                  <Mail className="w-3 h-3" />
+                  <span>{email}</span>
+                </div>
+              </>
+            )}
           </div>
-          <button className="px-4 py-2 bg-[#111] hover:bg-[#1a1a1a] border border-[#333] rounded font-body-sm text-primary transition-colors">
-            Editar Perfil
-          </button>
+          {!isEditing && (
+            <button 
+              onClick={() => setIsEditing(true)}
+              className="px-4 py-2 bg-surface-container hover:bg-surface-container-high border border-surface-container-high rounded font-body-sm text-primary transition-colors"
+            >
+              Editar Perfil
+            </button>
+          )}
         </div>
 
         {/* Settings List */}
-        <div className="bg-[#0a0a0a] border border-[#333] rounded-xl overflow-hidden">
-          <div className="p-4 border-b border-[#333] bg-[#111]">
+        <div className="bg-surface-container-low border border-surface-container-high rounded-xl overflow-hidden">
+          <div className="p-4 border-b border-surface-container-high bg-surface-container">
             <h3 className="font-mono text-[11px] uppercase tracking-widest text-on-surface-variant">Preferencias de Aplicación</h3>
           </div>
           
-          <div className="divide-y divide-[#333]">
+          <div className="divide-y divide-surface-container-high">
             {/* Theme Toggle */}
-            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-[#111]/50 transition-colors">
+            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-surface-container transition-colors">
               <div className="flex items-start gap-4">
                 <div className="mt-1">
                   {isDarkMode ? <Moon className="w-5 h-5 text-primary" /> : <Sun className="w-5 h-5 text-primary" />}
@@ -67,20 +197,41 @@ export default function PerfilPage() {
                 <div>
                   <h4 className="font-body-sm font-bold text-primary">Modo Oscuro</h4>
                   <p className="font-mono text-[11px] text-on-surface-variant mt-1">
-                    Cambia la apariencia de la aplicación. (Modo claro en desarrollo).
+                    Cambia la apariencia de la aplicación.
                   </p>
                 </div>
               </div>
               <button 
                 onClick={toggleTheme}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${isDarkMode ? 'bg-primary' : 'bg-[#333]'}`}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${isDarkMode ? 'bg-primary' : 'bg-surface-variant'}`}
               >
-                <span className={`inline-block h-4 w-4 transform rounded-full bg-background transition-transform ${isDarkMode ? 'translate-x-6' : 'translate-x-1'}`} />
+                <span className={`inline-block h-4 w-4 transform rounded-full transition-transform ${isDarkMode ? 'translate-x-6 bg-background' : 'translate-x-1 bg-primary'}`} />
+              </button>
+            </div>
+
+            {/* Animations Toggle */}
+            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-surface-container transition-colors">
+              <div className="flex items-start gap-4">
+                <div className="mt-1">
+                  <Wind className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-body-sm font-bold text-primary">Animaciones UI</h4>
+                  <p className="font-mono text-[11px] text-on-surface-variant mt-1">
+                    Activa o desactiva las transiciones fluidas y efectos de movimiento.
+                  </p>
+                </div>
+              </div>
+              <button 
+                onClick={toggleAnimations}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${animationsEnabled ? 'bg-primary' : 'bg-surface-variant'}`}
+              >
+                <span className={`inline-block h-4 w-4 transform rounded-full transition-transform ${animationsEnabled ? 'translate-x-6 bg-background' : 'translate-x-1 bg-primary'}`} />
               </button>
             </div>
 
             {/* Notifications */}
-            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-[#111]/50 transition-colors">
+            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-surface-container transition-colors opacity-50 cursor-not-allowed">
               <div className="flex items-start gap-4">
                 <div className="mt-1">
                   <Bell className="w-5 h-5 text-on-surface-variant" />
@@ -97,23 +248,6 @@ export default function PerfilPage() {
               </button>
             </div>
 
-            {/* Privacy */}
-            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-[#111]/50 transition-colors opacity-50 cursor-not-allowed">
-              <div className="flex items-start gap-4">
-                <div className="mt-1">
-                  <Shield className="w-5 h-5 text-on-surface-variant" />
-                </div>
-                <div>
-                  <h4 className="font-body-sm font-bold text-primary">Privacidad del Perfil</h4>
-                  <p className="font-mono text-[11px] text-on-surface-variant mt-1">
-                    Quién puede ver tu situación académica (Próximamente).
-                  </p>
-                </div>
-              </div>
-              <div className="font-mono text-[10px] bg-[#222] px-2 py-1 rounded text-on-surface-variant">
-                Privado
-              </div>
-            </div>
           </div>
         </div>
       </div>

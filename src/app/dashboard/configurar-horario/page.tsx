@@ -122,7 +122,13 @@ export default function ConfigurarHorarioPage() {
         </div>
 
         {/* Right Panel: Detalle de la materia y comisiones */}
-        <div className="w-full lg:w-2/3 bg-[#0a0a0a] lg:border border-[#333] lg:rounded-xl overflow-y-auto shadow-[0_-10px_30px_-10px_rgba(0,0,0,0.8)] lg:shadow-sm p-4 sm:p-6 pb-24 lg:pb-6 h-[calc(100dvh-64px-40vh)] lg:h-full z-20 relative">
+          <div 
+            className="w-full lg:w-2/3 bg-background lg:border border-outline-variant lg:rounded-xl overflow-y-auto lg:shadow-sm p-4 sm:p-6 pb-24 lg:pb-6 h-[calc(100dvh-64px-40vh)] lg:h-full z-20 relative"
+            style={{ 
+              maskImage: "linear-gradient(to bottom, transparent 0%, black 5%, black 90%, transparent 100%)", 
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 5%, black 90%, transparent 100%)" 
+            }}
+          >
           {!selectedMateria ? (
             <div className="h-full flex items-center justify-center font-mono text-[11px] text-on-surface-variant text-center p-4 border-2 border-dashed border-[#333] rounded-lg">
               Selecciona una materia para ver sus horarios

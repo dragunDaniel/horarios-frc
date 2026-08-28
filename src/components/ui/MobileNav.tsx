@@ -16,7 +16,6 @@ export default function MobileNav() {
     let lastScrollY = 0;
     const handleScroll = (e: Event) => {
       const target = e.target as HTMLElement;
-      // Filter out horizontal scrolling elements or non-scrolling targets
       if (!target || typeof target.scrollTop !== 'number') return;
       
       const currentScrollY = target.scrollTop || window.scrollY;
@@ -31,43 +30,41 @@ export default function MobileNav() {
       lastScrollY = currentScrollY;
     };
 
+    // Also hide on touch for the schedule grid
+    const handleTouch = (e: TouchEvent) => {
+      if ((e.target as HTMLElement).closest('.schedule-grid')) {
+        setHidden(true);
+      }
+    };
+
     window.addEventListener("scroll", handleScroll, { capture: true, passive: true });
-    return () => window.removeEventListener("scroll", handleScroll, { capture: true });
+    window.addEventListener("touchstart", handleTouch, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll, { capture: true });
+      window.removeEventListener("touchstart", handleTouch);
+    };
   }, []);
 
   const navItems = [
     { href: "/dashboard", icon: Calendar, label: "Horario" },
     { href: "/dashboard/academico", icon: TrendingUp, label: "Progreso" },
     { href: "action:add", icon: PlusCircle, label: "Añadir", special: true },
-    { href: "/dashboard/companeros", icon: Users, label: "Red" },
+    { href: "/dashboard/compartir", icon: Users, label: "Compañeros" },
     { href: "/dashboard/perfil", icon: Settings, label: "Ajustes" },
   ];
 
   return (
     <>
-      {/* Mobile Top Header */}
-      <div className={`lg:hidden flex items-center justify-between px-gutter h-16 bg-background/80 backdrop-blur-md border-b border-[#333] sticky top-0 z-40 transition-transform duration-300 ${hidden ? '-translate-y-full' : 'translate-y-0'}`}>
-        <div className="flex items-center gap-stack-sm">
-          <div className="w-8 h-8 rounded bg-[#1a1a1a] border border-[#333] flex items-center justify-center">
-            <Calendar className="w-4 h-4 text-primary" />
-          </div>
-          <h2 className="font-mono text-body-lg font-bold text-primary">Horarios FRC</h2>
-        </div>
-      </div>
-
       {/* Floating Add Menu (Glassmorphism Modal) */}
       {showAddMenu && (
-        <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowAddMenu(false)}>
-          <div className="w-full bg-[#111] border border-[#333] rounded-xl p-4 flex flex-col gap-2 animate-in slide-in-from-bottom-4" onClick={(e) => e.stopPropagation()}>
+        <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4 bg-black/40 backdrop-blur-md transition-opacity duration-300" onClick={() => setShowAddMenu(false)}>
+          <div className="w-full bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col gap-2 animate-in slide-in-from-bottom-8 fade-in duration-300" onClick={(e) => e.stopPropagation()}>
             <div className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider mb-2">Acciones</div>
-            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-horario" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
+            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-horario" className="flex items-center gap-3 text-primary px-4 py-3 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant rounded-lg transition-colors">
               <Calendar className="w-5 h-5" /> <span className="font-body-sm">Armar Horario</span>
             </Link>
-            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-academico" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
+            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-academico" className="flex items-center gap-3 text-primary px-4 py-3 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant rounded-lg transition-colors">
               <TrendingUp className="w-5 h-5" /> <span className="font-body-sm">Actualizar Estado Académico</span>
-            </Link>
-            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/compartir" className="flex items-center gap-3 text-primary px-4 py-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#333] rounded-lg">
-              <PlusCircle className="w-5 h-5" /> <span className="font-body-sm">Compartir Código QR</span>
             </Link>
             <button onClick={() => setShowAddMenu(false)} className="mt-2 text-on-surface-variant font-body-sm py-2">Cancelar</button>
           </div>
@@ -75,7 +72,7 @@ export default function MobileNav() {
       )}
 
       {/* Bottom Navigation Bar */}
-      <div className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-[#333] z-40 pb-safe transition-transform duration-300 ${hidden ? 'translate-y-full' : 'translate-y-0'}`}>
+      <div className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-outline-variant z-40 pb-safe transition-transform duration-300 ${hidden ? 'translate-y-full' : 'translate-y-0'}`}>
         <nav className="flex justify-around items-center h-full px-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
@@ -86,7 +83,7 @@ export default function MobileNav() {
                 <button 
                   key="add-btn"
                   onClick={() => setShowAddMenu(!showAddMenu)}
-                  className="flex flex-col items-center justify-center w-12 h-12 -mt-6 rounded-full bg-primary text-background shadow-lg shadow-primary/20 border-4 border-background"
+                  className={`flex flex-col items-center justify-center w-12 h-12 -mt-6 rounded-full bg-primary text-background shadow-lg shadow-primary/20 border-4 border-background transition-transform duration-300 ${showAddMenu ? 'rotate-45' : ''}`}
                 >
                   <Icon className="w-6 h-6" />
                 </button>
