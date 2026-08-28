@@ -53,7 +53,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
   useEffect(() => {
     if (!searchQuery || searchQuery.length < 2) return;
     const term = searchQuery.toLowerCase();
-    const foundNode = nodes.find(n => n.data.label.toLowerCase().includes(term));
+    const foundNode = nodes.find(n => (n.data.label as string).toLowerCase().includes(term));
     if (foundNode) {
       setHoveredNode(foundNode.id);
       centerNode(foundNode.id);
