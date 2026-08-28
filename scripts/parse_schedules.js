@@ -13,7 +13,7 @@ const subjectMapping = {
   'Leg': 24, 'ICS': 25, 'RdD': 26, 'Redes': 26, 'IO': 27, 'Sim': 28, 'TPA': 29, 'ASI (Int)': 30, 'ASI Int': 30,
   'IA': 31, 'IAR': 31, 'Ciencia de Datos': 32, 'SdG': 33, 'Sistemas de Gestión': 33, 'SG': 33, 'GG': 34, 'Seg': 35, 'Seguridad': 35, 'SSI': 35, 'Proy Final': 36,
   'Sem Integrador': 99, 'SI': 99, 'Legislación': 24, 'HB': 42, 'GEE': 41, 'TSO': 50,
-  'GMP': 140, 'GIP': 139, 'ADSI': 30, 'IOP': 27, 'DAO': 142, 'SDS': 144, 'CMD': 143, 'CDEV': 148, 'DTB': 146, 'IAW': 52, 'ET': 150, 'CON': 149, 'DEC': 152,
+  'GMP': 140, 'GIP': 139, 'ADSI': 30, 'IOP': 27, 'DAO': 142, 'SDS': 144, 'CMD': 143, 'CDEV': 43, 'DTB': 51, 'IAW': 52, 'ET': 49, 'CON': 44, 'DEC': 40,
   'CDD': 21, 'BDA': 137, 'BDD': 19, 'UIX': 145, ':---:': null
 };
 

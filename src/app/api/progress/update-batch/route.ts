@@ -32,10 +32,10 @@ export async function POST(request: Request) {
     // Cloudflare D1 batching
     const statements = materia_ids.map((id: number) => {
       if (estado === 'pendiente') {
-         return db.prepare(`DELETE FROM estado_materias WHERE usuario_id = ? AND materia_id = ?`).bind(userId, id);
+         return db.prepare(`DELETE FROM situacion_academica WHERE usuario_id = ? AND materia_id = ?`).bind(userId, id);
       } else {
          return db.prepare(`
-          INSERT INTO estado_materias (usuario_id, materia_id, estado)
+          INSERT INTO situacion_academica (usuario_id, materia_id, estado)
           VALUES (?, ?, ?)
           ON CONFLICT(usuario_id, materia_id) DO UPDATE SET estado = excluded.estado
         `).bind(userId, id, estado);
