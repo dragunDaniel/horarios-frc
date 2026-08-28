@@ -68,6 +68,34 @@ export default function HorizontalMap() {
     return { icon: Lock, color: "text-on-surface-variant/50", label: "Pendiente", border: "border-outline-variant/30 opacity-60" };
   };
 
+  // Smooth scrolling state
+  const targetScroll = useRef<number | null>(null);
+  const rafId = useRef<number | null>(null);
+
+  useEffect(() => {
+    const lerpScroll = () => {
+      if (mapRef.current && targetScroll.current !== null) {
+        const currentScroll = mapRef.current.scrollLeft;
+        const diff = targetScroll.current - currentScroll;
+        
+        // Stop lerping if we are close enough
+        if (Math.abs(diff) > 0.5) {
+          mapRef.current.scrollLeft = currentScroll + diff * 0.1; // 0.1 lerp factor (smoothness)
+          rafId.current = requestAnimationFrame(lerpScroll);
+        } else {
+          mapRef.current.scrollLeft = targetScroll.current;
+          rafId.current = null;
+        }
+      } else {
+        rafId.current = null;
+      }
+    };
+
+    if (targetScroll.current !== null && !rafId.current) {
+      rafId.current = requestAnimationFrame(lerpScroll);
+    }
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!mapRef.current) return;
     const { clientWidth, scrollWidth } = mapRef.current;
@@ -77,14 +105,29 @@ export default function HorizontalMap() {
     const x = e.clientX - rect.left;
     
     // We add a bit of padding (e.g. 10%) so you don't have to go to the VERY edge
-    const padding = clientWidth * 0.1;
+    const padding = clientWidth * 0.15;
     let percentage = (x - padding) / (clientWidth - padding * 2);
     percentage = Math.max(0, Math.min(1, percentage));
     
     const maxScroll = scrollWidth - clientWidth;
+    targetScroll.current = maxScroll * percentage;
     
-    // Optional: Add smooth transition via css scroll-behavior, or just direct assignment
-    mapRef.current.scrollLeft = maxScroll * percentage;
+    // Start animation loop if not running
+    if (!rafId.current) {
+      rafId.current = requestAnimationFrame(function loop() {
+        if (!mapRef.current || targetScroll.current === null) return;
+        const currentScroll = mapRef.current.scrollLeft;
+        const diff = targetScroll.current - currentScroll;
+        
+        if (Math.abs(diff) > 0.5) {
+          mapRef.current.scrollLeft = currentScroll + diff * 0.08; // smooth factor
+          rafId.current = requestAnimationFrame(loop);
+        } else {
+          mapRef.current.scrollLeft = targetScroll.current;
+          rafId.current = null;
+        }
+      });
+    }
   };
 
   if (loading) {
@@ -95,8 +138,8 @@ export default function HorizontalMap() {
     <div 
       ref={mapRef}
       onMouseMove={handleMouseMove}
+      onMouseLeave={() => { targetScroll.current = null; }} // Cancel auto-scroll on leave
       className="flex-1 overflow-x-auto hide-scrollbar map-container py-stack-md relative h-full select-none"
-      style={{ scrollBehavior: 'smooth' }}
     >
       <div className="flex px-gutter gap-section-gap min-w-max h-full">
         {materiasByYear.map(({ year, subjects }) => {
