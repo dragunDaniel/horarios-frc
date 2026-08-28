@@ -31,7 +31,7 @@ export default function AdminDashboardPage() {
   const fetchMaterias = async () => {
     const res = await fetch("/api/admin/materias");
     if (res.ok) {
-      const data = await res.json();
+      const data: Materia[] = await res.json();
       setMaterias(data);
     }
   };
@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
   const fetchComisiones = async (materiaId: number) => {
     const res = await fetch(`/api/admin/comisiones?materiaId=${materiaId}`);
     if (res.ok) {
-      const data = await res.json();
+      const data: Comision[] = await res.json();
       setComisiones(data);
     }
   };
