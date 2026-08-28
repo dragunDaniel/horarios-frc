@@ -36,6 +36,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchText, setSearchText] = useState('');
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
@@ -197,6 +198,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
     } else {
       setHoveredNode(node.id);
       setSearchQuery(node.id);
+      setSearchText(node.data.label as string);
       centerNode(node.id);
     }
   };
@@ -205,18 +207,28 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
     <>
       <div className="absolute top-4 left-4 z-10 w-64 max-w-[calc(100vw-32px)] bg-surface-container/90 backdrop-blur-sm border border-outline-variant rounded-full flex items-center px-4 py-2 shadow-lg">
         <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-        <select 
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary appearance-none cursor-pointer"
-        >
-          <option value="" className="bg-surface-container text-on-surface-variant">Buscar materia...</option>
-          {originalData?.materias?.map((m: any) => (
-            <option key={m.id} value={m.id.toString()} className="bg-surface-container text-on-surface">
-              {m.nombre}
-            </option>
-          ))}
-        </select>
+        <input 
+            type="text"
+            list="materias-list"
+            value={searchText}
+            onChange={(e) => {
+              const val = e.target.value;
+              setSearchText(val);
+              const match = originalData?.materias?.find((m: any) => m.nombre === val);
+              if (match) {
+                setSearchQuery(match.id.toString());
+              } else {
+                setSearchQuery('');
+              }
+            }}
+            placeholder="Buscar materia..."
+            className="bg-transparent border-none outline-none w-full ml-2 font-mono text-[11px] text-primary"
+          />
+          <datalist id="materias-list">
+            {originalData?.materias?.map((m: any) => (
+              <option key={m.id} value={m.nombre} />
+            ))}
+          </datalist>
       </div>
       <ReactFlow
           nodes={nodes}
