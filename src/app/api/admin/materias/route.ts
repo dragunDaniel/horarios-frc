@@ -21,7 +21,7 @@ export async function GET(request: Request) {
 export async function PATCH(request: Request) {
   try {
     const db = (process.env as any).DB;
-    const body = await request.json();
+    const body = (await request.json()) as { id: number; activa: number };
     const { id, activa } = body;
 
     if (id === undefined || activa === undefined) {
