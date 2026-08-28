@@ -36,6 +36,20 @@ export default function ConfigurarAcademicoPage() {
     router.refresh();
   };
 
+  const handleUpdateNivel = async (nivel: number, estado: string) => {
+    // Optimistic update
+    setMaterias(prev => prev.map(m => m.nivel === nivel ? { ...m, estado } : m));
+
+    const materia_ids = materias.filter(m => m.nivel === nivel).map(m => m.id);
+    await fetch("/api/progress/update-batch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ materia_ids, estado })
+    });
+    
+    router.refresh();
+  };
+
   // Agrupar por nivel
   const niveles = Array.from(new Set(materias.map(m => m.nivel))).sort();
 
@@ -68,8 +82,14 @@ export default function ConfigurarAcademicoPage() {
             const materiasNivel = materias.filter(m => m.nivel === nivel);
             return (
               <div key={nivel} className="bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-sm shadow-black/20">
-                <div className="bg-surface-container-high px-6 py-4 border-b border-outline-variant">
+                <div className="bg-surface-container-high px-6 py-4 border-b border-outline-variant flex justify-between items-center">
                   <h3 className="font-bold text-lg text-primary">Nivel {nivel}</h3>
+                  <button 
+                    onClick={() => handleUpdateNivel(nivel, 'aprobada')}
+                    className="text-[10px] sm:text-xs bg-[#4ade80]/10 text-[#4ade80] px-3 py-1.5 rounded font-bold hover:bg-[#4ade80]/20 transition-colors border border-[#4ade80]/30"
+                  >
+                    Marcar Año Aprobado
+                  </button>
                 </div>
                 <div className="divide-y divide-outline-variant/50">
                   {materiasNivel.map(m => (
