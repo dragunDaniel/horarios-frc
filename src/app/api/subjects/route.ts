@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     const { results: materias } = await db.prepare(`
       SELECT id, nombre, nivel, numero_plan as codigo, carga_horaria_semanal, modalidad
       FROM materias
-      WHERE plan_id = ?
+      WHERE plan_id = ? AND activa = 1
       ORDER BY nivel, nombre
     `).bind(user.plan_id).all();
 
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
       SELECT c.id, c.materia_id, c.nombre, c.docente, c.aula_oficial
       FROM comisiones c
       JOIN materias m ON c.materia_id = m.id
-      WHERE m.plan_id = ?
+      WHERE m.plan_id = ? AND c.activa = 1
     `).bind(user.plan_id).all();
 
     // Obtener los bloques horarios de esas comisiones

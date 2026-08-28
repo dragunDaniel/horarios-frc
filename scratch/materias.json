@@ -1,0 +1,360 @@
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "nombre": "Análisis Matemático I",
+        "nivel": 1
+      },
+      {
+        "id": 2,
+        "nombre": "Álgebra y Geometría Analítica",
+        "nivel": 1
+      },
+      {
+        "id": 3,
+        "nombre": "Física I",
+        "nivel": 1
+      },
+      {
+        "id": 4,
+        "nombre": "Inglés I",
+        "nivel": 1
+      },
+      {
+        "id": 5,
+        "nombre": "Lógica y Estructuras Discretas",
+        "nivel": 1
+      },
+      {
+        "id": 6,
+        "nombre": "Algoritmo y Estructura de Datos",
+        "nivel": 1
+      },
+      {
+        "id": 7,
+        "nombre": "Arquitectura de Computadoras",
+        "nivel": 1
+      },
+      {
+        "id": 8,
+        "nombre": "Sistemas y Proceso de Negocios",
+        "nivel": 1
+      },
+      {
+        "id": 9,
+        "nombre": "Análisis Matemático II",
+        "nivel": 2
+      },
+      {
+        "id": 10,
+        "nombre": "Física II",
+        "nivel": 2
+      },
+      {
+        "id": 11,
+        "nombre": "Ingeniería y Sociedad",
+        "nivel": 2
+      },
+      {
+        "id": 12,
+        "nombre": "Inglés II",
+        "nivel": 2
+      },
+      {
+        "id": 13,
+        "nombre": "Sintaxis y Semántica de los Lenguajes",
+        "nivel": 2
+      },
+      {
+        "id": 14,
+        "nombre": "Paradigmas de Programación",
+        "nivel": 2
+      },
+      {
+        "id": 15,
+        "nombre": "Sistemas Operativos",
+        "nivel": 2
+      },
+      {
+        "id": 16,
+        "nombre": "Análisis de Sistemas de Información (Int)",
+        "nivel": 2
+      },
+      {
+        "id": 17,
+        "nombre": "Probabilidad y Estadística",
+        "nivel": 2
+      },
+      {
+        "id": 18,
+        "nombre": "Economía",
+        "nivel": 3
+      },
+      {
+        "id": 19,
+        "nombre": "Base de Datos",
+        "nivel": 3
+      },
+      {
+        "id": 20,
+        "nombre": "Desarrollo de Software",
+        "nivel": 3
+      },
+      {
+        "id": 21,
+        "nombre": "Comunicación de Datos",
+        "nivel": 3
+      },
+      {
+        "id": 22,
+        "nombre": "Análisis Numérico",
+        "nivel": 3
+      },
+      {
+        "id": 23,
+        "nombre": "Diseño de Sistemas de Información (Int)",
+        "nivel": 3
+      },
+      {
+        "id": 24,
+        "nombre": "Legislación",
+        "nivel": 4
+      },
+      {
+        "id": 25,
+        "nombre": "Ingeniería y Calidad de Software",
+        "nivel": 4
+      },
+      {
+        "id": 26,
+        "nombre": "Redes de Datos",
+        "nivel": 4
+      },
+      {
+        "id": 27,
+        "nombre": "Investigación Operativa",
+        "nivel": 4
+      },
+      {
+        "id": 28,
+        "nombre": "Simulación",
+        "nivel": 4
+      },
+      {
+        "id": 29,
+        "nombre": "Tecnologías Para la Automatización",
+        "nivel": 4
+      },
+      {
+        "id": 30,
+        "nombre": "Administración de Sistemas de Información(Int)",
+        "nivel": 4
+      },
+      {
+        "id": 31,
+        "nombre": "Inteligencia Artificial",
+        "nivel": 5
+      },
+      {
+        "id": 32,
+        "nombre": "Ciencia de Datos",
+        "nivel": 5
+      },
+      {
+        "id": 33,
+        "nombre": "Sistemas de Gestión",
+        "nivel": 5
+      },
+      {
+        "id": 34,
+        "nombre": "Gestión Gerencial",
+        "nivel": 5
+      },
+      {
+        "id": 35,
+        "nombre": "Seguridad en los Sistemas de Información",
+        "nivel": 5
+      },
+      {
+        "id": 36,
+        "nombre": "Proyecto Final (Int)**",
+        "nivel": 5
+      },
+      {
+        "id": 37,
+        "nombre": "Inteligencia Artificial",
+        "nivel": 5
+      },
+      {
+        "id": 38,
+        "nombre": "Gestión Gerencial",
+        "nivel": 5
+      },
+      {
+        "id": 39,
+        "nombre": "Sistemas de Gestión",
+        "nivel": 5
+      },
+      {
+        "id": 40,
+        "nombre": "Decisiones en Escenarios Complejos (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 41,
+        "nombre": "Gerenciamiento Estratégico (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 42,
+        "nombre": "Habilidades Blandas (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 43,
+        "nombre": "Creatividad y Desarrollo de Entornos Virtuales (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 44,
+        "nombre": "Consultoría en Negocios Digitales (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 45,
+        "nombre": "Ingeniería de Software de Fuentes Abiertas-Libre (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 46,
+        "nombre": "Proyecto Final",
+        "nivel": 5
+      },
+      {
+        "id": 47,
+        "nombre": "Seguridad en los Sistemas de Información",
+        "nivel": 5
+      },
+      {
+        "id": 48,
+        "nombre": "Ciencia de Datos",
+        "nivel": 5
+      },
+      {
+        "id": 49,
+        "nombre": "Emprendimientos Tecnológicos (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 50,
+        "nombre": "Testing de Software (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 51,
+        "nombre": "Desarrollo con Tecnologías Blockchain (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 52,
+        "nombre": "Integración de Aplicaciones en Entorno Web (Electiva)",
+        "nivel": 5
+      },
+      {
+        "id": 99,
+        "nombre": "Seminario Integrados (Analista)***",
+        "nivel": 5
+      },
+      {
+        "id": 137,
+        "nombre": "Backend de Aplicaciones",
+        "nivel": 3
+      },
+      {
+        "id": 138,
+        "nombre": "Green Software",
+        "nivel": 4
+      },
+      {
+        "id": 139,
+        "nombre": "Gestión Industrial de la Producción",
+        "nivel": 4
+      },
+      {
+        "id": 140,
+        "nombre": "Gestión de la Mejora de los Procesos",
+        "nivel": 4
+      },
+      {
+        "id": 141,
+        "nombre": "Desarrollo y Operaciones devOPS",
+        "nivel": 4
+      },
+      {
+        "id": 142,
+        "nombre": "Desarrollo de Aplicaciones Con Objetos",
+        "nivel": 4
+      },
+      {
+        "id": 143,
+        "nombre": "Comunicación Multimedial en el desarrollo de Sistemas de Información",
+        "nivel": 4
+      },
+      {
+        "id": 144,
+        "nombre": "Seguridad en el Desarrollo de Software",
+        "nivel": 4
+      },
+      {
+        "id": 145,
+        "nombre": "Experiencia e Interfaces de Usuario",
+        "nivel": 4
+      },
+      {
+        "id": 146,
+        "nombre": "Desarrollo de Tecnología Blockchain",
+        "nivel": 5
+      },
+      {
+        "id": 147,
+        "nombre": "Gerenciamiento Estratégico",
+        "nivel": 5
+      },
+      {
+        "id": 148,
+        "nombre": "Creatividad y Desarrollos en entornos virtuales",
+        "nivel": 5
+      },
+      {
+        "id": 149,
+        "nombre": "Consultoría en Negocios Digitales",
+        "nivel": 5
+      },
+      {
+        "id": 150,
+        "nombre": "Emprendimientos Tecnológicos",
+        "nivel": 5
+      },
+      {
+        "id": 151,
+        "nombre": "Habilidades Blandas",
+        "nivel": 5
+      },
+      {
+        "id": 152,
+        "nombre": "Decisiones en Escenarios Complejos",
+        "nivel": 5
+      },
+      {
+        "id": 153,
+        "nombre": "Testing de Software",
+        "nivel": 5
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
