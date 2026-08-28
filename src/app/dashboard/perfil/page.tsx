@@ -49,7 +49,7 @@ export default function PerfilPage() {
     try {
       const res = await fetch("/api/perfil");
       if (res.ok) {
-        const data = await res.json();
+        const data = (await res.json()) as { nombre_visible: string; foto_url: string | null; legajo: string; };
         setProfile(data);
         setEditForm({
           nombre_visible: data.nombre_visible || "",
