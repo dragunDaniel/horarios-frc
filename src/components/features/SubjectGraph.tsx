@@ -36,6 +36,16 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'));
+    const observer = new MutationObserver(() => {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
   
   const { setCenter, fitView } = useReactFlow();
 
@@ -222,7 +232,7 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
           }}
           nodeTypes={nodeTypes}
           fitView
-          colorMode="system"
+          colorMode={isDark ? "dark" : "light"}
           className="bg-background"
           minZoom={0.2}
           proOptions={{ hideAttribution: true }}
