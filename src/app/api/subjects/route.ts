@@ -52,10 +52,30 @@ export async function GET(req: NextRequest) {
     // Agrupar todo
     const subjectsWithDetails = materias.map((m: any) => {
       const subjectComisiones = comisiones.filter((c: any) => c.materia_id === m.id).map((c: any) => {
+        let sortedBlocks = bloques.filter((b: any) => b.comision_id === c.id).sort((a:any, b:any) => {
+          if (a.dia_semana !== b.dia_semana) return a.dia_semana - b.dia_semana;
+          return a.hora_inicio.localeCompare(b.hora_inicio);
+        });
+
+        const mergedBlocks: any[] = [];
+        sortedBlocks.forEach((row: any) => {
+          const last = mergedBlocks.length > 0 ? mergedBlocks[mergedBlocks.length - 1] : null;
+          if (last && last.dia_semana === row.dia_semana) {
+            const [h1, m1] = last.hora_fin.split(':').map(Number);
+            const [h2, m2] = row.hora_inicio.split(':').map(Number);
+            const diff = (h2 * 60 + m2) - (h1 * 60 + m1);
+            if (diff <= 30 && diff >= 0) {
+              last.hora_fin = row.hora_fin;
+              return;
+            }
+          }
+          mergedBlocks.push({ ...row });
+        });
+
         return {
           ...c,
           isEnrolled: enrolledComisionIds.includes(c.id),
-          horarios: bloques.filter((b: any) => b.comision_id === c.id)
+          horarios: mergedBlocks
         };
       });
 

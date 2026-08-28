@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { jwtVerify } from 'jose';
 
 export const runtime = 'edge';
 
@@ -13,14 +12,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
     }
 
-    const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'fallback_secret');
-    const { payload } = await jwtVerify(sessionToken.value, secret);
-    
-    if (!payload.userId) {
-      return NextResponse.json({ error: 'Token inválido' }, { status: 401 });
+    // Usando la autenticacin temporal del MVP
+    const userId = parseInt(sessionToken.value.replace("jwt_placeholder_id_", ""), 10);
+    if (isNaN(userId)) {
+      return NextResponse.json({ error: 'Token invlido' }, { status: 401 });
     }
-
-    const userId = payload.userId as number;
     const { materia_ids, estado } = (await request.json()) as { materia_ids: number[], estado: string };
 
     if (!Array.isArray(materia_ids) || !estado) {
