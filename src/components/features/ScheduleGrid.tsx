@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Calendar, Clock, MapPin, List } from "lucide-react";
-import { getSubjectColor, getSubjectBorderColor } from "@/lib/colors";
+import { getSubjectColors } from "@/lib/colors";
 
 interface ScheduleBlock {
   materia: string;
@@ -138,11 +138,7 @@ export default function ScheduleGrid() {
                         }}
                       >
                         <div 
-                          className="h-full rounded p-2 flex flex-col justify-between transition-colors cursor-pointer group shadow-sm border"
-                          style={{ 
-                            backgroundColor: getSubjectColor(block.materia),
-                            borderColor: getSubjectBorderColor(block.materia)
-                          }}
+                          className={`h-full rounded p-2 flex flex-col justify-between transition-colors cursor-pointer group shadow-sm border ${getSubjectColors(block.materia).bg} ${getSubjectColors(block.materia).border}`}
                         >
                           <div>
                             <h3 className="font-semibold text-[11px] md:text-xs text-primary mb-1 leading-tight">{block.materia}</h3>
@@ -179,11 +175,7 @@ export default function ScheduleGrid() {
                         {materiasDia.map((block, idx) => (
                           <div 
                             key={idx} 
-                            className="flex flex-col md:flex-row items-start md:items-center justify-between p-3 md:p-4 border rounded-lg transition-colors gap-3"
-                            style={{ 
-                              backgroundColor: getSubjectColor(block.materia),
-                              borderColor: getSubjectBorderColor(block.materia)
-                            }}
+                            className={`flex flex-col md:flex-row items-start md:items-center justify-between p-3 md:p-4 border rounded-lg transition-colors gap-3 ${getSubjectColors(block.materia).bg} ${getSubjectColors(block.materia).border}`}
                           >
                             <div className="flex-1 w-full">
                               <h4 className="font-bold text-primary font-body-sm mb-1">{block.materia}</h4>

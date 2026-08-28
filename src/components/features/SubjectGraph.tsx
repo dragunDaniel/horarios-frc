@@ -209,25 +209,25 @@ const FlowContent = ({ originalData, setOriginalData, loading, setLoading }: any
         </select>
       </div>
       <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        onNodeClick={handleNodeClick}
-        onPaneClick={() => {
-          setHoveredNode(null);
-          setSearchQuery('');
-          fitView({ duration: 800 });
-        }}
-        nodeTypes={nodeTypes}
-        fitView
-        colorMode="dark"
-        className="bg-black"
-        minZoom={0.2}
-        proOptions={{ hideAttribution: true }}
-      >
-        <Background color="#111" gap={20} size={1} />
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onConnect={onConnect}
+          onNodeClick={handleNodeClick}
+          onPaneClick={() => {
+            setHoveredNode(null);
+            setSearchQuery('');
+            fitView({ duration: 800 });
+          }}
+          nodeTypes={nodeTypes}
+          fitView
+          colorMode="system"
+          className="bg-background"
+          minZoom={0.2}
+          proOptions={{ hideAttribution: true }}
+        >
+        <Background gap={20} size={1} />
       </ReactFlow>
     </>
   );
