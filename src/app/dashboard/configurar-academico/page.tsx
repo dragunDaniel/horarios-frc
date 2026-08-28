@@ -60,9 +60,9 @@ export default function ConfigurarAcademicoPage() {
     if (!isSelected) return `${base} border-transparent text-on-surface-variant hover:bg-surface-container-highest`;
 
     switch (targetStatus) {
-      case 'aprobada': return `${base} bg-[#4ade80]/20 border-[#4ade80] text-[#4ade80]`;
-      case 'regular': return `${base} bg-[#facc15]/20 border-[#facc15] text-[#facc15]`;
-      case 'cursando': return `${base} bg-[#3D8BFF]/20 border-[#3D8BFF] text-[#3D8BFF]`;
+      case 'aprobada': return `${base} bg-green-500/10 border-green-500/40 text-green-700 dark:bg-green-400/20 dark:border-green-400 dark:text-green-400`;
+      case 'regular': return `${base} bg-yellow-500/10 border-yellow-500/40 text-yellow-700 dark:bg-yellow-400/20 dark:border-yellow-400 dark:text-yellow-400`;
+      case 'cursando': return `${base} bg-blue-500/10 border-blue-500/40 text-blue-700 dark:bg-blue-400/20 dark:border-blue-400 dark:text-blue-400`;
       default: return `${base} bg-surface-container-highest border-outline-variant text-on-surface`;
     }
   };

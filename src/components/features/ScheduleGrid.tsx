@@ -103,11 +103,6 @@ export default function ScheduleGrid() {
   
                 <div className="flex-1 overflow-y-auto hide-scrollbar">
                   <div className="relative grid grid-cols-7 min-w-[800px] h-[960px] pb-32">
-                    {/* Horizontal grid lines */}
-                    {Array.from({length: 16}).map((_, i) => (
-                      <div key={`hl-${i}`} className="absolute w-full border-t border-outline-variant/30 pointer-events-none" style={{ top: `${i * 60}px`, left: 0 }}></div>
-                    ))}
-
                     {/* Time Column */}
                     <div className="border-r border-outline-variant bg-surface-container-lowest relative font-mono text-[10px] tracking-widest text-on-surface-variant opacity-70">
                       {Array.from({length: 16}).map((_, i) => (
@@ -141,10 +136,10 @@ export default function ScheduleGrid() {
                           className={`h-full rounded p-2 flex flex-col justify-between transition-colors cursor-pointer group shadow-sm border ${getSubjectColors(block.materia).bg} ${getSubjectColors(block.materia).border}`}
                         >
                           <div>
-                            <h3 className="font-semibold text-[11px] md:text-xs text-primary mb-1 leading-tight">{block.materia}</h3>
-                            <p className="text-[9px] md:text-[10px] font-mono text-on-surface-variant truncate">{block.aula_oficial} • {block.hora_inicio} - {block.hora_fin}</p>
+                            <h3 className={`font-semibold text-[11px] md:text-xs mb-1 leading-tight ${getSubjectColors(block.materia).text}`}>{block.materia}</h3>
+                            <p className={`text-[9px] md:text-[10px] font-mono truncate ${getSubjectColors(block.materia).text} opacity-70`}>{block.aula_oficial} • {block.hora_inicio} - {block.hora_fin}</p>
                           </div>
-                          <span className="inline-block px-1.5 py-0.5 text-[9px] font-mono border border-outline-variant/50 bg-black/40 text-on-surface-variant rounded w-fit uppercase">
+                          <span className={`inline-block px-1.5 py-0.5 text-[9px] font-mono border border-black/20 bg-black/40 rounded w-fit uppercase ${getSubjectColors(block.materia).text}`}>
                             {block.tipo}
                           </span>
                         </div>
@@ -178,14 +173,14 @@ export default function ScheduleGrid() {
                             className={`flex flex-col md:flex-row items-start md:items-center justify-between p-3 md:p-4 border rounded-lg transition-colors gap-3 ${getSubjectColors(block.materia).bg} ${getSubjectColors(block.materia).border}`}
                           >
                             <div className="flex-1 w-full">
-                              <h4 className="font-bold text-primary font-body-sm mb-1">{block.materia}</h4>
-                              <p className="text-[11px] font-mono text-on-surface-variant truncate">{block.docente}</p>
+                              <h4 className={`font-bold font-body-sm mb-1 ${getSubjectColors(block.materia).text}`}>{block.materia}</h4>
+                              <p className={`text-[11px] font-mono truncate ${getSubjectColors(block.materia).text} opacity-70`}>{block.docente}</p>
                             </div>
                             <div className="flex flex-wrap md:flex-nowrap gap-2 w-full md:w-auto">
-                              <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-black/40 py-1 px-2.5 rounded border border-outline-variant/50">
+                              <span className={`flex items-center gap-1.5 font-mono text-[11px] py-1 px-2.5 rounded border border-black/20 bg-black/40 ${getSubjectColors(block.materia).text}`}>
                                 <Clock className="w-3.5 h-3.5" /> {block.hora_inicio} - {block.hora_fin}
                               </span>
-                              <span className="flex items-center gap-1.5 font-mono text-[11px] text-primary bg-black/40 py-1 px-2.5 rounded border border-outline-variant/50">
+                              <span className={`flex items-center gap-1.5 font-mono text-[11px] py-1 px-2.5 rounded border border-black/20 bg-black/40 ${getSubjectColors(block.materia).text}`}>
                                 <MapPin className="w-3.5 h-3.5" /> 
                                 <span className="truncate max-w-[120px]">{block.aula_oficial}</span>
                               </span>
