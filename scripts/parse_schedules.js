@@ -12,7 +12,7 @@ const subjectMapping = {
   'ECO': 18, 'Bda': 19, 'BD': 19, 'Dsw': 20, 'DS': 20, 'Cda': 21, 'CD': 21, 'Anm': 22, 'AN': 22, 'Dsi': 23, 'DSI': 23,
   'Leg': 24, 'ICS': 25, 'RdD': 26, 'Redes': 26, 'IO': 27, 'Sim': 28, 'TPA': 29, 'ASI (Int)': 30, 'ASI Int': 30,
   'IA': 31, 'IAR': 31, 'Ciencia de Datos': 32, 'SdG': 33, 'Sistemas de Gestión': 33, 'SG': 33, 'GG': 34, 'Seg': 35, 'Seguridad': 35, 'SSI': 35, 'Proy Final': 36,
-  'Sem Integrador': 99, 'Legislación': 24, 'HB': 42, 'GEE': 41, 'TSO': 50,
+  'Sem Integrador': 99, 'SI': 99, 'Legislación': 24, 'HB': 42, 'GEE': 41, 'TSO': 50,
   'GMP': 140, 'GIP': 139, 'ADSI': 30, 'IOP': 27, 'DAO': 142, 'SDS': 144, 'CMD': 143, 'CDEV': 148, 'DTB': 146, 'IAW': 52, 'ET': 150, 'CON': 149, 'DEC': 152,
   'CDD': 21, 'BDA': 137, 'BDD': 19, 'UIX': 145, ':---:': null
 };
@@ -84,9 +84,9 @@ files.forEach(file => {
   
   lines.forEach(line => {
     // Detect Comision
-    const comisionMatch = line.match(/#.*\d+\\\.\s*Comisión\s+([^\(]+)(?:\((Turno [^\)]+)\))?/i) || 
-                          line.match(/#\s*\*\*Comisión\s+([^\*\(]+)/i) ||
-                          line.match(/#\s*\d+\.\s*Comisión\s+([^\(]+)/i);
+    const comisionMatch = line.match(/#.*\d+\\\.\s*Comisi.n\s+([^\(]+)(?:\((Turno [^\)]+)\))?/i) || 
+                          line.match(/#\s*\*\*Comisi.n\s+([^\*\(]+)/i) ||
+                          line.match(/#\s*\d+\.\s*Comisi.n\s+([^\(]+)/i);
     if (comisionMatch) {
       currentComisionNombre = comisionMatch[1].replace(/\*\*/g, '').replace(/\\/g, '').trim();
       currentTurno = comisionMatch[2] ? comisionMatch[2].replace(/\*\*/g, '').trim() : '';

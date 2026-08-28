@@ -5,11 +5,35 @@ import { usePathname } from "next/navigation";
 import { 
   Calendar, TrendingUp, Users, Settings, PlusCircle
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function MobileNav() {
   const pathname = usePathname();
   const [showAddMenu, setShowAddMenu] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let lastScrollY = 0;
+    const handleScroll = (e: Event) => {
+      const target = e.target as HTMLElement;
+      // Filter out horizontal scrolling elements or non-scrolling targets
+      if (!target || typeof target.scrollTop !== 'number') return;
+      
+      const currentScrollY = target.scrollTop || window.scrollY;
+      
+      // Allow some threshold before hiding to avoid jitter
+      if (currentScrollY > lastScrollY + 5 && currentScrollY > 50) {
+        setHidden(true);
+      } else if (currentScrollY < lastScrollY - 5) {
+        setHidden(false);
+      }
+      
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", handleScroll, { capture: true });
+  }, []);
 
   const navItems = [
     { href: "/dashboard", icon: Calendar, label: "Horario" },
@@ -22,7 +46,7 @@ export default function MobileNav() {
   return (
     <>
       {/* Mobile Top Header */}
-      <div className="lg:hidden flex items-center justify-between px-gutter h-16 bg-background/80 backdrop-blur-md border-b border-[#333] sticky top-0 z-40">
+      <div className={`lg:hidden flex items-center justify-between px-gutter h-16 bg-background/80 backdrop-blur-md border-b border-[#333] sticky top-0 z-40 transition-transform duration-300 ${hidden ? '-translate-y-full' : 'translate-y-0'}`}>
         <div className="flex items-center gap-stack-sm">
           <div className="w-8 h-8 rounded bg-[#1a1a1a] border border-[#333] flex items-center justify-center">
             <Calendar className="w-4 h-4 text-primary" />
@@ -51,7 +75,7 @@ export default function MobileNav() {
       )}
 
       {/* Bottom Navigation Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-[#333] z-40 pb-safe">
+      <div className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-[#333] z-40 pb-safe transition-transform duration-300 ${hidden ? 'translate-y-full' : 'translate-y-0'}`}>
         <nav className="flex justify-around items-center h-full px-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;

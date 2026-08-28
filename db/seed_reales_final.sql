@@ -2994,7 +2994,7 @@ INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VA
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1476, 2, '19:00', '19:45');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1476, 5, '19:00', '19:45');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1476, 2, '19:55', '20:40');
-INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES (1477, 1, 2, '3K4', 'Sin Asignar', 'TBD');
+INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES (1477, 99, 2, '3K4', 'Sin Asignar', 'TBD');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1477, 3, '09:40', '10:25');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1477, 4, '09:40', '10:25');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1477, 3, '10:25', '11:10');
@@ -3003,7 +3003,7 @@ INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VA
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1477, 4, '11:20', '12:05');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1477, 3, '12:05', '12:50');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1477, 4, '12:05', '12:50');
-INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES (1478, 1, 2, '3K2', 'Sin Asignar', 'TBD');
+INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES (1478, 99, 2, '3K2', 'Sin Asignar', 'TBD');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1478, 3, '14:55', '15:40');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1478, 4, '14:55', '15:40');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1478, 3, '15:40', '16:25');
@@ -3012,7 +3012,7 @@ INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VA
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1478, 4, '16:35', '17:20');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1478, 3, '17:20', '18:05');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1478, 4, '17:20', '18:05');
-INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES (1479, 1, 2, '3K1', 'Sin Asignar', 'TBD');
+INSERT INTO comisiones (id, materia_id, periodo_id, nombre, docente, aula_oficial) VALUES (1479, 99, 2, '3K1', 'Sin Asignar', 'TBD');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1479, 3, '18:15', '19:00');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1479, 4, '18:15', '19:00');
 INSERT INTO bloques_horarios (comision_id, dia_semana, hora_inicio, hora_fin) VALUES (1479, 3, '19:00', '19:45');
