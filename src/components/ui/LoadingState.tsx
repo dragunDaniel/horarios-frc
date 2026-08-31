@@ -80,43 +80,88 @@ export function PageLoading({
 /* Shimmering Schedule Grid Skeleton */
 export function ScheduleGridSkeleton() {
   return (
-    <div className="bg-surface-container-lowest lg:border border-outline-variant lg:rounded-xl overflow-hidden shadow-lg h-full w-full flex flex-col animate-pulse">
-      {/* Header Skeleton */}
-      <div className="grid grid-cols-7 border-b border-outline-variant bg-surface-container">
-        {["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"].map((day, i) => (
-          <div key={i} className="p-4 border-r border-outline-variant text-center">
-            <div className="h-3.5 bg-surface-container-highest rounded-md w-16 mx-auto" />
+    <div className="bg-surface-container-lowest lg:border border-outline-variant lg:rounded-xl overflow-hidden shadow-lg h-full w-full flex flex-col relative select-none">
+      {/* Centered subtle loader overlay */}
+      <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/60 backdrop-blur-[2px]">
+        <div className="bg-surface-container/95 border border-outline-variant rounded-2xl p-6 shadow-2xl flex flex-col items-center gap-3">
+          <div className="relative">
+            <div className="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+              <Calendar className="w-6 h-6 text-primary animate-pulse" />
+            </div>
+            <div className="absolute -inset-1 rounded-xl border-2 border-primary/40 border-t-primary animate-spin" />
           </div>
-        ))}
+          <div className="text-center">
+            <p className="font-headline-sm font-bold text-primary text-sm">Cargando Horarios</p>
+            <p className="font-mono text-[11px] text-on-surface-variant">Sincronizando comisiones...</p>
+          </div>
+        </div>
       </div>
 
-      {/* Grid Rows Skeleton */}
-      <div className="flex-1 grid grid-cols-7 relative p-4 gap-4">
-        {/* Time column placeholder */}
-        <div className="space-y-12 border-r border-outline-variant/40 pr-2">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-3 bg-surface-container-high rounded w-10 mx-auto" />
-          ))}
-        </div>
-
-        {/* Random placeholder cards */}
-        {Array.from({ length: 6 }).map((_, col) => (
-          <div key={col} className="space-y-6">
-            {col % 2 === 0 ? (
-              <div className="h-28 bg-surface-container rounded-xl border border-outline-variant/60 p-3 space-y-2">
-                <div className="h-4 bg-surface-container-highest rounded w-3/4" />
-                <div className="h-3 bg-surface-container-high rounded w-1/2" />
-                <div className="h-4 bg-primary/10 rounded w-1/3 mt-4" />
+      {/* Realistic Table Background */}
+      <div className="overflow-x-auto hide-scrollbar h-full opacity-40 animate-pulse">
+        <div className="min-w-[800px] h-full flex flex-col">
+          {/* Header */}
+          <div className="grid grid-cols-7 border-b border-outline-variant bg-surface-container">
+            {["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"].map((day, i) => (
+              <div key={i} className="p-4 border-r border-outline-variant text-center font-body-sm font-medium text-on-surface-variant">
+                {day}
               </div>
-            ) : (
-              <div className="h-36 bg-surface-container rounded-xl border border-outline-variant/60 p-3 space-y-2 mt-12">
-                <div className="h-4 bg-surface-container-highest rounded w-4/5" />
-                <div className="h-3 bg-surface-container-high rounded w-2/3" />
-                <div className="h-4 bg-primary/10 rounded w-1/3 mt-6" />
-              </div>
-            )}
+            ))}
           </div>
-        ))}
+
+          {/* Time Column & Grid Columns */}
+          <div className="flex-1 relative grid grid-cols-7 min-w-[800px] h-[600px] p-4 gap-2">
+            {/* Time labels */}
+            <div className="border-r border-outline-variant/60 pr-2 space-y-12 font-mono text-[10px] text-on-surface-variant text-center">
+              {["08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"].map((t, i) => (
+                <div key={i}>{t}</div>
+              ))}
+            </div>
+
+            {/* Column 1 Placeholder */}
+            <div className="relative border-r border-outline-variant/40">
+              <div className="absolute top-12 left-1 right-1 h-32 bg-surface-container-high rounded-lg border border-outline-variant p-3 space-y-2">
+                <div className="h-3 bg-surface-container-highest rounded w-3/4" />
+                <div className="h-2.5 bg-surface-container rounded w-1/2" />
+              </div>
+            </div>
+
+            {/* Column 2 Placeholder */}
+            <div className="relative border-r border-outline-variant/40">
+              <div className="absolute top-28 left-1 right-1 h-24 bg-surface-container-high rounded-lg border border-outline-variant p-3 space-y-2">
+                <div className="h-3 bg-surface-container-highest rounded w-4/5" />
+                <div className="h-2.5 bg-surface-container rounded w-2/3" />
+              </div>
+            </div>
+
+            {/* Column 3 Placeholder */}
+            <div className="relative border-r border-outline-variant/40">
+              <div className="absolute top-8 left-1 right-1 h-36 bg-surface-container-high rounded-lg border border-outline-variant p-3 space-y-2">
+                <div className="h-3 bg-surface-container-highest rounded w-3/4" />
+                <div className="h-2.5 bg-surface-container rounded w-1/2" />
+              </div>
+            </div>
+
+            {/* Column 4 Placeholder */}
+            <div className="relative border-r border-outline-variant/40">
+              <div className="absolute top-48 left-1 right-1 h-28 bg-surface-container-high rounded-lg border border-outline-variant p-3 space-y-2">
+                <div className="h-3 bg-surface-container-highest rounded w-2/3" />
+                <div className="h-2.5 bg-surface-container rounded w-1/2" />
+              </div>
+            </div>
+
+            {/* Column 5 Placeholder */}
+            <div className="relative border-r border-outline-variant/40">
+              <div className="absolute top-16 left-1 right-1 h-32 bg-surface-container-high rounded-lg border border-outline-variant p-3 space-y-2">
+                <div className="h-3 bg-surface-container-highest rounded w-4/5" />
+                <div className="h-2.5 bg-surface-container rounded w-3/5" />
+              </div>
+            </div>
+
+            {/* Column 6 Placeholder */}
+            <div className="relative" />
+          </div>
+        </div>
       </div>
     </div>
   );
