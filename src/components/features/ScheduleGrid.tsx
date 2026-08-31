@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Calendar, Clock, MapPin, List } from "lucide-react";
 import { getSubjectColors } from "@/lib/colors";
+import { ScheduleGridSkeleton } from "@/components/ui/LoadingState";
 
 interface ScheduleBlock {
   materia: string;
@@ -86,9 +87,7 @@ export default function ScheduleGrid() {
   
         <div className="px-0 lg:px-gutter flex-1 h-full min-h-0 relative">
           {loading ? (
-            <div className="flex h-64 items-center justify-center font-mono text-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-xl">
-              Cargando horario...
-            </div>
+            <ScheduleGridSkeleton />
           ) : viewMode === "grid" ? (
             /* Schedule Grid View */
             <div className="bg-surface-container-lowest lg:border border-outline-variant lg:rounded-xl overflow-hidden shadow-lg shadow-black/20 overflow-x-auto hide-scrollbar h-full w-full absolute inset-0 lg:relative">

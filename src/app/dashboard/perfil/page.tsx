@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { User, Mail, Moon, Sun, Bell, Wind } from "lucide-react";
+import { ButtonSpinner } from "@/components/ui/LoadingState";
 
 export default function PerfilPage() {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -157,9 +158,16 @@ export default function PerfilPage() {
                   <button 
                     onClick={handleSaveProfile}
                     disabled={isSaving}
-                    className="px-4 py-2 bg-primary text-background rounded font-body-sm transition-colors disabled:opacity-50 font-bold"
+                    className="px-4 py-2 bg-primary text-background rounded font-body-sm transition-colors disabled:opacity-50 font-bold flex items-center gap-2"
                   >
-                    {isSaving ? "Guardando..." : "Guardar"}
+                    {isSaving ? (
+                      <>
+                        <ButtonSpinner />
+                        <span>Guardando...</span>
+                      </>
+                    ) : (
+                      "Guardar"
+                    )}
                   </button>
                   <button 
                     onClick={() => setIsEditing(false)}

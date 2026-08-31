@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Users, Clock, CheckCircle2, ChevronLeft, MapPin } from "lucide-react";
+import { PageLoading } from "@/components/ui/LoadingState";
 
 export default function CompanerosPage() {
   const [friends, setFriends] = useState<any[]>([]);
@@ -35,7 +36,18 @@ export default function CompanerosPage() {
     return dias[dia - 1] || "";
   };
 
-  if (selectedFriend && friendData) {
+  if (selectedFriend) {
+    if (!friendData) {
+      return (
+        <div className="max-w-4xl mx-auto min-h-screen flex flex-col p-10 pb-20 pt-10">
+          <button onClick={() => setSelectedFriend(null)} className="flex items-center gap-2 text-primary font-bold mb-8 hover:underline w-fit">
+            <ChevronLeft className="w-5 h-5" /> Volver a compañeros
+          </button>
+          <PageLoading icon={Users} label="Cargando perfil del compañero..." sublabel="Obteniendo horarios y situación académica" />
+        </div>
+      );
+    }
+
     if (friendData.error) {
       return (
         <div className="p-8">
@@ -141,7 +153,21 @@ export default function CompanerosPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {loading ? (
-          <div className="col-span-full text-center p-8 text-on-surface-variant">Cargando compañeros...</div>
+          Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="bg-surface-container border border-outline-variant rounded-xl p-6 animate-pulse space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-surface-container-high shrink-0" />
+                <div className="space-y-2 flex-1">
+                  <div className="h-4 bg-surface-container-highest rounded w-3/4" />
+                  <div className="h-3 bg-surface-container-high rounded w-1/2" />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <div className="h-5 w-14 bg-surface-container-highest rounded" />
+                <div className="h-5 w-16 bg-surface-container-highest rounded" />
+              </div>
+            </div>
+          ))
         ) : friends.length === 0 ? (
           <div className="col-span-full bg-surface-container border border-outline-variant rounded-xl p-8 text-center flex flex-col items-center">
             <Users className="w-12 h-12 text-outline mb-4" />

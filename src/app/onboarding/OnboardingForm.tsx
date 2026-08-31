@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, GraduationCap, User } from "lucide-react";
+import { ButtonSpinner } from "@/components/ui/LoadingState";
 
 export default function OnboardingForm({ googleData, planes }: { googleData: any, planes: any[] }) {
   const [legajo, setLegajo] = useState("");
@@ -94,7 +95,12 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
         disabled={loading}
         className="w-full flex justify-center items-center gap-2 py-3 px-4 rounded-lg shadow-md font-bold text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 transition-all mt-8 group"
       >
-        {loading ? "Configurando cuenta..." : (
+        {loading ? (
+          <>
+            <ButtonSpinner />
+            <span>Configurando cuenta...</span>
+          </>
+        ) : (
           <>
             Comenzar <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </>

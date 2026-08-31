@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Clock, Hourglass, Lock } from "lucide-react";
+import { AcademicPlanSkeleton } from "@/components/ui/LoadingState";
 
 export default function ConfigurarAcademicoPage() {
   const [materias, setMaterias] = useState<any[]>([]);
@@ -76,7 +77,7 @@ export default function ConfigurarAcademicoPage() {
 
       <div className="flex-1 overflow-y-auto pr-2 sm:pr-4 space-y-6 sm:space-y-8">
         {loading ? (
-          <div className="text-center p-8 text-on-surface-variant">Cargando plan de estudios...</div>
+          <AcademicPlanSkeleton />
         ) : (
           niveles.map(nivel => {
             const materiasNivel = materias.filter(m => m.nivel === nivel);

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import QRCodeGenerator from "@/components/features/QRCodeGenerator";
 import { QrCode, Camera, X, Users } from "lucide-react";
 import { Scanner } from "@yudiel/react-qr-scanner";
+import { Spinner, PageLoading } from "@/components/ui/LoadingState";
 
 function CompartirContent() {
   const searchParams = useSearchParams();
@@ -91,11 +92,15 @@ function CompartirContent() {
         <div className="shrink-0 flex flex-row lg:flex-col gap-3 lg:w-[300px]">
           <button 
             onClick={() => setShowQRModal(true)}
-            disabled={!qrToken}
-            className={`flex-1 lg:flex-none py-3 lg:py-6 rounded-xl font-bold transition-colors flex flex-col items-center justify-center gap-2 border ${qrToken ? 'bg-primary text-background hover:bg-tertiary-container' : 'bg-surface-container-highest text-on-surface-variant/50 border-outline-variant cursor-not-allowed'}`}
+            disabled={!qrToken || loading}
+            className={`flex-1 lg:flex-none py-3 lg:py-6 rounded-xl font-bold transition-colors flex flex-col items-center justify-center gap-2 border ${qrToken && !loading ? 'bg-primary text-background hover:bg-tertiary-container' : 'bg-surface-container-highest text-on-surface-variant/50 border-outline-variant cursor-not-allowed'}`}
           >
-            <QrCode className="w-6 h-6 lg:w-10 lg:h-10" />
-            <span className="text-sm lg:text-base">Mostrar mi QR</span>
+            {loading ? (
+              <Spinner size="lg" color="text-primary" />
+            ) : (
+              <QrCode className="w-6 h-6 lg:w-10 lg:h-10" />
+            )}
+            <span className="text-sm lg:text-base">{loading ? "Generando QR..." : "Mostrar mi QR"}</span>
           </button>
           
           <button 
@@ -241,7 +246,7 @@ function CompartirContent() {
 
 export default function CompartirPage() {
   return (
-    <Suspense fallback={<div className="p-10 text-on-surface">Cargando preferencias...</div>}>
+    <Suspense fallback={<PageLoading label="Cargando configuración de compartir..." />}>
       <CompartirContent />
     </Suspense>
   );

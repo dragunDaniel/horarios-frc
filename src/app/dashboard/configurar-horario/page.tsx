@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Clock, MapPin, User, CheckCircle2 } from "lucide-react";
+import { ListSkeleton } from "@/components/ui/LoadingState";
 
 export default function ConfigurarHorarioPage() {
   const [materias, setMaterias] = useState<any[]>([]);
@@ -97,7 +98,7 @@ export default function ConfigurarHorarioPage() {
           </div>
           <div className="flex-1 overflow-y-auto p-2 pb-8 relative" style={{ maskImage: "linear-gradient(to bottom, black 85%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 85%, transparent 100%)" }}>
             {loading ? (
-              <div className="text-center p-4 font-mono text-[11px] text-on-surface-variant">Cargando...</div>
+              <ListSkeleton count={6} />
             ) : filteredMaterias.length === 0 ? (
               <div className="text-center p-4 font-mono text-[11px] text-on-surface-variant">No se encontraron materias.</div>
             ) : (

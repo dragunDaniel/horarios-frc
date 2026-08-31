@@ -7,11 +7,13 @@ export default function AdminLoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
     try {
       const res = await fetch("/api/auth/admin", {
@@ -25,9 +27,11 @@ export default function AdminLoginPage() {
       } else {
         const data = await res.json() as { error?: string };
         setError(data.error || "Error de autenticación");
+        setLoading(false);
       }
     } catch (err) {
       setError("Error de red");
+      setLoading(false);
     }
   };
 
@@ -70,9 +74,19 @@ export default function AdminLoginPage() {
           <div>
             <button
               type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-gray-900 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900"
+              disabled={loading}
+              className="group relative w-full flex justify-center items-center gap-2 py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-gray-900 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 disabled:opacity-50 transition-all"
             >
-              Ingresar
+              {loading ? (
+                <>
+                  <span className="w-2 h-2 rounded-full bg-white animate-bounce" />
+                  <span className="w-2 h-2 rounded-full bg-white animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-2 h-2 rounded-full bg-white animate-bounce [animation-delay:0.4s]" />
+                  <span className="ml-2">Verificando...</span>
+                </>
+              ) : (
+                "Ingresar"
+              )}
             </button>
           </div>
         </form>

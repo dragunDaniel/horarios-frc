@@ -3,7 +3,8 @@ import { useEffect, useCallback, useState } from 'react';
 
 import { ReactFlowProvider, useReactFlow, ReactFlow, Background, useNodesState, useEdgesState, addEdge, Handle, Position, Node, Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { Search } from 'lucide-react';
+import { Search, Network } from 'lucide-react';
+import { PageLoading } from '@/components/ui/LoadingState';
 
 const CustomSubjectNode = ({ data, selected }: any) => {
   const isHovered = data.isHovered;
@@ -309,8 +310,12 @@ export default function SubjectGraph() {
   return (
     <div className="w-full h-full min-h-[600px] lg:border border-outline-variant lg:rounded-xl overflow-hidden bg-background relative">
       {loading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/80 font-mono text-sm text-on-surface-variant">
-          Generando grafo...
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/90 backdrop-blur-sm">
+          <PageLoading 
+            icon={Network} 
+            label="Generando Grafo de Correlativas..." 
+            sublabel="Calculando nodos y dependencias de tu carrera" 
+          />
         </div>
       )}
       <ReactFlowProvider>

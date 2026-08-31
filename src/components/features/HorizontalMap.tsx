@@ -14,6 +14,7 @@ import {
   Maximize2,
   Minimize2
 } from "lucide-react";
+import { AcademicPlanSkeleton, Spinner } from "@/components/ui/LoadingState";
 
 interface Materia {
   id: number;
@@ -216,9 +217,8 @@ export default function HorizontalMap() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center h-full p-8 font-mono text-sm text-on-surface-variant">
-        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mb-4" />
-        Cargando plan de carrera...
+      <div className="h-full overflow-y-auto hide-scrollbar">
+        <AcademicPlanSkeleton />
       </div>
     );
   }
@@ -533,7 +533,11 @@ export default function HorizontalMap() {
                                           : `bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant ${opt.bg}`
                                       }`}
                                     >
-                                      {opt.label}
+                                      {isUpdating && isCurrent ? (
+                                        <span className="w-2.5 h-2.5 rounded-full border-[1.5px] border-current border-t-transparent animate-spin inline-block" />
+                                      ) : (
+                                        opt.label
+                                      )}
                                     </button>
                                   );
                                 })}
