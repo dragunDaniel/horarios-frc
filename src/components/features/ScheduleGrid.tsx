@@ -32,11 +32,13 @@ export default function ScheduleGrid() {
       });
   }, []);
 
+  const TOP_OFFSET = 16; // Offset en px para que 08:00 respire debajo del header sticky
+
   const getTop = (timeStr: string) => {
     const [h, m] = timeStr.split(':').map(Number);
     const startHour = 8;
-    const pxPerHour = 60; // aprox 60px por hora (ajustable)
-    return `${(h - startHour + m/60) * pxPerHour}px`;
+    const pxPerHour = 60; // aprox 60px por hora
+    return `${(h - startHour + m/60) * pxPerHour + TOP_OFFSET}px`;
   };
 
   const getHeight = (startStr: string, endStr: string) => {
@@ -102,11 +104,15 @@ export default function ScheduleGrid() {
                 </div>
   
                 <div className="flex-1 overflow-y-auto hide-scrollbar">
-                  <div className="relative grid grid-cols-7 min-w-[800px] h-[960px] pb-32">
+                  <div className="relative grid grid-cols-7 min-w-[800px] h-[1000px] pb-32">
                     {/* Time Column */}
                     <div className="border-r border-outline-variant bg-surface-container-lowest relative font-mono text-[10px] tracking-widest text-on-surface-variant opacity-70">
                       {Array.from({length: 16}).map((_, i) => (
-                        <div key={`time-${i}`} className="absolute w-full text-center" style={{ top: `${(i * 60) - 6}px` }}>
+                        <div 
+                          key={`time-${i}`} 
+                          className="absolute w-full text-center -translate-y-1/2 select-none" 
+                          style={{ top: `${i * 60 + TOP_OFFSET}px` }}
+                        >
                           {String(i + 8).padStart(2, '0')}:00
                         </div>
                       ))}
