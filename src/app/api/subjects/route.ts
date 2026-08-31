@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
 
     // Obtener todas las materias del plan
     const { results: materias } = await db.prepare(`
-      SELECT id, nombre, nivel, numero_plan as codigo, carga_horaria_semanal, modalidad
+      SELECT id, nombre, nivel, numero_plan as codigo, carga_horaria_semanal, modalidad, tipo, creditos
       FROM materias
       WHERE plan_id = ? AND activa = 1
       ORDER BY nivel, nombre

@@ -38,10 +38,10 @@ export default function ConfigurarAcademicoPage() {
   };
 
   const handleUpdateNivel = async (nivel: number, estado: string) => {
-    // Optimistic update
-    setMaterias(prev => prev.map(m => m.nivel === nivel ? { ...m, estado } : m));
+    // Optimistic update: Only update obligatorias when batch approving a year
+    setMaterias(prev => prev.map(m => (m.nivel === nivel && m.tipo !== 'electiva') ? { ...m, estado } : m));
 
-    const materia_ids = materias.filter(m => m.nivel === nivel).map(m => m.id);
+    const materia_ids = materias.filter(m => m.nivel === nivel && m.tipo !== 'electiva').map(m => m.id);
     await fetch("/api/progress/update-batch", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -97,7 +97,7 @@ export default function ConfigurarAcademicoPage() {
                     }}
                     className="text-[10px] sm:text-xs bg-[#4ade80]/10 text-[#4ade80] px-3 py-1.5 rounded font-bold hover:bg-[#4ade80]/20 transition-colors border border-[#4ade80]/30"
                   >
-                    Marcar Año Aprobado
+                    Marcar Obligatorias Aprobadas
                   </button>
                 </summary>
                 <div className="divide-y divide-outline-variant/50">
@@ -105,9 +105,17 @@ export default function ConfigurarAcademicoPage() {
                     <div key={m.id} className="p-4 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between hover:bg-surface-container-high/50 transition-colors gap-4">
                       <div className="shrink-0 mb-2 xl:mb-0">
                         <h4 className="font-bold text-on-surface text-base sm:text-lg">{m.nombre}</h4>
-                        <div className="flex gap-2 text-xs text-on-surface-variant mt-1">
-                          <span className="bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded">Cód: {m.codigo}</span>
-                          <span className="bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded">{m.modalidad === 'A' ? 'Anual' : 'Cuatrimestral'}</span>
+                        <div className="flex gap-2 text-xs text-on-surface-variant mt-1 flex-wrap">
+                          {m.codigo ? (
+                            <span className="bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded">Cód: {m.codigo}</span>
+                          ) : null}
+                          {m.tipo === 'electiva' ? (
+                            <span className="bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 px-2 py-0.5 rounded font-bold">
+                              Electiva • +{m.creditos || 3} cr
+                            </span>
+                          ) : (
+                            <span className="bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded">{m.modalidad === 'A' ? 'Anual' : 'Cuatrimestral'}</span>
+                          )}
                         </div>
                       </div>
                       

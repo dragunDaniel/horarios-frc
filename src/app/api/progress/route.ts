@@ -23,6 +23,8 @@ export async function GET(req: NextRequest) {
         m.numero_plan as codigo,
         m.carga_horaria_semanal,
         m.modalidad,
+        m.tipo,
+        m.creditos,
         IFNULL(sa.estado, 'pendiente') as estado
       FROM materias m
       JOIN usuarios u ON m.plan_id = u.plan_id

@@ -12,7 +12,9 @@ import {
   GraduationCap,
   Sparkles,
   Maximize2,
-  Minimize2
+  Minimize2,
+  Award,
+  BookOpen
 } from "lucide-react";
 import { AcademicPlanSkeleton, Spinner } from "@/components/ui/LoadingState";
 
@@ -20,11 +22,20 @@ interface Materia {
   id: number;
   nombre: string;
   nivel: number;
-  codigo: string;
+  codigo?: string;
   carga_horaria_semanal?: number;
   modalidad?: string;
+  tipo?: "obligatoria" | "electiva";
+  creditos?: number;
   estado: "aprobada" | "regular" | "cursando" | "pendiente";
 }
+
+const CREDITOS_REQ_POR_NIVEL: Record<number, number> = {
+  3: 4,  // 3° Año: 4 créditos (Backend de Aplicaciones o equivalente)
+  4: 6,  // 4° Año: 6 créditos
+  5: 10, // 5° Año: 10 créditos
+};
+const TOTAL_CREDITOS_ELECTIVAS_REQ = 20;
 
 export default function HorizontalMap() {
   const [loading, setLoading] = useState(true);
@@ -32,7 +43,7 @@ export default function HorizontalMap() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [openYears, setOpenYears] = useState<Set<number>>(new Set()); // Ocultos por defecto
+  const [openYears, setOpenYears] = useState<Set<number>>(new Set()); // Collapsed by default
   const [updatingId, setUpdatingId] = useState<number | null>(null);
 
   const fetchProgress = () => {
@@ -60,7 +71,7 @@ export default function HorizontalMap() {
       const q = searchQuery.toLowerCase();
       const matchingYears = new Set<number>();
       materias.forEach((m) => {
-        if (m.nombre.toLowerCase().includes(q) || m.codigo?.toLowerCase().includes(q)) {
+        if (m.nombre.toLowerCase().includes(q) || m.codigo?.toString().toLowerCase().includes(q)) {
           matchingYears.add(m.nivel);
         }
       });
@@ -109,25 +120,58 @@ export default function HorizontalMap() {
     }
   };
 
-  // Global calculations
+  // Global Plan 2023 calculations (Obligatorias + 20 Créditos Electivos)
   const stats = useMemo(() => {
-    const total = materias.length || 1;
-    const aprobadas = materias.filter((m) => m.estado === "aprobada").length;
-    const regulares = materias.filter((m) => m.estado === "regular").length;
-    const cursando = materias.filter((m) => m.estado === "cursando").length;
-    const pendientes = materias.filter((m) => m.estado === "pendiente" || !m.estado).length;
+    const obligatorias = materias.filter((m) => m.tipo !== "electiva");
+    const electivas = materias.filter((m) => m.tipo === "electiva");
 
-    const percentAprobadas = Math.round((aprobadas / total) * 100);
-    const percentRegulares = Math.round((regulares / total) * 100);
-    const percentCursando = Math.round((cursando / total) * 100);
+    const totalObligatorias = obligatorias.length;
+    const obligatoriasAprobadas = obligatorias.filter((m) => m.estado === "aprobada").length;
+    const obligatoriasRegulares = obligatorias.filter((m) => m.estado === "regular").length;
+    const obligatoriasCursando = obligatorias.filter((m) => m.estado === "cursando").length;
+    const obligatoriasPendientes = obligatorias.filter((m) => m.estado === "pendiente" || !m.estado).length;
+
+    // Electives credits computation per level
+    const electivasCreditosPorNivel: Record<number, { aprobados: number; computables: number; requeridos: number }> = {
+      3: { aprobados: 0, computables: 0, requeridos: CREDITOS_REQ_POR_NIVEL[3] || 4 },
+      4: { aprobados: 0, computables: 0, requeridos: CREDITOS_REQ_POR_NIVEL[4] || 6 },
+      5: { aprobados: 0, computables: 0, requeridos: CREDITOS_REQ_POR_NIVEL[5] || 10 },
+    };
+
+    electivas.forEach((e) => {
+      const cr = e.creditos || 3;
+      const nivel = e.nivel;
+      if (electivasCreditosPorNivel[nivel] && e.estado === "aprobada") {
+        electivasCreditosPorNivel[nivel].aprobados += cr;
+      }
+    });
+
+    let totalCreditosElectivasAprobados = 0;
+    Object.keys(electivasCreditosPorNivel).forEach((k) => {
+      const n = Number(k);
+      const data = electivasCreditosPorNivel[n];
+      data.computables = Math.min(data.aprobados, data.requeridos);
+      totalCreditosElectivasAprobados += data.computables;
+    });
+
+    // Total graduation units: Total Obligatorias + 20 Credits
+    const totalPlanUnits = totalObligatorias + TOTAL_CREDITOS_ELECTIVAS_REQ;
+    const unitsAprobadas = obligatoriasAprobadas + totalCreditosElectivasAprobados;
+    const percentAprobadas = totalPlanUnits > 0 ? Math.round((unitsAprobadas / totalPlanUnits) * 100) : 0;
+
+    const percentRegulares = totalPlanUnits > 0 ? Math.round((obligatoriasRegulares / totalPlanUnits) * 100) : 0;
+    const percentCursando = totalPlanUnits > 0 ? Math.round((obligatoriasCursando / totalPlanUnits) * 100) : 0;
 
     return {
-      total: materias.length,
-      aprobadas,
-      regulares,
-      cursando,
-      pendientes,
-      percentAprobadas,
+      totalObligatorias,
+      obligatoriasAprobadas,
+      obligatoriasRegulares,
+      obligatoriasCursando,
+      obligatoriasPendientes,
+      totalCreditosElectivasAprobados,
+      totalCreditosElectivasRequeridos: TOTAL_CREDITOS_ELECTIVAS_REQ,
+      electivasCreditosPorNivel,
+      percentAprobadas: Math.min(100, percentAprobadas),
       percentRegulares,
       percentCursando,
     };
@@ -138,15 +182,40 @@ export default function HorizontalMap() {
     return sortOrder === "asc" ? [...baseYears] : [...baseYears].reverse();
   }, [sortOrder]);
 
-  // Stats per year
+  // Stats per year taking into account obligatorias and electives credits
   const yearStats = useMemo(() => {
-    const map: Record<number, { total: number; aprobadas: number; percent: number }> = {};
+    const map: Record<number, { 
+      obligatoriasTotal: number; 
+      obligatoriasAprobadas: number; 
+      creditosAprobados: number; 
+      creditosRequeridos: number; 
+      percent: number;
+    }> = {};
+
     baseYears.forEach((y) => {
-      const yearMats = materias.filter((m) => m.nivel === y);
-      const total = yearMats.length;
-      const aprobadas = yearMats.filter((m) => m.estado === "aprobada").length;
-      const percent = total > 0 ? Math.round((aprobadas / total) * 100) : 0;
-      map[y] = { total, aprobadas, percent };
+      const yearObligatorias = materias.filter((m) => m.nivel === y && m.tipo !== "electiva");
+      const yearElectivas = materias.filter((m) => m.nivel === y && m.tipo === "electiva");
+      
+      const reqCreditos = CREDITOS_REQ_POR_NIVEL[y] || 0;
+      const creditosAprobados = yearElectivas
+        .filter((m) => m.estado === "aprobada")
+        .reduce((sum, m) => sum + (m.creditos || 3), 0);
+      const creditosComputables = Math.min(creditosAprobados, reqCreditos);
+
+      const obligatoriasTotal = yearObligatorias.length;
+      const obligatoriasAprobadas = yearObligatorias.filter((m) => m.estado === "aprobada").length;
+
+      const totalUnits = obligatoriasTotal + reqCreditos;
+      const doneUnits = obligatoriasAprobadas + creditosComputables;
+      const percent = totalUnits > 0 ? Math.round((doneUnits / totalUnits) * 100) : 0;
+
+      map[y] = { 
+        obligatoriasTotal, 
+        obligatoriasAprobadas, 
+        creditosAprobados, 
+        creditosRequeridos: reqCreditos, 
+        percent 
+      };
     });
     return map;
   }, [materias]);
@@ -160,7 +229,7 @@ export default function HorizontalMap() {
       if (searchQuery.trim() !== "") {
         const q = searchQuery.toLowerCase();
         const matchesName = m.nombre.toLowerCase().includes(q);
-        const matchesCode = m.codigo?.toLowerCase().includes(q);
+        const matchesCode = m.codigo?.toString().toLowerCase().includes(q);
         if (!matchesName && !matchesCode) return false;
       }
       return true;
@@ -206,11 +275,11 @@ export default function HorizontalMap() {
 
   const getYearName = (y: number) => {
     const names: Record<number, string> = {
-      1: "1.º Año • Nivel Inicial",
-      2: "2.º Año • Fundamentos",
-      3: "3.º Año • Ciclo Intermedio",
+      1: "1.º Año • Ciclo Inicial",
+      2: "2.º Año • Fundamentos de Sistemas",
+      3: "3.º Año • Ciclo Intermedio (Analista Universitario)",
       4: "4.º Año • Especialización",
-      5: "5.º Año • Ciclo Superior",
+      5: "5.º Año • Ciclo Superior e Integrador",
     };
     return names[y] || `${y}.º Año`;
   };
@@ -237,49 +306,57 @@ export default function HorizontalMap() {
               </div>
             </div>
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="font-mono text-[10px] tracking-widest text-primary uppercase font-bold bg-primary/10 px-2 py-0.5 rounded">
-                  Plan Sistemas
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                <span className="font-mono text-[10px] tracking-widest text-primary uppercase font-bold bg-primary/10 px-2 py-0.5 rounded border border-primary/20">
+                  Plan 2023 UTN FRC
                 </span>
                 <span className="font-mono text-[11px] text-on-surface-variant">
-                  {stats.aprobadas} de {stats.total} aprobadas
+                  {stats.obligatoriasAprobadas}/{stats.totalObligatorias} obligatorias • {stats.totalCreditosElectivasAprobados}/{stats.totalCreditosElectivasRequeridos} cr electivos
                 </span>
               </div>
               <h2 className="font-headline-sm font-bold text-primary">Progreso de Carrera</h2>
               <p className="font-body-sm text-on-surface-variant text-xs sm:text-sm">
-                Seguimiento visual del plan de estudios y estado de cursado.
+                Cálculo oficial de avance según materias obligatorias y créditos de electivas requeridos.
               </p>
             </div>
           </div>
 
           {/* Quick Metrics Breakdown */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 w-full lg:w-auto">
+            {/* Obligatorias Card */}
             <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col">
               <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" /> Aprobadas
+                <span className="w-2 h-2 rounded-full bg-emerald-500" /> Obligatorias
               </span>
-              <span className="font-headline-sm font-bold text-primary mt-1">{stats.aprobadas}</span>
+              <span className="font-headline-sm font-bold text-primary mt-1">
+                {stats.obligatoriasAprobadas} <span className="text-xs text-on-surface-variant font-normal">/ {stats.totalObligatorias}</span>
+              </span>
             </div>
 
+            {/* Electivas Card */}
+            <div className="bg-surface-container-lowest border border-purple-500/30 rounded-xl p-2.5 sm:p-3 flex flex-col bg-purple-500/5">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold flex items-center gap-1.5">
+                <Award className="w-3 h-3" /> Electivas
+              </span>
+              <span className="font-headline-sm font-bold text-purple-600 dark:text-purple-400 mt-1">
+                {stats.totalCreditosElectivasAprobados} <span className="text-xs text-on-surface-variant font-normal">/ 20 cr</span>
+              </span>
+            </div>
+
+            {/* Regulares Card */}
             <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col">
               <span className="font-mono text-[10px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500" /> Regulares
               </span>
-              <span className="font-headline-sm font-bold text-primary mt-1">{stats.regulares}</span>
+              <span className="font-headline-sm font-bold text-primary mt-1">{stats.obligatoriasRegulares}</span>
             </div>
 
+            {/* Cursando Card */}
             <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col">
               <span className="font-mono text-[10px] uppercase tracking-wider text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-blue-500" /> Cursando
               </span>
-              <span className="font-headline-sm font-bold text-primary mt-1">{stats.cursando}</span>
-            </div>
-
-            <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant font-bold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-on-surface-variant/40" /> Pendientes
-              </span>
-              <span className="font-headline-sm font-bold text-primary mt-1">{stats.pendientes}</span>
+              <span className="font-headline-sm font-bold text-primary mt-1">{stats.obligatoriasCursando}</span>
             </div>
           </div>
         </div>
@@ -287,14 +364,14 @@ export default function HorizontalMap() {
         {/* Stacked Visual Progress Bar */}
         <div className="mt-5 pt-4 border-t border-outline-variant/50">
           <div className="flex justify-between items-center text-xs font-mono text-on-surface-variant mb-2">
-            <span>Avance general del plan</span>
+            <span>Avance general ponderado (Obligatorias + 20 Créditos de Electivas)</span>
             <span className="font-bold text-primary">{stats.percentAprobadas}% Aprobado</span>
           </div>
           <div className="h-3 w-full bg-surface-container-lowest border border-outline-variant rounded-full overflow-hidden flex p-0.5 gap-0.5 shadow-inner">
             <div 
               style={{ width: `${stats.percentAprobadas}%` }} 
               className="h-full bg-emerald-500 rounded-l-full transition-all duration-700" 
-              title={`Aprobadas: ${stats.percentAprobadas}%`}
+              title={`Aprobadas + Créditos: ${stats.percentAprobadas}%`}
             />
             <div 
               style={{ width: `${stats.percentRegulares}%` }} 
@@ -310,7 +387,7 @@ export default function HorizontalMap() {
         </div>
       </div>
 
-      {/* Modern Filter and Action Toolbar (Clean without overlapping) */}
+      {/* Modern Filter and Action Toolbar */}
       <div className="flex flex-col gap-3 mb-6">
         {/* Search Bar */}
         <div className="relative w-full">
@@ -398,7 +475,15 @@ export default function HorizontalMap() {
       <div className="space-y-4">
         {orderedYears.map((year) => {
           const yearMats = filteredMaterias.filter((m) => m.nivel === year);
-          const stat = yearStats[year] || { total: 0, aprobadas: 0, percent: 0 };
+          const obligatorias = yearMats.filter((m) => m.tipo !== "electiva");
+          const electivas = yearMats.filter((m) => m.tipo === "electiva");
+          const stat = yearStats[year] || { 
+            obligatoriasTotal: 0, 
+            obligatoriasAprobadas: 0, 
+            creditosAprobados: 0, 
+            creditosRequeridos: 0, 
+            percent: 0 
+          };
           const isOpen = openYears.has(year);
 
           if (yearMats.length === 0 && searchQuery) {
@@ -425,7 +510,11 @@ export default function HorizontalMap() {
                       {getYearName(year)}
                     </h3>
                     <p className="font-mono text-[11px] text-on-surface-variant mt-0.5">
-                      {stat.aprobadas} de {stat.total} materias aprobadas ({stat.percent}%)
+                      {stat.obligatoriasAprobadas} de {stat.obligatoriasTotal} obligatorias
+                      {stat.creditosRequeridos > 0 && (
+                        <span> • {stat.creditosAprobados} de {stat.creditosRequeridos} créditos electivos</span>
+                      )}
+                      {" "}({stat.percent}%)
                     </p>
                   </div>
                 </div>
@@ -454,99 +543,54 @@ export default function HorizontalMap() {
                 </div>
               </button>
 
-              {/* Collapsible Subject Cards Grid */}
+              {/* Collapsible Content */}
               {isOpen && (
-                <div className="p-4 sm:p-6 pt-2 border-t border-outline-variant/60 bg-surface-container/20">
+                <div className="p-4 sm:p-6 pt-2 border-t border-outline-variant/60 bg-surface-container/20 space-y-6">
                   {yearMats.length === 0 ? (
                     <div className="py-6 text-center font-mono text-xs text-on-surface-variant">
                       No hay materias que coincidan con el filtro actual en este año.
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-                      {yearMats.map((subject) => {
-                        const badge = getStatusBadge(subject.estado);
-                        const Icon = badge.icon;
-                        const isUpdating = updatingId === subject.id;
-
-                        return (
-                          <div
-                            key={subject.id}
-                            className={`group bg-surface-container border border-outline-variant/70 rounded-xl p-4 transition-all duration-200 shadow-sm flex flex-col justify-between ${badge.cardBorder} hover:shadow-md`}
-                          >
-                            {/* Top: Badges and Codes */}
-                            <div>
-                              <div className="flex items-center justify-between gap-2 mb-2.5">
-                                <div className="flex items-center gap-1.5">
-                                  <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded font-medium">
-                                    {subject.codigo || `MAT-${subject.id}`}
-                                  </span>
-                                  <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-1.5 py-0.5 rounded">
-                                    {subject.modalidad === "A" ? "Anual" : "Cuatrimestral"}
-                                  </span>
-                                </div>
-
-                                {/* Status Pill */}
-                                <span
-                                  className={`flex items-center gap-1.5 font-mono text-[10px] font-bold px-2.5 py-1 rounded-md border ${badge.badgeClass}`}
-                                >
-                                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                                  <span>{badge.label}</span>
-                                </span>
-                              </div>
-
-                              {/* Subject Name */}
-                              <h4 className="font-body-md font-bold text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">
-                                {subject.nombre}
+                    <>
+                      {/* Section: Materias Obligatorias */}
+                      {obligatorias.length > 0 && (
+                        <div>
+                          {electivas.length > 0 && (
+                            <div className="flex items-center gap-2 mb-3 pb-1 border-b border-outline-variant/40">
+                              <BookOpen className="w-4 h-4 text-primary" />
+                              <h4 className="font-mono text-xs font-bold text-primary uppercase tracking-wider">
+                                Materias Obligatorias ({obligatorias.filter(m => m.estado === 'aprobada').length}/{obligatorias.length})
                               </h4>
-                              {subject.carga_horaria_semanal && (
-                                <p className="font-mono text-[10px] text-on-surface-variant opacity-80">
-                                  Carga: {subject.carga_horaria_semanal} hs/semanales
-                                </p>
-                              )}
                             </div>
-
-                            {/* Bottom: Quick Status Changer */}
-                            <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
-                              <span className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider">
-                                Cambiar estado:
-                              </span>
-                              <div className="flex items-center gap-1">
-                                {[
-                                  { id: "aprobada", label: "A", title: "Marcar Aprobada", bg: "hover:bg-emerald-500/20 hover:text-emerald-500 hover:border-emerald-500/40" },
-                                  { id: "regular", label: "R", title: "Marcar Regular", bg: "hover:bg-amber-500/20 hover:text-amber-500 hover:border-amber-500/40" },
-                                  { id: "cursando", label: "C", title: "Marcar Cursando", bg: "hover:bg-blue-500/20 hover:text-blue-500 hover:border-blue-500/40" },
-                                  { id: "pendiente", label: "P", title: "Marcar Pendiente", bg: "hover:bg-surface-variant hover:text-primary" },
-                                ].map((opt) => {
-                                  const isCurrent = subject.estado === opt.id;
-                                  return (
-                                    <button
-                                      key={opt.id}
-                                      disabled={isUpdating}
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleQuickStatusChange(subject.id, opt.id);
-                                      }}
-                                      title={opt.title}
-                                      className={`w-6 h-6 rounded font-mono text-[10px] font-bold border transition-colors flex items-center justify-center ${
-                                        isCurrent
-                                          ? "bg-primary text-background border-primary shadow-sm"
-                                          : `bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant ${opt.bg}`
-                                      }`}
-                                    >
-                                      {isUpdating && isCurrent ? (
-                                        <span className="w-2.5 h-2.5 rounded-full border-[1.5px] border-current border-t-transparent animate-spin inline-block" />
-                                      ) : (
-                                        opt.label
-                                      )}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
+                          )}
+                          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                            {obligatorias.map((subject) => renderSubjectCard(subject))}
                           </div>
-                        );
-                      })}
-                    </div>
+                        </div>
+                      )}
+
+                      {/* Section: Materias Electivas (Plan 2023) */}
+                      {electivas.length > 0 && (
+                        <div className="pt-2">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-2 border-b border-purple-500/30">
+                            <div className="flex items-center gap-2">
+                              <Award className="w-4 h-4 text-purple-500" />
+                              <h4 className="font-mono text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+                                Materias Electivas ({stat.creditosAprobados} / {stat.creditosRequeridos} Créditos Requeridos)
+                              </h4>
+                            </div>
+                            <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-bold w-fit">
+                              {stat.creditosAprobados >= stat.creditosRequeridos
+                                ? "✓ Créditos del nivel completados"
+                                : `Faltan ${Math.max(0, stat.creditosRequeridos - stat.creditosAprobados)} créditos`}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                            {electivas.map((subject) => renderSubjectCard(subject))}
+                          </div>
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               )}
@@ -575,4 +619,100 @@ export default function HorizontalMap() {
       </div>
     </div>
   );
+
+  function renderSubjectCard(subject: Materia) {
+    const badge = getStatusBadge(subject.estado);
+    const Icon = badge.icon;
+    const isUpdating = updatingId === subject.id;
+    const isElectiva = subject.tipo === "electiva";
+
+    return (
+      <div
+        key={subject.id}
+        className={`group bg-surface-container border rounded-xl p-4 transition-all duration-200 shadow-sm flex flex-col justify-between ${
+          isElectiva ? "border-purple-500/30 bg-purple-500/[0.02]" : "border-outline-variant/70"
+        } ${badge.cardBorder} hover:shadow-md`}
+      >
+        {/* Top: Badges and Codes */}
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {subject.codigo ? (
+                <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded font-medium">
+                  {subject.codigo}
+                </span>
+              ) : null}
+
+              {isElectiva ? (
+                <span className="font-mono text-[10px] font-bold text-purple-600 dark:text-purple-400 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded">
+                  +{subject.creditos || 3} cr
+                </span>
+              ) : (
+                <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-1.5 py-0.5 rounded">
+                  {subject.modalidad === "A" ? "Anual" : "Cuatrimestral"}
+                </span>
+              )}
+            </div>
+
+            {/* Status Pill */}
+            <span
+              className={`flex items-center gap-1.5 font-mono text-[10px] font-bold px-2.5 py-1 rounded-md border ${badge.badgeClass}`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{badge.label}</span>
+            </span>
+          </div>
+
+          {/* Subject Name */}
+          <h4 className="font-body-md font-bold text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">
+            {subject.nombre}
+          </h4>
+          {subject.carga_horaria_semanal && (
+            <p className="font-mono text-[10px] text-on-surface-variant opacity-80">
+              Carga: {subject.carga_horaria_semanal} hs/semanales
+            </p>
+          )}
+        </div>
+
+        {/* Bottom: Quick Status Changer */}
+        <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+          <span className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider">
+            Cambiar estado:
+          </span>
+          <div className="flex items-center gap-1">
+            {[
+              { id: "aprobada", label: "A", title: "Marcar Aprobada", bg: "hover:bg-emerald-500/20 hover:text-emerald-500 hover:border-emerald-500/40" },
+              { id: "regular", label: "R", title: "Marcar Regular", bg: "hover:bg-amber-500/20 hover:text-amber-500 hover:border-amber-500/40" },
+              { id: "cursando", label: "C", title: "Marcar Cursando", bg: "hover:bg-blue-500/20 hover:text-blue-500 hover:border-blue-500/40" },
+              { id: "pendiente", label: "P", title: "Marcar Pendiente", bg: "hover:bg-surface-variant hover:text-primary" },
+            ].map((opt) => {
+              const isCurrent = subject.estado === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  disabled={isUpdating}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleQuickStatusChange(subject.id, opt.id);
+                  }}
+                  title={opt.title}
+                  className={`w-6 h-6 rounded font-mono text-[10px] font-bold border transition-colors flex items-center justify-center ${
+                    isCurrent
+                      ? "bg-primary text-background border-primary shadow-sm"
+                      : `bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant ${opt.bg}`
+                  }`}
+                >
+                  {isUpdating && isCurrent ? (
+                    <span className="w-2.5 h-2.5 rounded-full border-[1.5px] border-current border-t-transparent animate-spin inline-block" />
+                  ) : (
+                    opt.label
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
 }
