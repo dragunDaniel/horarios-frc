@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-
-import ScheduleGrid from "@/components/features/ScheduleGrid";
+import StudentHub from "@/components/features/StudentHub";
 
 export const runtime = "edge";
 
@@ -12,9 +11,10 @@ export default async function DashboardPage() {
   if (!sessionToken) {
     redirect("/");
   }
+
   return (
-    <main className="p-0 lg:p-10 lg:max-w-7xl mx-auto font-body-md h-[calc(100dvh-64px)] lg:h-screen flex flex-col">
-      <ScheduleGrid />
+    <main className="min-h-[calc(100dvh-64px)] lg:min-h-screen font-body-md overflow-y-auto">
+      <StudentHub />
     </main>
   );
 }

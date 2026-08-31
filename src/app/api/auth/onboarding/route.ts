@@ -51,9 +51,10 @@ export async function POST(req: NextRequest) {
     // 2. Establecemos la cookie real de sesión
     response.cookies.set("session_token", `jwt_placeholder_id_${result?.id}`, {
       httpOnly: true,
-      secure: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7 // 1 semana
+      maxAge: 60 * 60 * 24 * 90 // 90 días (3 meses de persistencia)
     });
 
     return response;

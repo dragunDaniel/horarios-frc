@@ -71,9 +71,10 @@ export async function GET(req: NextRequest) {
     // TODO: Firmar un JWT real con env.SESSION_SECRET usando Web Crypto API u oslo
     response.cookies.set("session_token", `jwt_placeholder_id_${userResult.id}`, {
       httpOnly: true,
-      secure: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7 // 1 semana
+      maxAge: 60 * 60 * 24 * 90 // 90 días (3 meses de persistencia)
     });
   } else {
     // Escenario B: Usuario NUEVO.

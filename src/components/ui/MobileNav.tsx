@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
-  Calendar, TrendingUp, Users, Settings, PlusCircle
+  Home,
+  Calendar, 
+  TrendingUp, 
+  Share2, 
+  Edit
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export default function MobileNav() {
   const pathname = usePathname();
-  const [showAddMenu, setShowAddMenu] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -21,9 +24,9 @@ export default function MobileNav() {
       const currentScrollY = target.scrollTop || window.scrollY;
       
       // Allow some threshold before hiding to avoid jitter
-      if (currentScrollY > lastScrollY + 5 && currentScrollY > 50) {
+      if (currentScrollY > lastScrollY + 10 && currentScrollY > 60) {
         setHidden(true);
-      } else if (currentScrollY < lastScrollY - 5) {
+      } else if (currentScrollY < lastScrollY - 10) {
         setHidden(false);
       }
       
@@ -46,63 +49,60 @@ export default function MobileNav() {
   }, []);
 
   const navItems = [
-    { href: "/dashboard", icon: Calendar, label: "Horario" },
-    { href: "/dashboard/academico", icon: TrendingUp, label: "Progreso" },
-    { href: "action:add", icon: PlusCircle, label: "Añadir", special: true },
-    { href: "/dashboard/compartir", icon: Users, label: "Compañeros" },
-    { href: "/dashboard/perfil", icon: Settings, label: "Ajustes" },
+    { href: "/dashboard", icon: Home, label: "Inicio" },
+    { href: "/dashboard/horario", icon: Calendar, label: "Horario" },
+    { href: "/dashboard/configurar-horario", icon: Edit, label: "Armar", special: true },
+    { href: "/dashboard/academico", icon: TrendingUp, label: "Plan & Grafo" },
+    { href: "/dashboard/compartir", icon: Share2, label: "Compartir" },
   ];
 
   return (
-    <>
-      {/* Floating Add Menu (Glassmorphism Modal) */}
-      {showAddMenu && (
-        <div className="lg:hidden fixed inset-0 z-50 flex items-end justify-center pb-24 px-4 bg-black/40 backdrop-blur-md transition-opacity duration-300" onClick={() => setShowAddMenu(false)}>
-          <div className="w-full bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col gap-2 animate-in slide-in-from-bottom-8 fade-in duration-300" onClick={(e) => e.stopPropagation()}>
-            <div className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider mb-2">Acciones</div>
-            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-horario" className="flex items-center gap-3 text-primary px-4 py-3 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant rounded-lg transition-colors">
-              <Calendar className="w-5 h-5" /> <span className="font-body-sm">Armar Horario</span>
-            </Link>
-            <Link onClick={() => setShowAddMenu(false)} href="/dashboard/configurar-academico" className="flex items-center gap-3 text-primary px-4 py-3 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant rounded-lg transition-colors">
-              <TrendingUp className="w-5 h-5" /> <span className="font-body-sm">Actualizar Estado Académico</span>
-            </Link>
-            <button onClick={() => setShowAddMenu(false)} className="mt-2 text-on-surface-variant font-body-sm py-2">Cancelar</button>
-          </div>
-        </div>
-      )}
-
-      {/* Bottom Navigation Bar */}
-      <div className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-lg border-t border-outline-variant z-40 pb-safe transition-transform duration-300 ${hidden ? 'translate-y-full' : 'translate-y-0'}`}>
-        <nav className="flex justify-around items-center h-full px-2">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href;
-            const Icon = item.icon;
-            
-            if (item.special) {
-              return (
-                <button 
-                  key="add-btn"
-                  onClick={() => setShowAddMenu(!showAddMenu)}
-                  className={`flex flex-col items-center justify-center w-12 h-12 -mt-6 rounded-full bg-primary text-background shadow-lg shadow-primary/20 border-4 border-background transition-transform duration-300 ${showAddMenu ? 'rotate-45' : ''}`}
-                >
-                  <Icon className="w-6 h-6" />
-                </button>
-              );
-            }
-
+    <div 
+      className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/95 backdrop-blur-lg border-t border-outline-variant z-40 pb-safe transition-transform duration-300 ${
+        hidden ? 'translate-y-full' : 'translate-y-0'
+      }`}
+    >
+      <nav className="flex justify-around items-center h-full px-2">
+        {navItems.map((item) => {
+          const isActive = pathname === item.href;
+          const Icon = item.icon;
+          
+          if (item.special) {
             return (
               <Link 
-                key={item.href} 
+                key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center w-16 h-full gap-1 transition-colors ${isActive ? 'text-primary' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className="flex flex-col items-center justify-center -mt-5"
+                title="Armar Horario"
               >
-                <Icon className={`w-5 h-5 ${isActive ? 'fill-primary/10' : ''}`} />
-                <span className="text-[10px] font-mono tracking-tighter">{item.label}</span>
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform active:scale-95 border-4 border-background ${
+                  isActive ? "bg-tertiary text-on-tertiary" : "bg-primary text-background shadow-primary/25"
+                }`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className={`text-[10px] font-mono font-bold tracking-tight mt-0.5 ${isActive ? 'text-primary' : 'text-on-surface-variant'}`}>
+                  {item.label}
+                </span>
               </Link>
             );
-          })}
-        </nav>
-      </div>
-    </>
+          }
+
+          return (
+            <Link 
+              key={item.href} 
+              href={item.href}
+              className={`flex flex-col items-center justify-center w-14 h-full gap-1 transition-colors ${
+                isActive ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} />
+              <span className="text-[10px] font-mono tracking-tighter truncate max-w-full">
+                {item.label}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
   );
 }

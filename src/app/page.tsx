@@ -1,7 +1,16 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import AnimatedBackground from '@/components/ui/AnimatedBackground';
 
-export default function Home() {
+export default async function Home() {
+  const cookieStore = await cookies();
+  const sessionToken = cookieStore.get('session_token');
+
+  if (sessionToken?.value) {
+    redirect('/dashboard');
+  }
+
   return (
     <div className="bg-background text-on-surface min-h-screen w-full flex items-center justify-center overflow-hidden font-body-lg relative">
       <AnimatedBackground />
