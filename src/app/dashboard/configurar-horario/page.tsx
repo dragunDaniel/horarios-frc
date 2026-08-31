@@ -11,7 +11,7 @@ export default function ConfigurarHorarioPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [selectedMateria, setSelectedMateria] = useState<any | null>(null);
-  const [loadingEnroll, setLoadingEnroll] = useState<number | null>(null);
+  const [loadingEnroll, setLoadingEnroll] = useState<{ id: number; action: "enrolling" | "unenrolling" } | null>(null);
   const router = useRouter();
 
   const fetchMaterias = async () => {
@@ -37,7 +37,7 @@ export default function ConfigurarHorarioPage() {
   }, []);
 
   const handleEnroll = async (comision_id: number, enroll: boolean) => {
-    setLoadingEnroll(comision_id);
+    setLoadingEnroll({ id: comision_id, action: enroll ? "enrolling" : "unenrolling" });
 
     // Optimistic state update: Update materias and selectedMateria immediately
     setMaterias((prev) =>
@@ -267,17 +267,17 @@ export default function ConfigurarHorarioPage() {
                         <button
                           type="button"
                           onClick={() => handleEnroll(c.id, !c.isEnrolled)}
-                          disabled={loadingEnroll === c.id}
+                          disabled={loadingEnroll?.id === c.id}
                           className={`w-full sm:w-auto px-4 py-2 rounded-lg font-mono text-[11px] font-bold transition-all shrink-0 border flex items-center justify-center gap-2 min-w-[130px] ${
                             c.isEnrolled
                               ? "bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30 hover:bg-red-500/25"
                               : "bg-primary text-background border-primary hover:bg-primary/90 shadow-sm"
-                          } ${loadingEnroll === c.id ? "opacity-80 cursor-wait" : ""}`}
+                          } ${loadingEnroll?.id === c.id ? "opacity-80 cursor-wait" : ""}`}
                         >
-                          {loadingEnroll === c.id ? (
+                          {loadingEnroll?.id === c.id ? (
                             <>
                               <span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin inline-block shrink-0" />
-                              <span>{c.isEnrolled ? "Anulando..." : "Registrando..."}</span>
+                              <span>{loadingEnroll?.action === "enrolling" ? "Registrando..." : "Anulando..."}</span>
                             </>
                           ) : c.isEnrolled ? (
                             "Anular Cursado"
