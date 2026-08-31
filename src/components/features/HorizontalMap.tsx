@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import Link from "next/link";
 import { 
   CheckCircle2, 
   Clock, 
   Hourglass, 
   Lock, 
   Search, 
-  SlidersHorizontal,
-  ChevronRight,
-  Sparkles,
-  BookOpen,
+  ArrowUpDown,
+  ChevronDown,
   GraduationCap,
-  CalendarDays
+  Sparkles,
+  Maximize2,
+  Minimize2
 } from "lucide-react";
 
 interface Materia {
@@ -29,9 +28,10 @@ interface Materia {
 export default function HorizontalMap() {
   const [loading, setLoading] = useState(true);
   const [materias, setMaterias] = useState<Materia[]>([]);
-  const [selectedYear, setSelectedYear] = useState<number | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+  const [openYears, setOpenYears] = useState<Set<number>>(new Set()); // Ocultos por defecto
   const [updatingId, setUpdatingId] = useState<number | null>(null);
 
   const fetchProgress = () => {
@@ -53,6 +53,20 @@ export default function HorizontalMap() {
     fetchProgress();
   }, []);
 
+  // Auto-expand years that have search matches when searching
+  useEffect(() => {
+    if (searchQuery.trim() !== "") {
+      const q = searchQuery.toLowerCase();
+      const matchingYears = new Set<number>();
+      materias.forEach((m) => {
+        if (m.nombre.toLowerCase().includes(q) || m.codigo?.toLowerCase().includes(q)) {
+          matchingYears.add(m.nivel);
+        }
+      });
+      setOpenYears(matchingYears);
+    }
+  }, [searchQuery, materias]);
+
   const handleQuickStatusChange = async (materiaId: number, newStatus: string) => {
     setUpdatingId(materiaId);
     // Optimistic update
@@ -68,9 +82,29 @@ export default function HorizontalMap() {
       });
     } catch (e) {
       console.error(e);
-      fetchProgress(); // Revert on failure
+      fetchProgress();
     } finally {
       setUpdatingId(null);
+    }
+  };
+
+  const toggleYear = (year: number) => {
+    setOpenYears((prev) => {
+      const next = new Set(prev);
+      if (next.has(year)) {
+        next.delete(year);
+      } else {
+        next.add(year);
+      }
+      return next;
+    });
+  };
+
+  const toggleAllYears = () => {
+    if (openYears.size === 5) {
+      setOpenYears(new Set());
+    } else {
+      setOpenYears(new Set([1, 2, 3, 4, 5]));
     }
   };
 
@@ -98,12 +132,15 @@ export default function HorizontalMap() {
     };
   }, [materias]);
 
-  const years = [1, 2, 3, 4, 5];
+  const baseYears = [1, 2, 3, 4, 5];
+  const orderedYears = useMemo(() => {
+    return sortOrder === "asc" ? [...baseYears] : [...baseYears].reverse();
+  }, [sortOrder]);
 
   // Stats per year
   const yearStats = useMemo(() => {
     const map: Record<number, { total: number; aprobadas: number; percent: number }> = {};
-    years.forEach((y) => {
+    baseYears.forEach((y) => {
       const yearMats = materias.filter((m) => m.nivel === y);
       const total = yearMats.length;
       const aprobadas = yearMats.filter((m) => m.estado === "aprobada").length;
@@ -116,8 +153,6 @@ export default function HorizontalMap() {
   // Filtered materias
   const filteredMaterias = useMemo(() => {
     return materias.filter((m) => {
-      // Year filter
-      if (selectedYear !== "all" && m.nivel !== selectedYear) return false;
       // Status filter
       if (statusFilter !== "all" && m.estado !== statusFilter) return false;
       // Search filter
@@ -129,7 +164,7 @@ export default function HorizontalMap() {
       }
       return true;
     });
-  }, [materias, selectedYear, statusFilter, searchQuery]);
+  }, [materias, statusFilter, searchQuery]);
 
   const getStatusBadge = (estado: string) => {
     switch (estado) {
@@ -189,7 +224,7 @@ export default function HorizontalMap() {
   }
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto pb-32 px-4 lg:px-gutter pt-2 lg:pt-4 hide-scrollbar select-none">
+    <div className="flex flex-col h-full overflow-y-auto pb-36 px-4 lg:px-gutter pt-2 lg:pt-4 hide-scrollbar select-none">
       {/* KPI & Summary Card */}
       <div className="bg-surface-container border border-outline-variant rounded-2xl p-4 sm:p-6 mb-6 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -275,10 +310,10 @@ export default function HorizontalMap() {
         </div>
       </div>
 
-      {/* Filter and Navigation Toolbar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-6">
+      {/* Modern Filter and Action Toolbar (Clean without overlapping) */}
+      <div className="flex flex-col gap-3 mb-6">
         {/* Search Bar */}
-        <div className="relative flex-1 max-w-md">
+        <div className="relative w-full">
           <Search className="w-4 h-4 text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
@@ -297,108 +332,107 @@ export default function HorizontalMap() {
           )}
         </div>
 
-        {/* Status Filter Buttons */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 hide-scrollbar">
-          {[
-            { id: "all", label: "Todas" },
-            { id: "aprobada", label: "Aprobadas", color: "emerald" },
-            { id: "regular", label: "Regulares", color: "amber" },
-            { id: "cursando", label: "Cursando", color: "blue" },
-            { id: "pendiente", label: "Pendientes", color: "gray" },
-          ].map((f) => {
-            const active = statusFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                onClick={() => setStatusFilter(f.id)}
-                className={`px-3 py-1.5 font-mono text-[11px] font-bold rounded-lg transition-all whitespace-nowrap border ${
-                  active
-                    ? "bg-primary text-background border-primary shadow-sm"
-                    : "bg-surface-container border-outline-variant/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-high"
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
+        {/* Filters and Controls Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          {/* Status Filter Buttons */}
+          <div className="flex items-center gap-1.5 overflow-x-auto py-1 hide-scrollbar">
+            {[
+              { id: "all", label: "Todas" },
+              { id: "aprobada", label: "Aprobadas" },
+              { id: "regular", label: "Regulares" },
+              { id: "cursando", label: "Cursando" },
+              { id: "pendiente", label: "Pendientes" },
+            ].map((f) => {
+              const active = statusFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  onClick={() => setStatusFilter(f.id)}
+                  className={`px-3 py-1.5 font-mono text-[11px] font-bold rounded-lg transition-all whitespace-nowrap border ${
+                    active
+                      ? "bg-primary text-background border-primary shadow-sm"
+                      : "bg-surface-container border-outline-variant/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-high"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Action buttons: Sort and Expand/Collapse All */}
+          <div className="flex items-center gap-2">
+            {/* Sort Order Button */}
+            <button
+              onClick={() => setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"))}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/70 rounded-lg font-mono text-[11px] font-bold text-primary hover:bg-surface-container-high transition-colors shadow-sm"
+              title="Cambiar orden de años"
+            >
+              <ArrowUpDown className="w-3.5 h-3.5 text-on-surface-variant" />
+              <span>{sortOrder === "asc" ? "1.º → 5.º" : "5.º → 1.º"}</span>
+            </button>
+
+            {/* Expand / Collapse All */}
+            <button
+              onClick={toggleAllYears}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container border border-outline-variant/70 rounded-lg font-mono text-[11px] font-bold text-primary hover:bg-surface-container-high transition-colors shadow-sm"
+              title={openYears.size === 5 ? "Colapsar todos los años" : "Desplegar todos los años"}
+            >
+              {openYears.size === 5 ? (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5 text-on-surface-variant" />
+                  <span className="hidden sm:inline">Colapsar</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5 text-on-surface-variant" />
+                  <span className="hidden sm:inline">Desplegar</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Year Selection Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 hide-scrollbar border-b border-outline-variant/50">
-        <button
-          onClick={() => setSelectedYear("all")}
-          className={`px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 border ${
-            selectedYear === "all"
-              ? "bg-surface-variant text-primary border-outline shadow-sm"
-              : "bg-surface-container-lowest text-on-surface-variant border-outline-variant/50 hover:bg-surface-container"
-          }`}
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Todos los Años</span>
-          <span className="text-[10px] px-1.5 py-0.2 bg-surface-container-high rounded-full">
-            {materias.length}
-          </span>
-        </button>
+      {/* Main Content Area: Collapsible Year Accordions */}
+      <div className="space-y-4">
+        {orderedYears.map((year) => {
+          const yearMats = filteredMaterias.filter((m) => m.nivel === year);
+          const stat = yearStats[year] || { total: 0, aprobadas: 0, percent: 0 };
+          const isOpen = openYears.has(year);
 
-        {years.map((y) => {
-          const isSelected = selectedYear === y;
-          const stat = yearStats[y] || { total: 0, aprobadas: 0, percent: 0 };
+          if (yearMats.length === 0 && searchQuery) {
+            return null; // Skip empty years when filtering
+          }
+
           return (
-            <button
-              key={y}
-              onClick={() => setSelectedYear(y)}
-              className={`px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 border ${
-                isSelected
-                  ? "bg-surface-variant text-primary border-outline shadow-sm"
-                  : "bg-surface-container-lowest text-on-surface-variant border-outline-variant/50 hover:bg-surface-container"
-              }`}
+            <div
+              key={year}
+              className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm transition-all duration-200"
             >
-              <span>{y}.º Año</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${stat.percent === 100 ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold' : 'bg-surface-container-high'}`}>
-                {stat.aprobadas}/{stat.total}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Main Content Area: Subject Cards by Year */}
-      <div className="space-y-8">
-        {years
-          .filter((y) => selectedYear === "all" || selectedYear === y)
-          .map((year) => {
-            const yearMats = filteredMaterias.filter((m) => m.nivel === year);
-            const stat = yearStats[year] || { total: 0, aprobadas: 0, percent: 0 };
-
-            if (yearMats.length === 0 && selectedYear !== "all") {
-              return (
-                <div key={year} className="p-8 text-center bg-surface-container rounded-2xl border border-outline-variant font-mono text-xs text-on-surface-variant">
-                  No se encontraron materias para este filtro en {year}.º Año.
-                </div>
-              );
-            }
-
-            if (yearMats.length === 0) return null;
-
-            return (
-              <div key={year} className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 sm:p-6 shadow-sm">
-                {/* Year Header Banner */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-outline-variant/60">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center font-mono text-sm font-bold text-primary border border-outline-variant">
-                      {year}º
-                    </div>
-                    <div>
-                      <h3 className="font-headline-sm font-bold text-primary">{getYearName(year)}</h3>
-                      <p className="font-mono text-[11px] text-on-surface-variant">
-                        {stat.aprobadas} de {stat.total} materias aprobadas ({stat.percent}%)
-                      </p>
-                    </div>
+              {/* Year Accordion Header */}
+              <button
+                type="button"
+                onClick={() => toggleYear(year)}
+                className="w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-surface-container/60 transition-colors select-none"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center font-mono text-sm font-bold text-primary border border-outline-variant shrink-0">
+                    {year}º
                   </div>
+                  <div>
+                    <h3 className="font-headline-sm font-bold text-primary leading-tight">
+                      {getYearName(year)}
+                    </h3>
+                    <p className="font-mono text-[11px] text-on-surface-variant mt-0.5">
+                      {stat.aprobadas} de {stat.total} materias aprobadas ({stat.percent}%)
+                    </p>
+                  </div>
+                </div>
 
-                  {/* Mini Year Progress Bar */}
-                  <div className="flex items-center gap-3 self-end sm:self-center w-full sm:w-48">
+                {/* Right Header: Mini Progress + Chevron */}
+                <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-outline-variant/40">
+                  <div className="flex items-center gap-2.5 w-36 sm:w-40">
                     <div className="flex-1 h-2 bg-surface-container rounded-full overflow-hidden border border-outline-variant/60">
                       <div
                         className="h-full bg-emerald-500 transition-all duration-500 rounded-full"
@@ -409,90 +443,112 @@ export default function HorizontalMap() {
                       {stat.percent}%
                     </span>
                   </div>
+
+                  <div
+                    className={`w-7 h-7 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-primary transition-transform duration-300 ${
+                      isOpen ? "rotate-180 bg-surface-container-high" : ""
+                    }`}
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </div>
                 </div>
+              </button>
 
-                {/* Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-                  {yearMats.map((subject) => {
-                    const badge = getStatusBadge(subject.estado);
-                    const Icon = badge.icon;
-                    const isUpdating = updatingId === subject.id;
+              {/* Collapsible Subject Cards Grid */}
+              {isOpen && (
+                <div className="p-4 sm:p-6 pt-2 border-t border-outline-variant/60 bg-surface-container/20">
+                  {yearMats.length === 0 ? (
+                    <div className="py-6 text-center font-mono text-xs text-on-surface-variant">
+                      No hay materias que coincidan con el filtro actual en este año.
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                      {yearMats.map((subject) => {
+                        const badge = getStatusBadge(subject.estado);
+                        const Icon = badge.icon;
+                        const isUpdating = updatingId === subject.id;
 
-                    return (
-                      <div
-                        key={subject.id}
-                        className={`group bg-surface-container border border-outline-variant/70 rounded-xl p-4 transition-all duration-200 shadow-sm flex flex-col justify-between ${badge.cardBorder} hover:shadow-md`}
-                      >
-                        {/* Top: Badges and Codes */}
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-2.5">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded font-medium">
-                                {subject.codigo || `MAT-${subject.id}`}
-                              </span>
-                              <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-1.5 py-0.5 rounded">
-                                {subject.modalidad === "A" ? "Anual" : "Cuatrimestral"}
-                              </span>
+                        return (
+                          <div
+                            key={subject.id}
+                            className={`group bg-surface-container border border-outline-variant/70 rounded-xl p-4 transition-all duration-200 shadow-sm flex flex-col justify-between ${badge.cardBorder} hover:shadow-md`}
+                          >
+                            {/* Top: Badges and Codes */}
+                            <div>
+                              <div className="flex items-center justify-between gap-2 mb-2.5">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded font-medium">
+                                    {subject.codigo || `MAT-${subject.id}`}
+                                  </span>
+                                  <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-1.5 py-0.5 rounded">
+                                    {subject.modalidad === "A" ? "Anual" : "Cuatrimestral"}
+                                  </span>
+                                </div>
+
+                                {/* Status Pill */}
+                                <span
+                                  className={`flex items-center gap-1.5 font-mono text-[10px] font-bold px-2.5 py-1 rounded-md border ${badge.badgeClass}`}
+                                >
+                                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                                  <span>{badge.label}</span>
+                                </span>
+                              </div>
+
+                              {/* Subject Name */}
+                              <h4 className="font-body-md font-bold text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">
+                                {subject.nombre}
+                              </h4>
+                              {subject.carga_horaria_semanal && (
+                                <p className="font-mono text-[10px] text-on-surface-variant opacity-80">
+                                  Carga: {subject.carga_horaria_semanal} hs/semanales
+                                </p>
+                              )}
                             </div>
 
-                            {/* Status Pill with interactive dropdown / buttons */}
-                            <span
-                              className={`flex items-center gap-1.5 font-mono text-[10px] font-bold px-2.5 py-1 rounded-md border ${badge.badgeClass}`}
-                            >
-                              <Icon className="w-3.5 h-3.5 shrink-0" />
-                              <span>{badge.label}</span>
-                            </span>
+                            {/* Bottom: Quick Status Changer */}
+                            <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+                              <span className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider">
+                                Cambiar estado:
+                              </span>
+                              <div className="flex items-center gap-1">
+                                {[
+                                  { id: "aprobada", label: "A", title: "Marcar Aprobada", bg: "hover:bg-emerald-500/20 hover:text-emerald-500 hover:border-emerald-500/40" },
+                                  { id: "regular", label: "R", title: "Marcar Regular", bg: "hover:bg-amber-500/20 hover:text-amber-500 hover:border-amber-500/40" },
+                                  { id: "cursando", label: "C", title: "Marcar Cursando", bg: "hover:bg-blue-500/20 hover:text-blue-500 hover:border-blue-500/40" },
+                                  { id: "pendiente", label: "P", title: "Marcar Pendiente", bg: "hover:bg-surface-variant hover:text-primary" },
+                                ].map((opt) => {
+                                  const isCurrent = subject.estado === opt.id;
+                                  return (
+                                    <button
+                                      key={opt.id}
+                                      disabled={isUpdating}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleQuickStatusChange(subject.id, opt.id);
+                                      }}
+                                      title={opt.title}
+                                      className={`w-6 h-6 rounded font-mono text-[10px] font-bold border transition-colors flex items-center justify-center ${
+                                        isCurrent
+                                          ? "bg-primary text-background border-primary shadow-sm"
+                                          : `bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant ${opt.bg}`
+                                      }`}
+                                    >
+                                      {opt.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           </div>
-
-                          {/* Subject Name */}
-                          <h4 className="font-body-md font-bold text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">
-                            {subject.nombre}
-                          </h4>
-                          {subject.carga_horaria_semanal && (
-                            <p className="font-mono text-[10px] text-on-surface-variant opacity-80">
-                              Carga: {subject.carga_horaria_semanal} hs/semanales
-                            </p>
-                          )}
-                        </div>
-
-                        {/* Bottom: Quick Status Changer */}
-                        <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
-                          <span className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider">
-                            Cambiar estado:
-                          </span>
-                          <div className="flex items-center gap-1">
-                            {[
-                              { id: "aprobada", label: "A", title: "Marcar Aprobada", bg: "hover:bg-emerald-500/20 hover:text-emerald-500 hover:border-emerald-500/40" },
-                              { id: "regular", label: "R", title: "Marcar Regular", bg: "hover:bg-amber-500/20 hover:text-amber-500 hover:border-amber-500/40" },
-                              { id: "cursando", label: "C", title: "Marcar Cursando", bg: "hover:bg-blue-500/20 hover:text-blue-500 hover:border-blue-500/40" },
-                              { id: "pendiente", label: "P", title: "Marcar Pendiente", bg: "hover:bg-surface-variant hover:text-primary" },
-                            ].map((opt) => {
-                              const isCurrent = subject.estado === opt.id;
-                              return (
-                                <button
-                                  key={opt.id}
-                                  disabled={isUpdating}
-                                  onClick={() => handleQuickStatusChange(subject.id, opt.id)}
-                                  title={opt.title}
-                                  className={`w-6 h-6 rounded font-mono text-[10px] font-bold border transition-colors flex items-center justify-center ${
-                                    isCurrent
-                                      ? "bg-primary text-background border-primary shadow-sm"
-                                      : `bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant ${opt.bg}`
-                                  }`}
-                                >
-                                  {opt.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              </div>
-            );
-          })}
+              )}
+            </div>
+          );
+        })}
 
         {filteredMaterias.length === 0 && (
           <div className="p-12 text-center bg-surface-container border border-outline-variant rounded-2xl">
@@ -505,7 +561,6 @@ export default function HorizontalMap() {
               onClick={() => {
                 setSearchQuery("");
                 setStatusFilter("all");
-                setSelectedYear("all");
               }}
               className="px-4 py-2 bg-surface-container-high border border-outline-variant rounded-xl font-mono text-xs text-primary font-bold hover:bg-surface-variant transition-colors"
             >

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { User, Mail, Moon, Sun, Bell, Shield, Wind } from "lucide-react";
+import { User, Mail, Moon, Sun, Bell, Wind } from "lucide-react";
 
 export default function PerfilPage() {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -118,7 +118,7 @@ export default function PerfilPage() {
 
       <div className="max-w-3xl space-y-8">
         {/* Profile Card */}
-        <div className="bg-surface-container-low border border-surface-container-high rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
+        <div className="bg-surface-container-low border border-surface-container-high rounded-xl p-6 flex flex-col md:flex-row items-center gap-6 shadow-sm">
           <div className="w-24 h-24 rounded-full bg-surface-container border border-surface-container-high flex items-center justify-center shrink-0 overflow-hidden">
             {profile?.foto_url ? (
               <img src={profile.foto_url} alt="Foto de perfil" className="w-full h-full object-cover" />
@@ -128,32 +128,36 @@ export default function PerfilPage() {
           </div>
           <div className="text-center md:text-left flex-1">
             {isEditing ? (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div>
-                    <label className="block text-xs font-mono text-on-surface-variant mb-1.5 uppercase tracking-widest">Nombre Visible</label>
-                    <input 
-                      type="text" 
-                      className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm focus:outline-none focus:border-primary transition-colors" 
-                      value={editForm.nombre_visible}
-                      onChange={e => setEditForm({...editForm, nombre_visible: e.target.value})}
-                      placeholder="Daniel"
-                    />
-                  </div>
+                  <label className="block text-xs font-mono text-on-surface-variant mb-1.5 uppercase tracking-widest">
+                    Nombre Visible
+                  </label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm focus:outline-none focus:border-primary transition-colors" 
+                    value={editForm.nombre_visible}
+                    onChange={e => setEditForm({...editForm, nombre_visible: e.target.value})}
+                    placeholder="Daniel"
+                  />
+                </div>
                 <div>
-                    <label className="block text-xs font-mono text-on-surface-variant mb-1.5 uppercase tracking-widest">URL de Foto de Perfil</label>
-                    <input 
-                      type="text" 
-                      className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm focus:outline-none focus:border-primary transition-colors" 
-                      value={editForm.foto_url}
-                      onChange={e => setEditForm({...editForm, foto_url: e.target.value})}
-                      placeholder="https://..."
-                    />
-                  </div>
+                  <label className="block text-xs font-mono text-on-surface-variant mb-1.5 uppercase tracking-widest">
+                    URL de Foto de Perfil
+                  </label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-surface-container border border-surface-container-high text-primary px-3 py-2 rounded font-body-sm focus:outline-none focus:border-primary transition-colors" 
+                    value={editForm.foto_url}
+                    onChange={e => setEditForm({...editForm, foto_url: e.target.value})}
+                    placeholder="https://..."
+                  />
+                </div>
                 <div className="flex gap-2">
                   <button 
                     onClick={handleSaveProfile}
                     disabled={isSaving}
-                    className="px-4 py-2 bg-primary text-background rounded font-body-sm transition-colors disabled:opacity-50"
+                    className="px-4 py-2 bg-primary text-background rounded font-body-sm transition-colors disabled:opacity-50 font-bold"
                   >
                     {isSaving ? "Guardando..." : "Guardar"}
                   </button>
@@ -180,7 +184,7 @@ export default function PerfilPage() {
           {!isEditing && (
             <button 
               onClick={() => setIsEditing(true)}
-              className="px-4 py-2 bg-surface-container hover:bg-surface-container-high border border-surface-container-high rounded font-body-sm text-primary transition-colors"
+              className="px-4 py-2 bg-surface-container hover:bg-surface-container-high border border-surface-container-high rounded font-body-sm text-primary transition-colors font-medium shadow-sm"
             >
               Editar Perfil
             </button>
@@ -188,69 +192,77 @@ export default function PerfilPage() {
         </div>
 
         {/* Settings List */}
-        <div className="bg-surface-container-low border border-surface-container-high rounded-xl overflow-hidden">
+        <div className="bg-surface-container-low border border-surface-container-high rounded-xl overflow-hidden shadow-sm">
           <div className="p-4 border-b border-surface-container-high bg-surface-container">
-            <h3 className="font-mono text-[11px] uppercase tracking-widest text-on-surface-variant">Preferencias de Aplicación</h3>
+            <h3 className="font-mono text-[11px] uppercase tracking-widest text-on-surface-variant">
+              Preferencias de Aplicación
+            </h3>
           </div>
           
           <div className="divide-y divide-surface-container-high">
             {/* Theme Toggle */}
-            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-surface-container transition-colors">
-              <div className="flex items-start gap-4">
-                <div className="mt-1">
+            <div className="p-4 sm:p-6 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+              <div className="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-surface-container border border-outline-variant/60 flex items-center justify-center shrink-0">
                   {isDarkMode ? <Moon className="w-5 h-5 text-primary" /> : <Sun className="w-5 h-5 text-primary" />}
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h4 className="font-body-sm font-bold text-primary">Modo Oscuro</h4>
-                  <p className="font-mono text-[11px] text-on-surface-variant mt-1">
-                    Cambia la apariencia de la aplicación.
+                  <p className="font-mono text-[11px] text-on-surface-variant mt-0.5 truncate sm:whitespace-normal">
+                    Cambia la apariencia visual de la aplicación.
                   </p>
                 </div>
               </div>
               <button 
+                type="button"
                 onClick={toggleTheme}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${isDarkMode ? 'bg-primary' : 'bg-surface-variant'}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${isDarkMode ? 'bg-primary' : 'bg-surface-variant border border-outline-variant'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full transition-transform ${isDarkMode ? 'translate-x-6 bg-background' : 'translate-x-1 bg-primary'}`} />
               </button>
             </div>
 
             {/* Animations Toggle */}
-            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-surface-container transition-colors">
-              <div className="flex items-start gap-4">
-                <div className="mt-1">
+            <div className="p-4 sm:p-6 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+              <div className="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-surface-container border border-outline-variant/60 flex items-center justify-center shrink-0">
                   <Wind className="w-5 h-5 text-primary" />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h4 className="font-body-sm font-bold text-primary">Animaciones UI</h4>
-                  <p className="font-mono text-[11px] text-on-surface-variant mt-1">
-                    Activa o desactiva las transiciones fluidas y efectos de movimiento.
+                  <p className="font-mono text-[11px] text-on-surface-variant mt-0.5 truncate sm:whitespace-normal">
+                    Activa transiciones fluidas y efectos de movimiento.
                   </p>
                 </div>
               </div>
               <button 
+                type="button"
                 onClick={toggleAnimations}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${animationsEnabled ? 'bg-primary' : 'bg-surface-variant'}`}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none ${animationsEnabled ? 'bg-primary' : 'bg-surface-variant border border-outline-variant'}`}
               >
                 <span className={`inline-block h-4 w-4 transform rounded-full transition-transform ${animationsEnabled ? 'translate-x-6 bg-background' : 'translate-x-1 bg-primary'}`} />
               </button>
             </div>
 
             {/* Notifications */}
-            <div className="p-4 sm:p-6 flex items-center justify-between hover:bg-surface-container transition-colors opacity-50 cursor-not-allowed">
-              <div className="flex items-start gap-4">
-                <div className="mt-1">
+            <div className="p-4 sm:p-6 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors opacity-60 cursor-not-allowed">
+              <div className="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-surface-container border border-outline-variant/60 flex items-center justify-center shrink-0">
                   <Bell className="w-5 h-5 text-on-surface-variant" />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h4 className="font-body-sm font-bold text-primary">Notificaciones Push</h4>
-                  <p className="font-mono text-[11px] text-on-surface-variant mt-1">
-                    Recibe alertas sobre mesas de exámenes y correlativas.
+                  <p className="font-mono text-[11px] text-on-surface-variant mt-0.5 truncate sm:whitespace-normal">
+                    Alertas sobre mesas de exámenes y correlativas.
                   </p>
                 </div>
               </div>
-              <button className="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors">
-                <span className="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-background transition-transform" />
+              <button 
+                type="button"
+                disabled
+                className="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary opacity-40 cursor-not-allowed"
+              >
+                <span className="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-background" />
               </button>
             </div>
 
