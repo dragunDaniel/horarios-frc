@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { User, Mail, Moon, Sun, Bell, Wind } from "lucide-react";
 import { ButtonSpinner } from "@/components/ui/LoadingState";
 
+export const runtime = "edge";
+
 export default function PerfilPage() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [animationsEnabled, setAnimationsEnabled] = useState(true);

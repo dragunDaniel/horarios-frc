@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { Search, Clock, MapPin, User, CheckCircle2 } from "lucide-react";
 import { ListSkeleton } from "@/components/ui/LoadingState";
 
+export const runtime = "edge";
+
 export default function ConfigurarHorarioPage() {
   const [materias, setMaterias] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

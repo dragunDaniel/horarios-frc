@@ -7,6 +7,8 @@ import { QrCode, Camera, X, Users } from "lucide-react";
 import { Scanner } from "@yudiel/react-qr-scanner";
 import { Spinner, PageLoading } from "@/components/ui/LoadingState";
 
+export const runtime = "edge";
+
 function CompartirContent() {
   const searchParams = useSearchParams();
   const isSuccess = searchParams.get("success") === "true";

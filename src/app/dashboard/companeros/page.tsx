@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Users, Clock, CheckCircle2, ChevronLeft, MapPin } from "lucide-react";
 import { PageLoading } from "@/components/ui/LoadingState";
 
+export const runtime = "edge";
+
 export default function CompanerosPage() {
   const [friends, setFriends] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

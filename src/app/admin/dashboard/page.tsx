@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+export const runtime = "edge";
+
 type Materia = {
   id: number;
   nombre: string;

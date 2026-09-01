@@ -3,6 +3,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import AnimatedBackground from '@/components/ui/AnimatedBackground';
 
+export const runtime = 'edge';
+
 export default async function Home() {
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get('session_token');
