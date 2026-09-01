@@ -4,6 +4,8 @@ import { getDB } from "@/lib/db/client";
 import OnboardingForm from "./OnboardingForm";
 import { Calendar, GraduationCap, Sparkles, TrendingUp } from "lucide-react";
 
+import Logo from "@/components/ui/Logo";
+
 export const runtime = "edge";
 
 export default async function OnboardingPage() {
@@ -39,9 +41,7 @@ export default async function OnboardingPage() {
         <div className="absolute top-0 left-0 w-full h-full opacity-30 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-500/20 via-indigo-500/10 to-transparent" />
         
         <div className="relative z-10 w-full max-w-sm flex flex-col items-center text-center space-y-6">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-xl shadow-blue-500/25">
-            <GraduationCap className="w-10 h-10" />
-          </div>
+          <Logo size="xl" />
 
           <div>
             <h2 className="font-headline-md text-3xl font-bold text-on-surface mb-2">

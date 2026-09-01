@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import AnimatedBackground from '@/components/ui/AnimatedBackground';
+import Logo from '@/components/ui/Logo';
 
 export const runtime = 'edge';
 
@@ -17,22 +18,11 @@ export default async function Home() {
     <div className="bg-background text-on-surface min-h-screen w-full flex items-center justify-center overflow-hidden font-body-lg relative">
       <AnimatedBackground />
       <main className="relative z-10 w-full max-w-sm px-6">
-        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col items-center text-center">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 flex flex-col items-center text-center shadow-xl">
           
           {/* Brand Logo */}
-          <div className="w-12 h-12 rounded border border-outline-variant bg-surface-container flex items-center justify-center mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
-              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
-              <line x1="16" x2="16" y1="2" y2="6"/>
-              <line x1="8" x2="8" y1="2" y2="6"/>
-              <line x1="3" x2="21" y1="10" y2="10"/>
-              <path d="M8 14h.01"/>
-              <path d="M12 14h.01"/>
-              <path d="M16 14h.01"/>
-              <path d="M8 18h.01"/>
-              <path d="M12 18h.01"/>
-              <path d="M16 18h.01"/>
-            </svg>
+          <div className="mb-5">
+            <Logo size="xl" />
           </div>
           
           {/* Title & Subtitle */}

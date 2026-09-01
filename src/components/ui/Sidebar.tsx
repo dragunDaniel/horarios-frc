@@ -15,6 +15,8 @@ import {
   AlertTriangle
 } from "lucide-react";
 
+import Logo from "@/components/ui/Logo";
+
 export default function Sidebar() {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const pathname = usePathname();
@@ -39,13 +41,7 @@ export default function Sidebar() {
       {/* Brand Header */}
       <div className="px-6 mb-6">
         <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl bg-primary text-background flex items-center justify-center shadow-md shadow-primary/20 group-hover:scale-105 transition-transform shrink-0">
-            <Calendar className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="font-mono text-sm font-bold text-primary leading-tight">Horarios FRC</h1>
-            <p className="text-on-surface-variant font-mono text-[10px] mt-0.5">Plan 2023 • UTN</p>
-          </div>
+          <Logo size="md" showText={true} />
         </Link>
       </div>
 

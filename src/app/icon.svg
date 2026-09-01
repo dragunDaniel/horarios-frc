@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#bgGrad)" />
+  <rect x="34" y="34" width="444" height="444" rx="110" stroke="rgba(255,255,255,0.25)" stroke-width="4" />
+
+  <!-- Calendar Header Bar -->
+  <rect x="112" y="112" width="288" height="44" rx="18" fill="rgba(255, 255, 255, 0.25)" />
+  
+  <!-- Calendar Rings -->
+  <circle cx="168" cy="112" r="14" fill="#ffffff" />
+  <circle cx="256" cy="112" r="14" fill="#ffffff" />
+  <circle cx="344" cy="112" r="14" fill="#ffffff" />
+
+  <!-- Left Column -->
+  <rect x="112" y="180" width="76" height="104" rx="18" fill="#ffffff" />
+  <rect x="112" y="304" width="76" height="88" rx="18" fill="url(#accentGrad)" />
+
+  <!-- Center H-Bridge & Lower Block -->
+  <rect x="204" y="242" width="104" height="42" rx="14" fill="#ffffff" />
+  <rect x="204" y="304" width="104" height="88" rx="18" fill="rgba(255, 255, 255, 0.3)" />
+
+  <!-- Right Column -->
+  <rect x="324" y="180" width="76" height="104" rx="18" fill="url(#accentGrad)" />
+  <rect x="324" y="304" width="76" height="88" rx="18" fill="#ffffff" />
+
+  <!-- Live Pulse Dot -->
+  <circle cx="256" cy="200" r="16" fill="#34d399" />
+</svg>

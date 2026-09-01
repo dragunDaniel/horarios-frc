@@ -1,0 +1,22 @@
+{
+  "name": "Horarios FRC",
+  "short_name": "Horarios FRC",
+  "description": "Gestión de horarios, plan de estudios y avance académico UTN FRC",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
