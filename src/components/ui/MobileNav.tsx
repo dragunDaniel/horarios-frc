@@ -7,7 +7,8 @@ import {
   Calendar, 
   TrendingUp, 
   Share2, 
-  Edit
+  Edit,
+  Plus
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -19,50 +20,40 @@ export default function MobileNav() {
     let lastScrollY = 0;
     const handleScroll = (e: Event) => {
       const target = e.target as HTMLElement;
-      if (!target || typeof target.scrollTop !== 'number') return;
+      if (!target || typeof target.scrollTop !== "number") return;
       
       const currentScrollY = target.scrollTop || window.scrollY;
       
-      // Allow some threshold before hiding to avoid jitter
-      if (currentScrollY > lastScrollY + 10 && currentScrollY > 60) {
+      if (currentScrollY > lastScrollY + 12 && currentScrollY > 70) {
         setHidden(true);
-      } else if (currentScrollY < lastScrollY - 10) {
+      } else if (currentScrollY < lastScrollY - 12) {
         setHidden(false);
       }
       
       lastScrollY = currentScrollY;
     };
 
-    // Also hide on touch for the schedule grid
-    const handleTouch = (e: TouchEvent) => {
-      if ((e.target as HTMLElement).closest('.schedule-grid')) {
-        setHidden(true);
-      }
-    };
-
     window.addEventListener("scroll", handleScroll, { capture: true, passive: true });
-    window.addEventListener("touchstart", handleTouch, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll, { capture: true });
-      window.removeEventListener("touchstart", handleTouch);
     };
   }, []);
 
   const navItems = [
     { href: "/dashboard", icon: Home, label: "Inicio" },
     { href: "/dashboard/horario", icon: Calendar, label: "Horario" },
-    { href: "/dashboard/configurar-horario", icon: Edit, label: "Armar", special: true },
-    { href: "/dashboard/academico", icon: TrendingUp, label: "Plan & Grafo" },
-    { href: "/dashboard/compartir", icon: Share2, label: "Compartir" },
+    { href: "/dashboard/configurar-horario", icon: Plus, label: "Armar", special: true },
+    { href: "/dashboard/academico", icon: TrendingUp, label: "Plan" },
+    { href: "/dashboard/compartir", icon: Share2, label: "Social" },
   ];
 
   return (
     <div 
-      className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/95 backdrop-blur-lg border-t border-outline-variant z-40 pb-safe transition-transform duration-300 ${
-        hidden ? 'translate-y-full' : 'translate-y-0'
+      className={`lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest/85 backdrop-blur-2xl border-t border-outline-variant z-40 pb-safe transition-transform duration-300 ${
+        hidden ? "translate-y-full" : "translate-y-0"
       }`}
     >
-      <nav className="flex justify-around items-center h-full px-2">
+      <nav className="flex justify-around items-center h-full px-2 max-w-md mx-auto">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -72,15 +63,19 @@ export default function MobileNav() {
               <Link 
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center justify-center -mt-5"
+                className="flex flex-col items-center justify-center -mt-6 group"
                 title="Armar Horario"
               >
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform active:scale-95 border-4 border-background ${
-                  isActive ? "bg-tertiary text-on-tertiary" : "bg-primary text-background shadow-primary/25"
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-200 active:scale-95 border-4 border-background ${
+                  isActive 
+                    ? "bg-primary text-white shadow-blue-500/40 ring-2 ring-blue-500/50" 
+                    : "bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-blue-500/25 group-hover:scale-105"
                 }`}>
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-6 h-6 stroke-[2.5px]" />
                 </div>
-                <span className={`text-[10px] font-mono font-bold tracking-tight mt-0.5 ${isActive ? 'text-primary' : 'text-on-surface-variant'}`}>
+                <span className={`text-[10px] font-mono font-bold tracking-tight mt-0.5 ${
+                  isActive ? "text-primary" : "text-on-surface-variant"
+                }`}>
                   {item.label}
                 </span>
               </Link>
@@ -91,14 +86,17 @@ export default function MobileNav() {
             <Link 
               key={item.href} 
               href={item.href}
-              className={`flex flex-col items-center justify-center w-14 h-full gap-1 transition-colors ${
-                isActive ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
+              className={`relative flex flex-col items-center justify-center w-14 h-full gap-1 transition-all duration-200 active:scale-95 ${
+                isActive ? "text-primary font-bold" : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} />
+              <Icon className={`w-5 h-5 ${isActive ? "stroke-[2.5px]" : "stroke-2"}`} />
               <span className="text-[10px] font-mono tracking-tighter truncate max-w-full">
                 {item.label}
               </span>
+              {isActive && (
+                <span className="absolute bottom-1.5 w-1 h-1 rounded-full bg-primary" />
+              )}
             </Link>
           );
         })}

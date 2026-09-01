@@ -59,12 +59,6 @@ const config: Config = {
         "on-tertiary-fixed-variant": "var(--color-on-tertiary-fixed-variant)",
         "secondary-fixed": "var(--color-secondary-fixed)"
       },
-      borderRadius: {
-        DEFAULT: "0.125rem",
-        lg: "0.25rem",
-        xl: "0.5rem",
-        full: "0.75rem"
-      },
       spacing: {
         "stack-md": "16px",
         "gutter": "24px",
@@ -85,15 +79,11 @@ const config: Config = {
         "headline-md": ["Inter", "sans-serif"],
         "headline-lg-mobile": ["Inter", "sans-serif"]
       },
-      fontSize: {
-        display: ["40px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
-        "label-caps": ["11px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "500" }],
-        "body-lg": ["14px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
-        mono: ["12px", { lineHeight: "1.5", letterSpacing: "0", fontWeight: "400" }],
-        "body-sm": ["13px", { lineHeight: "1.5", letterSpacing: "0", fontWeight: "400" }],
-        "headline-lg": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "headline-md": ["18px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" }],
-        "headline-lg-mobile": ["20px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }]
+      boxShadow: {
+        "glow-sm": "0 0 15px -3px rgba(59, 130, 246, 0.15)",
+        "glow-md": "0 0 25px -5px rgba(59, 130, 246, 0.25)",
+        "glow-purple": "0 0 25px -5px rgba(168, 85, 247, 0.25)",
+        "glow-emerald": "0 0 25px -5px rgba(16, 185, 129, 0.25)",
       }
     },
   },

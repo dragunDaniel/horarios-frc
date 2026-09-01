@@ -629,26 +629,26 @@ export default function HorizontalMap() {
     return (
       <div
         key={subject.id}
-        className={`group bg-surface-container border rounded-xl p-4 transition-all duration-200 shadow-sm flex flex-col justify-between ${
-          isElectiva ? "border-purple-500/30 bg-purple-500/[0.02]" : "border-outline-variant/70"
+        className={`group bg-surface-container-lowest border rounded-3xl p-4 sm:p-5 transition-all duration-200 shadow-sm flex flex-col justify-between ${
+          isElectiva ? "border-purple-500/30 bg-purple-500/[0.02]" : "border-outline-variant"
         } ${badge.cardBorder} hover:shadow-md`}
       >
         {/* Top: Badges and Codes */}
         <div>
-          <div className="flex items-center justify-between gap-2 mb-2.5">
+          <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-1.5 flex-wrap">
               {subject.codigo ? (
-                <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-2 py-0.5 rounded font-medium">
+                <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container border border-outline-variant/60 px-2 py-0.5 rounded-lg font-medium">
                   {subject.codigo}
                 </span>
               ) : null}
 
               {isElectiva ? (
-                <span className="font-mono text-[10px] font-bold text-purple-600 dark:text-purple-400 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded">
+                <span className="font-mono text-[10px] font-bold text-purple-600 dark:text-purple-400 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded-lg">
                   +{subject.creditos || 3} cr
                 </span>
               ) : (
-                <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container-lowest border border-outline-variant/50 px-1.5 py-0.5 rounded">
+                <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container border border-outline-variant/60 px-2 py-0.5 rounded-lg">
                   {subject.modalidad === "A" ? "Anual" : "Cuatrimestral"}
                 </span>
               )}
@@ -656,7 +656,7 @@ export default function HorizontalMap() {
 
             {/* Status Pill */}
             <span
-              className={`flex items-center gap-1.5 font-mono text-[10px] font-bold px-2.5 py-1 rounded-md border ${badge.badgeClass}`}
+              className={`flex items-center gap-1.5 font-mono text-[10px] font-bold px-2.5 py-1 rounded-xl border ${badge.badgeClass}`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
               <span>{badge.label}</span>
@@ -664,7 +664,7 @@ export default function HorizontalMap() {
           </div>
 
           {/* Subject Name */}
-          <h4 className="font-body-md font-bold text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors">
+          <h4 className="font-body-md font-bold text-on-surface leading-snug mb-1 group-hover:text-primary transition-colors text-sm sm:text-base">
             {subject.nombre}
           </h4>
           {subject.carga_horaria_semanal && (
@@ -675,11 +675,11 @@ export default function HorizontalMap() {
         </div>
 
         {/* Bottom: Quick Status Changer */}
-        <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
-          <span className="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider">
-            Cambiar estado:
+        <div className="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+          <span className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+            Estado:
           </span>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             {[
               { id: "aprobada", label: "A", title: "Marcar Aprobada", bg: "hover:bg-emerald-500/20 hover:text-emerald-500 hover:border-emerald-500/40" },
               { id: "regular", label: "R", title: "Marcar Regular", bg: "hover:bg-amber-500/20 hover:text-amber-500 hover:border-amber-500/40" },
@@ -696,14 +696,14 @@ export default function HorizontalMap() {
                     handleQuickStatusChange(subject.id, opt.id);
                   }}
                   title={opt.title}
-                  className={`w-6 h-6 rounded font-mono text-[10px] font-bold border transition-colors flex items-center justify-center ${
+                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-mono text-[11px] font-bold border transition-all active:scale-95 flex items-center justify-center ${
                     isCurrent
-                      ? "bg-primary text-background border-primary shadow-sm"
-                      : `bg-surface-container-lowest border-outline-variant/60 text-on-surface-variant ${opt.bg}`
+                      ? "bg-primary text-white border-primary shadow-sm shadow-blue-500/30 scale-105"
+                      : `bg-surface-container border-outline-variant/70 text-on-surface-variant ${opt.bg}`
                   }`}
                 >
                   {isUpdating && isCurrent ? (
-                    <span className="w-2.5 h-2.5 rounded-full border-[1.5px] border-current border-t-transparent animate-spin inline-block" />
+                    <span className="w-3 h-3 rounded-full border-[1.5px] border-current border-t-transparent animate-spin inline-block" />
                   ) : (
                     opt.label
                   )}
