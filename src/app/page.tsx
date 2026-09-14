@@ -49,12 +49,6 @@ export default async function Home() {
             <span className="hidden sm:inline">Ver Grafo Completo</span>
             <span className="sm:hidden">Grafo</span>
           </Link>
-          <Link
-            href="/admin/login"
-            className="text-[11px] font-mono text-on-surface-variant hover:text-on-surface transition-colors px-2 py-1"
-          >
-            Admin
-          </Link>
         </div>
       </header>
 

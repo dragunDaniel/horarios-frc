@@ -76,7 +76,7 @@ export default function StudentHub() {
 
     electivas.forEach((e) => {
       if (e.estado === "aprobada") {
-        const cr = e.creditos || 3;
+        const cr = (e.creditos && e.creditos > 0) ? e.creditos : (e.nombre.toLowerCase().includes("backend") ? 4 : 3);
         const n = e.nivel;
         if (creditosAprobadosPorNivel[n] !== undefined) {
           creditosAprobadosPorNivel[n] += cr;

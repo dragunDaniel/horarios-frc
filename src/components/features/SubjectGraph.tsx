@@ -106,19 +106,20 @@ const CustomSubjectNode = ({ data, selected }: any) => {
   const isHovered = data.isHovered;
   const isDimmed = data.isDimmed;
   const isPublic = data.isPublic;
+  const isDark = data.isDark;
   const estado = isPublic ? "publico" : (data.estado || "pendiente");
   const isSelected = selected || isHovered;
 
-  let badgeBorder = "border-slate-200 dark:border-slate-800/80";
-  let badgeBg = "bg-white dark:bg-slate-900/90";
+  let badgeBorder = isDark ? "border-slate-800" : "border-slate-200";
+  let badgeBg = isDark ? "bg-slate-900/95" : "bg-white";
   let statusBadge = null;
   let glowEffect = "";
 
   if (!isPublic) {
     if (estado === "aprobada") {
       badgeBorder = "border-emerald-500/50 dark:border-emerald-500/40";
-      badgeBg = "bg-emerald-500/5 dark:bg-emerald-950/25";
-      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(16,185,129,0.35)] border-emerald-500" : "";
+      badgeBg = isDark ? "bg-emerald-950/30" : "bg-emerald-50/90";
+      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(16,185,129,0.35)] ring-2 ring-emerald-500" : "";
       statusBadge = (
         <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
           Aprobada
@@ -126,8 +127,8 @@ const CustomSubjectNode = ({ data, selected }: any) => {
       );
     } else if (estado === "cursando") {
       badgeBorder = "border-cyan-500/50 dark:border-cyan-500/40";
-      badgeBg = "bg-cyan-500/5 dark:bg-cyan-950/25";
-      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(6,182,212,0.35)] border-cyan-500" : "";
+      badgeBg = isDark ? "bg-cyan-950/30" : "bg-cyan-50/90";
+      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(6,182,212,0.35)] ring-2 ring-cyan-500" : "";
       statusBadge = (
         <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold shrink-0">
           Cursando
@@ -135,8 +136,8 @@ const CustomSubjectNode = ({ data, selected }: any) => {
       );
     } else if (estado === "regular") {
       badgeBorder = "border-amber-500/50 dark:border-amber-500/40";
-      badgeBg = "bg-amber-500/5 dark:bg-amber-950/25";
-      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(245,158,11,0.35)] border-amber-500" : "";
+      badgeBg = isDark ? "bg-amber-950/30" : "bg-amber-50/90";
+      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(245,158,11,0.35)] ring-2 ring-amber-500" : "";
       statusBadge = (
         <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold shrink-0">
           Regular
@@ -144,7 +145,7 @@ const CustomSubjectNode = ({ data, selected }: any) => {
       );
     } else {
       statusBadge = (
-        <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 shrink-0">
+        <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">
           Pendiente
         </span>
       );
@@ -153,7 +154,7 @@ const CustomSubjectNode = ({ data, selected }: any) => {
 
   if (isSelected && !glowEffect) {
     badgeBorder = "border-primary";
-    glowEffect = "shadow-[0_0_18px_rgba(59,130,246,0.35)]";
+    glowEffect = isDark ? "shadow-[0_0_18px_rgba(59,130,246,0.35)] ring-2 ring-primary" : "shadow-[0_0_18px_rgba(37,99,235,0.25)] ring-2 ring-primary";
   }
 
   return (
@@ -195,10 +196,22 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { fitView } = useReactFlow();
 
+  // Robust theme observer to keep ReactFlow canvas 100% in sync with Light/Dark mode
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setIsDark(document.documentElement.classList.contains("dark") || !document.documentElement.classList.contains("light"));
-    }
+    const updateTheme = () => {
+      const isDarkMode = document.documentElement.classList.contains("dark");
+      setIsDark(isDarkMode);
+    };
+
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   // Global keypress listener: type anywhere to search
@@ -227,35 +240,14 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         setIsDropdownOpen(false);
         setHoveredNode(null);
         setSearchText('');
-        fitView({ duration: 600 });
       }
     };
 
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
-  }, [fitView]);
+  }, []);
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
-
-  // Center node function
-  const centerNode = useCallback((nodeId: string) => {
-    if (!originalData) return;
-    const connectedNodesIds = new Set<string>();
-    connectedNodesIds.add(nodeId);
-    
-    originalData.correlativas.forEach((c: any) => {
-      if (c.source.toString() === nodeId || c.target.toString() === nodeId) {
-        connectedNodesIds.add(c.source.toString());
-        connectedNodesIds.add(c.target.toString());
-      }
-    });
-    
-    fitView({
-      nodes: Array.from(connectedNodesIds).map(id => ({ id })),
-      duration: 600,
-      padding: 0.35
-    });
-  }, [originalData, fitView]);
 
   // Build Dynamic Flow Layout (Center focus with Prerequisites left, Dependents right)
   useEffect(() => {
@@ -270,14 +262,19 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
     const prereqs: string[] = [];
     const dependents: string[] = [];
 
+    const COLUMN_GAP = 340;
+    const ROW_GAP = 96;
+    const SPREAD_X = 460;
+    const SPREAD_Y = 115;
+
     if (hoveredNode) {
       connectedNodes.add(hoveredNode);
       const hNode = materias.find((x: any) => x.id.toString() === hoveredNode);
       if (hNode) {
         const peers = materias.filter((x: any) => x.nivel === hNode.nivel);
         const indexInLevel = peers.findIndex((x: any) => x.id === hNode.id);
-        hoveredOrigX = (hNode.nivel - 1) * 260;
-        hoveredOrigY = indexInLevel * 85 + 40;
+        hoveredOrigX = (hNode.nivel - 1) * COLUMN_GAP;
+        hoveredOrigY = indexInLevel * ROW_GAP + 50;
       }
 
       correlativas.forEach((c: any) => {
@@ -295,8 +292,8 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
       const peers = materias.filter((x: any) => x.nivel === m.nivel);
       const indexInLevel = peers.findIndex((x: any) => x.id === m.id);
       
-      const origX = (m.nivel - 1) * 260;
-      const origY = indexInLevel * 85 + 40;
+      const origX = (m.nivel - 1) * COLUMN_GAP;
+      const origY = indexInLevel * ROW_GAP + 50;
       let x = origX;
       let y = origY;
       
@@ -304,7 +301,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
       const isDimmed = hoveredNode !== null && !connectedNodes.has(idStr);
       const isHovered = hoveredNode === idStr;
 
-      // Dynamic layout alignment when focused
+      // Dynamic layout alignment when focused with wide generous spacing
       if (hoveredNode && !isDimmed) {
         if (isHovered) {
           x = hoveredOrigX;
@@ -312,13 +309,13 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         } else if (prereqs.includes(idStr)) {
           const idx = prereqs.indexOf(idStr);
           const total = prereqs.length;
-          x = hoveredOrigX - 310;
-          y = hoveredOrigY + (idx - (total - 1) / 2) * 90;
+          x = hoveredOrigX - SPREAD_X;
+          y = hoveredOrigY + (idx - (total - 1) / 2) * SPREAD_Y;
         } else if (dependents.includes(idStr)) {
           const idx = dependents.indexOf(idStr);
           const total = dependents.length;
-          x = hoveredOrigX + 310;
-          y = hoveredOrigY + (idx - (total - 1) / 2) * 90;
+          x = hoveredOrigX + SPREAD_X;
+          y = hoveredOrigY + (idx - (total - 1) / 2) * SPREAD_Y;
         }
       }
 
@@ -336,6 +333,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
           tipo: m.tipo,
           codigo: m.codigo,
           isPublic,
+          isDark,
           isHovered,
           isDimmed,
         },
@@ -368,7 +366,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         hidden: isDimmed,
         label: isHighlighted ? labelText : undefined,
         labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
-        labelBgStyle: { fill: bgFill, fillOpacity: 0.95, stroke: bgStroke, strokeWidth: 1.5 },
+        labelBgStyle: { fill: bgFill, fillOpacity: 0.98, stroke: bgStroke, strokeWidth: 1.5 },
         labelBgBorderRadius: 8,
         labelBgPadding: [8, 5],
         markerEnd: {
@@ -387,7 +385,23 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
 
     setNodes(newNodes);
     setEdges(newEdges);
-  }, [originalData, hoveredNode, isDark, setNodes, setEdges]);
+
+    // Reliable autocenter when node focus changes
+    const timer = setTimeout(() => {
+      if (hoveredNode) {
+        const clusterNodeIds = [hoveredNode, ...prereqs, ...dependents];
+        fitView({
+          nodes: clusterNodeIds.map((id) => ({ id })),
+          duration: 600,
+          padding: 0.35,
+        });
+      } else {
+        fitView({ duration: 600, padding: 0.1 });
+      }
+    }, 60);
+
+    return () => clearTimeout(timer);
+  }, [originalData, hoveredNode, isDark, isPublic, fitView, setNodes, setEdges]);
 
   // Search filtered matches
   const searchResults = useMemo(() => {
@@ -401,27 +415,24 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
     setSearchText(materia.nombre);
     setHoveredNode(materia.id.toString());
     setIsDropdownOpen(false);
-    centerNode(materia.id.toString());
   };
 
   const handleNodeClick = (_: any, node: Node) => {
     if (hoveredNode === node.id) {
       setHoveredNode(null);
       setSearchText('');
-      setTimeout(() => fitView({ duration: 600 }), 50);
     } else {
       setHoveredNode(node.id);
       setSearchText(node.data.label as string);
-      centerNode(node.id);
     }
   };
 
   return (
-    <div className="w-full h-full relative flex">
+    <div className="w-full h-full relative flex bg-slate-50 dark:bg-[#090D16]">
       {/* Top Omni-Search Box */}
       <div className="absolute top-4 left-4 z-30 w-72 sm:w-80 max-w-[calc(100vw-32px)]">
-        <div className="bg-surface-container/90 backdrop-blur-md border border-outline-variant rounded-2xl flex items-center px-3.5 py-2 shadow-xl focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
-          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
+        <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 rounded-2xl flex items-center px-3.5 py-2 shadow-xl focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+          <Search className="w-4 h-4 text-slate-400 shrink-0" />
           <input 
             ref={searchInputRef}
             type="text"
@@ -432,43 +443,38 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
             }}
             onFocus={() => setIsDropdownOpen(true)}
             placeholder="Buscar materia o sigla (ej. com, isc)..."
-            className="bg-transparent border-none outline-none w-full ml-2 text-xs font-mono text-on-surface placeholder:text-on-surface-variant/60"
+            className="bg-transparent border-none outline-none w-full ml-2 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
           />
-          {searchText ? (
+          {searchText && (
             <button 
               onClick={() => {
                 setSearchText('');
                 setHoveredNode(null);
-                fitView({ duration: 600 });
               }}
-              className="text-on-surface-variant hover:text-on-surface text-xs font-mono px-1"
+              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-mono px-1"
             >
               ✕
             </button>
-          ) : (
-            <span className="hidden sm:inline-block text-[9px] font-mono text-on-surface-variant bg-surface-container-lowest border border-outline-variant px-1.5 py-0.5 rounded">
-              ⌨️ Tipea
-            </span>
           )}
         </div>
         
         {/* Autocomplete Dropdown List */}
         {isDropdownOpen && searchText.trim() !== '' && (
-          <ul className="absolute top-full left-0 mt-1.5 w-full max-h-64 overflow-y-auto bg-surface-container border border-outline-variant rounded-2xl shadow-2xl flex flex-col py-1 z-40 hide-scrollbar">
+          <ul className="absolute top-full left-0 mt-1.5 w-full max-h-64 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-2xl flex flex-col py-1 z-40 hide-scrollbar">
             {searchResults.map((m: any) => (
               <li 
                 key={m.id}
                 onClick={() => handleSelectMateriaFromSearch(m)}
-                className="px-3.5 py-2.5 hover:bg-surface-container-high cursor-pointer flex items-center justify-between border-b border-outline-variant/40 last:border-0 transition-colors"
+                className="px-3.5 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between border-b border-slate-100 dark:border-slate-800/60 last:border-0 transition-colors"
               >
                 <div className="min-w-0 pr-2">
-                  <p className="text-xs font-bold text-on-surface truncate">{m.nombre}</p>
-                  <p className="text-[10px] font-mono text-on-surface-variant">{m.nivel}° Año</p>
+                  <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{m.nombre}</p>
+                  <p className="text-[10px] font-mono text-slate-400">{m.nivel}° Año</p>
                 </div>
                 <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded uppercase font-bold shrink-0 ${
                   m.estado === 'aprobada' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' :
                   m.estado === 'cursando' ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' :
-                  m.estado === 'regular' ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-surface-container-lowest text-on-surface-variant'
+                  m.estado === 'regular' ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                 }`}>
                   {m.estado || 'Pendiente'}
                 </span>
@@ -476,7 +482,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
             ))}
               
             {searchResults.length === 0 && (
-              <li className="px-4 py-3 font-mono text-xs text-on-surface-variant text-center">
+              <li className="px-4 py-3 font-mono text-xs text-slate-400 text-center">
                 Sin coincidencias para "{searchText}"
               </li>
             )}
@@ -495,12 +501,11 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         onPaneClick={() => {
           setHoveredNode(null);
           setSearchText('');
-          fitView({ duration: 600 });
         }}
         nodeTypes={nodeTypes}
         fitView
         colorMode={isDark ? "dark" : "light"}
-        className="bg-background"
+        className="w-full h-full"
         minZoom={0.15}
         maxZoom={2}
         proOptions={{ hideAttribution: true }}
@@ -531,7 +536,7 @@ export default function SubjectGraph({ isPublic = false }: { isPublic?: boolean 
   }, [isPublic]);
 
   return (
-    <div className="w-full h-full min-h-[550px] lg:border border-outline-variant lg:rounded-2xl overflow-hidden bg-background relative">
+    <div className="w-full h-full min-h-[550px] lg:border border-slate-200/80 dark:border-slate-800/80 lg:rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#090D16] relative">
       {loading && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/90 backdrop-blur-sm">
           <PageLoading 
@@ -547,4 +552,5 @@ export default function SubjectGraph({ isPublic = false }: { isPublic?: boolean 
     </div>
   );
 }
+
 

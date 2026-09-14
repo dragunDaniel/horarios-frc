@@ -139,7 +139,7 @@ export default function HorizontalMap() {
     };
 
     electivas.forEach((e) => {
-      const cr = e.creditos || 3;
+      const cr = (e.creditos && e.creditos > 0) ? e.creditos : (e.nombre.toLowerCase().includes("backend") ? 4 : 3);
       const nivel = e.nivel;
       if (electivasCreditosPorNivel[nivel] && e.estado === "aprobada") {
         electivasCreditosPorNivel[nivel].aprobados += cr;
@@ -199,7 +199,7 @@ export default function HorizontalMap() {
       const reqCreditos = CREDITOS_REQ_POR_NIVEL[y] || 0;
       const creditosAprobados = yearElectivas
         .filter((m) => m.estado === "aprobada")
-        .reduce((sum, m) => sum + (m.creditos || 3), 0);
+        .reduce((sum, m) => sum + ((m.creditos && m.creditos > 0) ? m.creditos : (m.nombre.toLowerCase().includes("backend") ? 4 : 3)), 0);
       const creditosComputables = Math.min(creditosAprobados, reqCreditos);
 
       const obligatoriasTotal = yearObligatorias.length;
@@ -645,7 +645,7 @@ export default function HorizontalMap() {
 
               {isElectiva ? (
                 <span className="font-mono text-[10px] font-bold text-purple-600 dark:text-purple-400 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded-lg">
-                  +{subject.creditos || 3} cr
+                  +{(subject.creditos && subject.creditos > 0) ? subject.creditos : (subject.nombre.toLowerCase().includes("backend") ? 4 : 3)} cr
                 </span>
               ) : (
                 <span className="font-mono text-[10px] text-on-surface-variant bg-surface-container border border-slate-200/60 dark:border-slate-800/60 px-2 py-0.5 rounded-lg">
