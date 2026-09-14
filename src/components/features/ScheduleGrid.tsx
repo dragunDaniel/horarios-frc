@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
-import { Calendar, Clock, MapPin, List, User, Sparkles, ChevronLeft, ChevronRight, Layers } from "lucide-react";
+import { useEffect, useState, useMemo, useRef } from "react";
+import { Calendar, Clock, MapPin, List, User, Sparkles, ChevronLeft, ChevronRight, Layers, Share2, Download } from "lucide-react";
 import { getSubjectColors } from "@/lib/colors";
 import { ScheduleGridSkeleton } from "@/components/ui/LoadingState";
+import ScheduleExportModal from "./ScheduleExportModal";
 
 interface ScheduleBlock {
   materia: string;
@@ -19,6 +20,8 @@ export default function ScheduleGrid() {
   const [blocks, setBlocks] = useState<ScheduleBlock[]>([]);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState<"grid" | "day" | "week">("grid");
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const gridContainerRef = useRef<HTMLDivElement>(null);
 
   // Determine current UTN day (1=Dom, 2=Lun, 3=Mar, 4=Mie, 5=Jue, 6=Vie, 7=Sab)
   const currentJsDay = new Date().getDay();
@@ -106,12 +109,12 @@ export default function ScheduleGrid() {
           </p>
         </div>
 
-        {/* View Mode Segmented Switcher */}
+        {/* View Mode Segmented Switcher & Action Buttons */}
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex bg-surface-container p-1 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-inner self-start sm:self-auto w-full sm:w-auto">
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex-1 sm:flex-none px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 sm:flex-none px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-primary text-white shadow-md shadow-blue-500/20"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -122,7 +125,7 @@ export default function ScheduleGrid() {
 
             <button
               onClick={() => setViewMode("day")}
-              className={`flex-1 sm:flex-none px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 sm:flex-none px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "day"
                   ? "bg-primary text-white shadow-md shadow-blue-500/20"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -133,7 +136,7 @@ export default function ScheduleGrid() {
 
             <button
               onClick={() => setViewMode("week")}
-              className={`flex-1 sm:flex-none px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 sm:flex-none px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "week"
                   ? "bg-primary text-white shadow-md shadow-blue-500/20"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -142,6 +145,17 @@ export default function ScheduleGrid() {
               <List className="w-3.5 h-3.5" /> <span>Lista</span>
             </button>
           </div>
+
+          {/* Export / Share Button */}
+          <button
+            type="button"
+            onClick={() => setIsExportModalOpen(true)}
+            className="inline-flex items-center gap-1.5 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary px-3 py-2 rounded-xl font-mono text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Exportar / Compartir</span>
+            <span className="sm:hidden">Exportar</span>
+          </button>
 
           <a
             href="/dashboard/configurar-horario"
@@ -153,9 +167,11 @@ export default function ScheduleGrid() {
         </div>
       </div>
 
-      {/* VIEW MODE 1: 7-COLUMN FULL CALENDAR GRID (Default Hero) */}
-      {viewMode === "grid" && (
-        <div className="flex-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl overflow-hidden shadow-sm overflow-x-auto hide-scrollbar relative">
+      {/* Main Schedule Container to Snapshot */}
+      <div ref={gridContainerRef} className="flex-1 flex flex-col min-h-0 overflow-hidden bg-transparent">
+        {/* VIEW MODE 1: 7-COLUMN FULL CALENDAR GRID (Default Hero) */}
+        {viewMode === "grid" && (
+          <div className="flex-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl overflow-hidden shadow-sm overflow-x-auto hide-scrollbar relative">
           <div className="min-w-[800px] h-full flex flex-col">
             {/* Header Columns */}
             <div className="grid grid-cols-7 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface-container z-20 sticky top-0">
@@ -402,6 +418,18 @@ export default function ScheduleGrid() {
           )}
         </div>
       )}
+      </div>
+
+      {/* Export & Share Modal */}
+      <ScheduleExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        blocks={blocks}
+        viewMode={viewMode}
+        selectedDay={selectedDay}
+        gridElementRef={gridContainerRef}
+      />
     </div>
   );
 }
+

@@ -191,10 +191,19 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [searchText, setSearchText] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const [isDark, setIsDark] = useState(true);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { fitView } = useReactFlow();
+
+  // Search filtered matches
+  const searchResults = useMemo(() => {
+    if (!originalData?.materias || !searchText.trim()) return [];
+    return originalData.materias.filter((m: any) => 
+      matchesAcronymOrText(m.nombre, m.codigo?.toString(), searchText)
+    );
+  }, [originalData, searchText]);
 
   // Robust theme observer to keep ReactFlow canvas 100% in sync with Light/Dark mode
   useEffect(() => {
@@ -214,38 +223,76 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
     return () => observer.disconnect();
   }, []);
 
-  // Global keypress listener: type anywhere to search
+  const handleSelectMateriaFromSearch = useCallback((materia: any) => {
+    if (!materia) return;
+    setSearchText(materia.nombre);
+    setHoveredNode(materia.id.toString());
+    setIsDropdownOpen(false);
+  }, []);
+
+  // Global keypress listener: type anywhere to search, navigate with arrows, and select with Enter
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+      const isInputActive = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+
+      if (e.key === "ArrowDown") {
+        if (searchResults.length > 0) {
+          e.preventDefault();
+          setSelectedIndex((prev) => Math.min(prev + 1, searchResults.length - 1));
+          setIsDropdownOpen(true);
+        }
         return;
       }
 
+      if (e.key === "ArrowUp") {
+        if (searchResults.length > 0) {
+          e.preventDefault();
+          setSelectedIndex((prev) => Math.max(prev - 1, 0));
+          setIsDropdownOpen(true);
+        }
+        return;
+      }
+
+      if (e.key === "Enter") {
+        if (isDropdownOpen && searchResults.length > 0) {
+          e.preventDefault();
+          const targetMateria = searchResults[selectedIndex] || searchResults[0];
+          handleSelectMateriaFromSearch(targetMateria);
+        }
+        return;
+      }
+
+      if (e.key === "Escape") {
+        setIsDropdownOpen(false);
+        setHoveredNode(null);
+        setSearchText('');
+        return;
+      }
+
+      if (isInputActive) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       if (e.key.length === 1 && !e.key.match(/[\x00-\x1F]/)) {
         if (searchInputRef.current) {
           searchInputRef.current.focus();
           setSearchText((prev) => prev + e.key);
+          setSelectedIndex(0);
           setIsDropdownOpen(true);
         }
       } else if (e.key === "Backspace") {
         if (searchInputRef.current) {
           searchInputRef.current.focus();
           setSearchText((prev) => prev.slice(0, -1));
+          setSelectedIndex(0);
           setIsDropdownOpen(true);
         }
-      } else if (e.key === "Escape") {
-        setIsDropdownOpen(false);
-        setHoveredNode(null);
-        setSearchText('');
       }
     };
 
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
-  }, []);
+  }, [searchResults, selectedIndex, isDropdownOpen, handleSelectMateriaFromSearch]);
 
   const onConnect = useCallback((params: any) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
@@ -403,20 +450,6 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
     return () => clearTimeout(timer);
   }, [originalData, hoveredNode, isDark, isPublic, fitView, setNodes, setEdges]);
 
-  // Search filtered matches
-  const searchResults = useMemo(() => {
-    if (!originalData?.materias || !searchText.trim()) return [];
-    return originalData.materias.filter((m: any) => 
-      matchesAcronymOrText(m.nombre, m.codigo?.toString(), searchText)
-    );
-  }, [originalData, searchText]);
-
-  const handleSelectMateriaFromSearch = (materia: any) => {
-    setSearchText(materia.nombre);
-    setHoveredNode(materia.id.toString());
-    setIsDropdownOpen(false);
-  };
-
   const handleNodeClick = (_: any, node: Node) => {
     if (hoveredNode === node.id) {
       setHoveredNode(null);
@@ -439,6 +472,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
             value={searchText}
             onChange={(e) => {
               setSearchText(e.target.value);
+              setSelectedIndex(0);
               setIsDropdownOpen(true);
             }}
             onFocus={() => setIsDropdownOpen(true)}
@@ -450,6 +484,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
               onClick={() => {
                 setSearchText('');
                 setHoveredNode(null);
+                setSelectedIndex(0);
               }}
               className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-mono px-1"
             >
@@ -458,28 +493,45 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
           )}
         </div>
         
-        {/* Autocomplete Dropdown List */}
+        {/* Autocomplete Dropdown List with Keyboard Support */}
         {isDropdownOpen && searchText.trim() !== '' && (
           <ul className="absolute top-full left-0 mt-1.5 w-full max-h-64 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-2xl flex flex-col py-1 z-40 hide-scrollbar">
-            {searchResults.map((m: any) => (
-              <li 
-                key={m.id}
-                onClick={() => handleSelectMateriaFromSearch(m)}
-                className="px-3.5 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer flex items-center justify-between border-b border-slate-100 dark:border-slate-800/60 last:border-0 transition-colors"
-              >
-                <div className="min-w-0 pr-2">
-                  <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{m.nombre}</p>
-                  <p className="text-[10px] font-mono text-slate-400">{m.nivel}° Año</p>
-                </div>
-                <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded uppercase font-bold shrink-0 ${
-                  m.estado === 'aprobada' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' :
-                  m.estado === 'cursando' ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' :
-                  m.estado === 'regular' ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
-                }`}>
-                  {m.estado || 'Pendiente'}
-                </span>
-              </li>
-            ))}
+            {searchResults.map((m: any, idx: number) => {
+              const isItemFocused = idx === selectedIndex;
+              return (
+                <li 
+                  key={m.id}
+                  onClick={() => handleSelectMateriaFromSearch(m)}
+                  onMouseEnter={() => setSelectedIndex(idx)}
+                  className={`px-3.5 py-2.5 cursor-pointer flex items-center justify-between border-b border-slate-100 dark:border-slate-800/60 last:border-0 transition-colors ${
+                    isItemFocused 
+                      ? 'bg-primary/10 border-l-4 border-l-primary text-primary font-bold dark:bg-primary/20' 
+                      : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <div className="min-w-0 pr-2">
+                    <p className={`text-xs truncate ${isItemFocused ? 'text-primary font-bold' : 'text-slate-900 dark:text-slate-100 font-semibold'}`}>
+                      {m.nombre}
+                    </p>
+                    <p className="text-[10px] font-mono text-slate-400">{m.nivel}° Año</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {isItemFocused && (
+                      <span className="text-[9px] font-mono font-bold text-primary bg-primary/15 border border-primary/30 px-1.5 py-0.5 rounded">
+                        ↵ Enter
+                      </span>
+                    )}
+                    <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded uppercase font-bold ${
+                      m.estado === 'aprobada' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' :
+                      m.estado === 'cursando' ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' :
+                      m.estado === 'regular' ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                    }`}>
+                      {m.estado || 'Pendiente'}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
               
             {searchResults.length === 0 && (
               <li className="px-4 py-3 font-mono text-xs text-slate-400 text-center">

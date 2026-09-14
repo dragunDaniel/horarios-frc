@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
           m.creditos,
           'pendiente' as estado
         FROM materias m
-        WHERE m.plan_id = 1 AND (m.activa = 1 OR m.activa IS NULL)
+        WHERE (m.plan_id = 1 OR m.plan_id IS NULL) AND (m.activa = 1 OR m.activa IS NULL)
         ORDER BY m.nivel ASC, m.tipo DESC, m.nombre ASC
       `).all();
 
@@ -36,8 +36,8 @@ export async function GET(req: NextRequest) {
 
       return NextResponse.json({
         isPublic: true,
-        materias,
-        correlativas
+        materias: materias || [],
+        correlativas: correlativas || []
       });
     }
 

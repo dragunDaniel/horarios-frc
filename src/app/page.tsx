@@ -114,70 +114,84 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Live Interactive Graph Showcase */}
-        <section className="w-full flex flex-col items-center text-left">
-          <div className="w-full mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-2 h-2 rounded-full bg-cyan-500 animate-ping" />
-                <span className="font-mono text-[10px] uppercase font-bold text-cyan-600 dark:text-cyan-400">
-                  Previsualización en Vivo
-                </span>
-              </div>
-              <h2 className="text-lg sm:text-2xl font-bold text-on-surface">
-                Árbol Dinámico de Correlativas — Plan 2023
-              </h2>
-              <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5">
-                Haz clic en cualquier materia para ver dependencias o escribe directamente una sigla (<code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">com</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">isc</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">aed</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">ssl</code>).
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-on-surface-variant bg-surface-container px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                <MousePointerClick className="w-3.5 h-3.5 text-primary" /> Interactivo
-              </span>
-            </div>
-          </div>
-
-          {/* Interactive Graph Box */}
-          <div className="w-full h-[520px] sm:h-[580px] rounded-3xl border border-slate-200/80 dark:border-slate-800/80 overflow-hidden shadow-2xl bg-white/50 dark:bg-slate-950/70 backdrop-blur-md relative group">
-            <SubjectGraph isPublic={true} />
-          </div>
-        </section>
-
         {/* Feature Highlights Grid */}
-        <section className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <section className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
           
-          <div className="bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200 space-y-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3">
+          <div className="group bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-primary/50 hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/15 transition-all" />
+            <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm">
               <Network className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-sm text-on-surface">Grafo con Búsqueda por Siglas</h3>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Encuentra materias escribiendo su abreviatura (<code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">com</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">isc</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">aed</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">ssl</code>, <code className="text-primary bg-surface-container px-1 py-0.5 rounded font-mono">so</code>) y visualiza correlativas al instante.
+            <h3 className="font-bold text-sm sm:text-base text-on-surface group-hover:text-primary transition-colors">
+              Grafo con Búsqueda Rápida
+            </h3>
+            <p className="text-xs text-on-surface-variant leading-relaxed mt-1.5">
+              Encuentra materias escribiendo siglas (<code className="text-primary bg-primary/10 px-1 py-0.5 rounded font-mono font-semibold">com</code>, <code className="text-primary bg-primary/10 px-1 py-0.5 rounded font-mono font-semibold">isc</code>, <code className="text-primary bg-primary/10 px-1 py-0.5 rounded font-mono font-semibold">ssl</code>) y navega con flechas y Enter.
             </p>
           </div>
 
-          <div className="bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-200 space-y-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mb-3">
+          <div className="group bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/15 transition-all" />
+            <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mb-4 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-sm">
               <Calendar className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-sm text-on-surface">Armador Sin Superposiciones</h3>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Inscríbete en comisiones con detección automática de choques horarios y conoce las aulas asignadas para cada día de la semana.
+            <h3 className="font-bold text-sm sm:text-base text-on-surface group-hover:text-emerald-500 transition-colors">
+              Grilla Semanal & Aulas
+            </h3>
+            <p className="text-xs text-on-surface-variant leading-relaxed mt-1.5">
+              Consulta tus horarios por día o en grilla completa de 7 columnas con la ubicación física y aula asignada para cada cursada.
             </p>
           </div>
 
-          <div className="bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-500/40 hover:-translate-y-0.5 transition-all duration-200 space-y-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500 mb-3">
+          <div className="group bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-purple-500/50 hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 rounded-full blur-2xl group-hover:bg-purple-500/15 transition-all" />
+            <div className="w-11 h-11 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500 mb-4 group-hover:scale-110 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300 shadow-sm">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-sm text-on-surface">Conexión con Compañeros</h3>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Comparte tu cursada mediante código QR temporal con tus amigos de comisión para armar grupos de estudio fácilmente.
+            <h3 className="font-bold text-sm sm:text-base text-on-surface group-hover:text-purple-500 transition-colors">
+              Exportar & Compartir
+            </h3>
+            <p className="text-xs text-on-surface-variant leading-relaxed mt-1.5">
+              Exporta tu horario en formato PNG, JPG o PDF de alta calidad y compártelo directo a WhatsApp o correo con un solo toque.
             </p>
           </div>
 
+          <div className="group bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-cyan-500/50 hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/15 transition-all" />
+            <div className="w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500 mb-4 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300 shadow-sm">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <h3 className="font-bold text-sm sm:text-base text-on-surface group-hover:text-cyan-500 transition-colors">
+              Progreso Académico
+            </h3>
+            <p className="text-xs text-on-surface-variant leading-relaxed mt-1.5">
+              Monitorea materias aprobadas, regulares y créditos electivos del Plan 2023 con cálculo exacto de avance hacia el título.
+            </p>
+          </div>
+
+        </section>
+
+        {/* Quick Preview Callout */}
+        <section className="w-full bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-cyan-500/10 border border-primary/20 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 backdrop-blur-md hover:border-primary/40 transition-all">
+          <div className="text-left space-y-1">
+            <div className="inline-flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase tracking-wider">
+              <Network className="w-4 h-4" /> Exploración Sin Registro
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold text-on-surface">
+              ¿Quieres ver las correlativas oficiales antes de ingresar?
+            </h2>
+            <p className="text-xs sm:text-sm text-on-surface-variant max-w-xl">
+              Accede al visualizador completo del Plan 2023 para consultar prerrequisitos y materias que habilita cada asignatura.
+            </p>
+          </div>
+
+          <Link
+            href="/plan"
+            className="shrink-0 flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold text-xs sm:text-sm py-3 px-5 rounded-2xl shadow-md shadow-blue-500/20 active:scale-95 transition-all group"
+          >
+            <span>Ver Árbol de Correlativas</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </section>
 
       </main>
