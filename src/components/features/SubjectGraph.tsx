@@ -105,52 +105,73 @@ function matchesAcronymOrText(subjectName: string, subjectCode: string | undefin
 const CustomSubjectNode = ({ data, selected }: any) => {
   const isHovered = data.isHovered;
   const isDimmed = data.isDimmed;
-  const estado = data.estado || "pendiente";
+  const isPublic = data.isPublic;
+  const estado = isPublic ? "publico" : (data.estado || "pendiente");
   const isSelected = selected || isHovered;
 
-  let badgeBorder = "border-outline-variant";
-  let badgeBg = "bg-surface-container-lowest";
-  let statusText = "text-on-surface-variant";
+  let badgeBorder = "border-slate-200 dark:border-slate-800/80";
+  let badgeBg = "bg-white dark:bg-slate-900/90";
+  let statusBadge = null;
   let glowEffect = "";
 
-  if (estado === "aprobada") {
-    badgeBorder = "border-emerald-500/60";
-    badgeBg = "bg-emerald-500/10";
-    statusText = "text-emerald-500 font-bold";
-    glowEffect = isSelected ? "shadow-[0_0_16px_rgba(16,185,129,0.35)] border-emerald-400" : "";
-  } else if (estado === "cursando") {
-    badgeBorder = "border-cyan-500/60";
-    badgeBg = "bg-cyan-500/10";
-    statusText = "text-cyan-500 font-bold";
-    glowEffect = isSelected ? "shadow-[0_0_16px_rgba(6,182,212,0.35)] border-cyan-400" : "";
-  } else if (estado === "regular") {
-    badgeBorder = "border-amber-500/60";
-    badgeBg = "bg-amber-500/10";
-    statusText = "text-amber-500 font-bold";
-    glowEffect = isSelected ? "shadow-[0_0_16px_rgba(245,158,11,0.35)] border-amber-400" : "";
-  } else if (isSelected) {
+  if (!isPublic) {
+    if (estado === "aprobada") {
+      badgeBorder = "border-emerald-500/50 dark:border-emerald-500/40";
+      badgeBg = "bg-emerald-500/5 dark:bg-emerald-950/25";
+      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(16,185,129,0.35)] border-emerald-500" : "";
+      statusBadge = (
+        <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
+          Aprobada
+        </span>
+      );
+    } else if (estado === "cursando") {
+      badgeBorder = "border-cyan-500/50 dark:border-cyan-500/40";
+      badgeBg = "bg-cyan-500/5 dark:bg-cyan-950/25";
+      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(6,182,212,0.35)] border-cyan-500" : "";
+      statusBadge = (
+        <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold shrink-0">
+          Cursando
+        </span>
+      );
+    } else if (estado === "regular") {
+      badgeBorder = "border-amber-500/50 dark:border-amber-500/40";
+      badgeBg = "bg-amber-500/5 dark:bg-amber-950/25";
+      glowEffect = isSelected ? "shadow-[0_0_18px_rgba(245,158,11,0.35)] border-amber-500" : "";
+      statusBadge = (
+        <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold shrink-0">
+          Regular
+        </span>
+      );
+    } else {
+      statusBadge = (
+        <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 shrink-0">
+          Pendiente
+        </span>
+      );
+    }
+  }
+
+  if (isSelected && !glowEffect) {
     badgeBorder = "border-primary";
-    glowEffect = "shadow-[0_0_16px_rgba(59,130,246,0.3)]";
+    glowEffect = "shadow-[0_0_18px_rgba(59,130,246,0.35)]";
   }
 
   return (
     <div 
-      className={`px-3 py-2.5 rounded-2xl border ${badgeBg} ${badgeBorder} ${glowEffect} ${
+      className={`w-[210px] h-[66px] px-3.5 py-2.5 rounded-xl border ${badgeBg} ${badgeBorder} ${glowEffect} ${
         isDimmed ? 'opacity-20 pointer-events-none' : 'opacity-100'
-      } transition-all duration-300 shadow-sm backdrop-blur-md flex flex-col justify-center min-w-[190px] max-w-[220px] select-none`}
+      } transition-all duration-300 shadow-sm backdrop-blur-md flex flex-col justify-between select-none relative`}
     >
       <Handle type="target" position={Position.Left} className="!w-2 !h-2 !bg-primary !border-none" />
       
-      <div className="flex items-center justify-between gap-1 mb-1">
-        <span className="font-mono text-[9px] text-on-surface-variant uppercase font-semibold">
+      <div className="flex items-center justify-between gap-1">
+        <span className="font-mono text-[9px] text-slate-500 dark:text-slate-400 uppercase font-semibold">
           {data.nivel ? `${data.nivel}º Año` : 'Materia'}
         </span>
-        <span className={`font-mono text-[9px] uppercase px-1.5 py-0.2 rounded ${statusText}`}>
-          {estado}
-        </span>
+        {statusBadge}
       </div>
 
-      <div className="font-body-sm font-bold text-on-surface text-xs leading-tight line-clamp-2">
+      <div className="font-sans font-bold text-slate-900 dark:text-slate-100 text-[11px] leading-tight line-clamp-2">
         {data.label}
       </div>
 
@@ -314,6 +335,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
           estado: m.estado,
           tipo: m.tipo,
           codigo: m.codigo,
+          isPublic,
           isHovered,
           isDimmed,
         },
@@ -335,8 +357,8 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         : (isApprovedReq ? 'Requiere Aprobada' : 'Requiere Regular');
       
       const baseStroke = isDark ? '#334155' : '#cbd5e1';
-      const bgFill = isDark ? '#0F131C' : '#ffffff';
-      const bgStroke = isDark ? '#1E293B' : '#e2e8f0';
+      const bgFill = isDark ? '#090d16' : '#ffffff';
+      const bgStroke = isDark ? (isApprovedReq ? '#059669' : '#d97706') : (isApprovedReq ? '#10b981' : '#f59e0b');
 
       return {
         id: edgeId,
@@ -346,9 +368,9 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         hidden: isDimmed,
         label: isHighlighted ? labelText : undefined,
         labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
-        labelBgStyle: { fill: bgFill, fillOpacity: 0.95, stroke: bgStroke },
-        labelBgBorderRadius: 6,
-        labelBgPadding: [6, 4],
+        labelBgStyle: { fill: bgFill, fillOpacity: 0.95, stroke: bgStroke, strokeWidth: 1.5 },
+        labelBgBorderRadius: 8,
+        labelBgPadding: [8, 5],
         markerEnd: {
           type: MarkerType.ArrowClosed,
           color: isHighlighted ? highlightColor : baseStroke,

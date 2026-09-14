@@ -251,10 +251,10 @@ export default function ConfigurarHorarioPage() {
       <div className="flex-1 flex flex-col lg:flex-row gap-3 sm:gap-4 overflow-hidden min-h-0">
         
         {/* Left Panel: Buscador y Lista de Materias */}
-        <div className="w-full lg:w-[360px] xl:w-[400px] flex flex-col bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm shrink-0 h-[38vh] lg:h-full">
+        <div className="w-full lg:w-[360px] xl:w-[400px] flex flex-col bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden shadow-sm shrink-0 h-[38vh] lg:h-full">
           
           {/* Search & Level Tabs */}
-          <div className="p-3 border-b border-outline-variant bg-surface-container shrink-0 space-y-2">
+          <div className="p-3 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface-container shrink-0 space-y-2">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
               <input
@@ -262,7 +262,7 @@ export default function ConfigurarHorarioPage() {
                 placeholder="Buscar materia o sigla (ej. com, isc)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-9 pr-8 py-2 text-xs font-body-sm text-on-surface focus:border-primary focus:outline-none transition-colors"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 rounded-xl pl-9 pr-8 py-2 text-xs font-body-sm text-on-surface focus:border-primary focus:outline-none transition-colors"
               />
               {searchTerm && (
                 <button
@@ -281,7 +281,7 @@ export default function ConfigurarHorarioPage() {
                 className={`px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold whitespace-nowrap transition-colors border ${
                   selectedYear === null
                     ? "bg-primary text-white border-primary shadow-sm"
-                    : "bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-high"
+                    : "bg-white dark:bg-slate-950 text-on-surface-variant border-slate-200/80 dark:border-slate-800/80 hover:bg-surface-container-high"
                 }`}
               >
                 Todos
@@ -293,7 +293,7 @@ export default function ConfigurarHorarioPage() {
                   className={`px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold whitespace-nowrap transition-colors border ${
                     selectedYear === year
                       ? "bg-primary text-white border-primary shadow-sm"
-                      : "bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-high"
+                      : "bg-white dark:bg-slate-950 text-on-surface-variant border-slate-200/80 dark:border-slate-800/80 hover:bg-surface-container-high"
                   }`}
                 >
                   {year}º
@@ -322,12 +322,12 @@ export default function ConfigurarHorarioPage() {
                     className={`w-full text-left p-3 rounded-xl transition-all flex items-center justify-between gap-2 border ${
                       isSelected
                         ? "bg-primary/10 border-primary shadow-sm ring-1 ring-primary/20"
-                        : "bg-surface-container-lowest hover:bg-surface-container border-outline-variant/60"
+                        : "bg-white/80 dark:bg-slate-900/80 hover:bg-surface-container border-slate-200/60 dark:border-slate-800/60"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <span className="font-mono text-[9px] text-on-surface-variant bg-surface-container px-1.5 py-0.2 rounded border border-outline-variant/50">
+                        <span className="font-mono text-[9px] text-on-surface-variant bg-surface-container px-1.5 py-0.2 rounded border border-slate-200/50 dark:border-slate-800/50">
                           {m.nivel}º Año
                         </span>
                         {m.tipo === "electiva" && (
@@ -360,7 +360,7 @@ export default function ConfigurarHorarioPage() {
         </div>
 
         {/* Right Panel: Detalle de la materia seleccionada y sus comisiones */}
-        <div className="flex-1 bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-y-auto p-4 sm:p-6 shadow-sm flex flex-col hide-scrollbar">
+        <div className="flex-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-y-auto p-4 sm:p-6 shadow-sm flex flex-col hide-scrollbar">
           {!selectedMateria ? (
             <div className="h-full flex flex-col items-center justify-center font-mono text-xs text-on-surface-variant text-center p-8 gap-2">
               <Sparkles className="w-8 h-8 text-on-surface-variant/40" />
@@ -418,7 +418,7 @@ export default function ConfigurarHorarioPage() {
                               ? "bg-primary/5 border-primary/60 shadow-sm ring-1 ring-primary/20"
                               : conflict
                                 ? "bg-amber-500/5 border-amber-500/30"
-                                : "bg-surface-container border-outline-variant hover:border-outline"
+                                : "bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-700/60 hover:border-primary/40"
                           }`}
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
@@ -481,7 +481,7 @@ export default function ConfigurarHorarioPage() {
                           )}
 
                           {/* Day-by-Day Schedule Blocks */}
-                          <div className="pt-2 border-t border-outline-variant/40">
+                          <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
                             <span className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider block mb-1.5">
                               Horarios y Aulas Asignadas:
                             </span>
@@ -494,7 +494,7 @@ export default function ConfigurarHorarioPage() {
                                 c.horarios.map((h: any, i: number) => (
                                   <div
                                     key={i}
-                                    className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between font-mono text-xs"
+                                    className="p-2.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between font-mono text-xs shadow-xs"
                                   >
                                     <span className="font-bold text-on-surface">{mapDiaString(h.dia_semana)}</span>
                                     <div className="flex items-center gap-1.5">
