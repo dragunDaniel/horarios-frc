@@ -29,7 +29,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ user
 
     if (permiso.comparte_horario) {
       const { results } = await db.prepare(`
-        SELECT m.nombre as materia, m.tipo, c.docente, c.aula_oficial, b.dia_semana, b.hora_inicio, b.hora_fin
+        SELECT m.nombre as materia, m.tipo, c.docente, COALESCE(b.aula, c.aula_oficial) as aula_oficial, b.dia_semana, b.hora_inicio, b.hora_fin
         FROM inscripciones i
         JOIN comisiones c ON i.comision_id = c.id
         JOIN materias m ON c.materia_id = m.id

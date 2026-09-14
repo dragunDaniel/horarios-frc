@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
         m.nombre as materia,
         m.tipo,
         c.docente,
-        c.aula_oficial,
+        COALESCE(b.aula, c.aula_oficial) as aula_oficial,
         b.dia_semana,
         b.hora_inicio,
         b.hora_fin

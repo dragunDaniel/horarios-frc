@@ -97,6 +97,7 @@ CREATE TABLE bloques_horarios (
     dia_semana    INTEGER NOT NULL CHECK (dia_semana BETWEEN 1 AND 7),  -- 1=domingo .. 7=sabado
     hora_inicio   TEXT NOT NULL,   -- "HH:MM"
     hora_fin      TEXT NOT NULL,
+    aula          TEXT,            -- Aula fisica especifica para este dia/bloque
     CHECK (hora_fin > hora_inicio)
 );
 CREATE INDEX idx_bloques_comision ON bloques_horarios(comision_id);

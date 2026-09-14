@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
 
     // Obtener los bloques horarios de esas comisiones
     const { results: bloques } = await db.prepare(`
-      SELECT b.id, b.comision_id, b.dia_semana, b.hora_inicio, b.hora_fin
+      SELECT b.id, b.comision_id, b.dia_semana, b.hora_inicio, b.hora_fin, COALESCE(b.aula, c.aula_oficial) as aula
       FROM bloques_horarios b
       JOIN comisiones c ON b.comision_id = c.id
       JOIN materias m ON c.materia_id = m.id
