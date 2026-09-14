@@ -27,7 +27,7 @@ export default function DualAcademicoView() {
           onClick={() => setView("map")}
           className={`px-4 py-2 font-mono text-xs font-bold rounded-full transition-all flex items-center gap-2 ${
             view === 'map' 
-              ? 'bg-primary text-background shadow-md' 
+              ? 'bg-primary text-white shadow-md' 
               : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-high'
           }`}
         >
@@ -38,7 +38,7 @@ export default function DualAcademicoView() {
           onClick={() => setView("graph")}
           className={`px-4 py-2 font-mono text-xs font-bold rounded-full transition-all flex items-center gap-2 ${
             view === 'graph' 
-              ? 'bg-primary text-background shadow-md' 
+              ? 'bg-primary text-white shadow-md' 
               : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-high'
           }`}
         >
