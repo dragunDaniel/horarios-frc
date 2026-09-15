@@ -16,7 +16,7 @@ import {
   MarkerType
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { Search, Network, CheckCircle2, Clock, Hourglass, Lock, Sparkles, BookOpen } from 'lucide-react';
+import { Search, Network, CheckCircle2, Clock, Hourglass, Lock, Sparkles, BookOpen, ZoomIn, ZoomOut, Crosshair } from 'lucide-react';
 import { PageLoading } from '@/components/ui/LoadingState';
 
 // Acronym and alias dictionary for smart academic search
@@ -195,7 +195,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
   const [isDark, setIsDark] = useState(true);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const { fitView } = useReactFlow();
+  const { fitView, zoomIn, zoomOut } = useReactFlow();
 
   // Search filtered matches
   const searchResults = useMemo(() => {
@@ -564,6 +564,43 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
       >
         <Background gap={24} size={1} color={isDark ? "#1E293B" : "#cbd5e1"} />
       </ReactFlow>
+
+      {/* Floating Canvas Controls (Especially crucial for mobile touch navigation) */}
+      <div className="absolute bottom-20 lg:bottom-6 right-4 z-30 flex items-center gap-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xl select-none">
+        <button
+          type="button"
+          onClick={() => zoomOut({ duration: 300 })}
+          className="w-9 h-9 flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-all font-bold cursor-pointer"
+          title="Alejar vista"
+        >
+          <ZoomOut className="w-4 h-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => zoomIn({ duration: 300 })}
+          className="w-9 h-9 flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-all font-bold cursor-pointer"
+          title="Acercar vista"
+        >
+          <ZoomIn className="w-4 h-4" />
+        </button>
+
+        <div className="w-px h-5 bg-slate-200 dark:border-slate-800 mx-0.5" />
+
+        <button
+          type="button"
+          onClick={() => {
+            setHoveredNode(null);
+            setSearchText('');
+            fitView({ duration: 500, padding: 0.15 });
+          }}
+          className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-primary hover:bg-primary/90 text-white font-mono text-xs font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+          title="Centrar todo el árbol"
+        >
+          <Crosshair className="w-3.5 h-3.5" />
+          <span>Centrar</span>
+        </button>
+      </div>
     </div>
   );
 };

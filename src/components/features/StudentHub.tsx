@@ -227,18 +227,23 @@ export default function StudentHub() {
                   Sin materias agendadas para este día.
                 </div>
               ) : (
-                selectedDayClasses.slice(0, 2).map((item, idx) => (
+                selectedDayClasses.slice(0, 3).map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-2xl bg-surface-container/70 border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-2xl bg-surface-container/80 border border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-2.5 shadow-xs"
                   >
                     <div className="min-w-0 flex-1">
                       <h5 className="font-bold text-xs text-on-surface truncate">
                         {item.materia}
                       </h5>
-                      <p className="font-mono text-[10px] text-on-surface-variant truncate">
-                        {item.aula_oficial} • {item.docente}
-                      </p>
+                      <div className="flex items-center gap-1.5 mt-0.5 font-mono text-[10px] text-on-surface-variant">
+                        <span className="font-bold text-primary flex items-center gap-0.5">
+                          <MapPin className="w-3 h-3 text-primary shrink-0" />
+                          {item.aula_oficial || "Aula TBD"}
+                        </span>
+                        <span>•</span>
+                        <span className="truncate">{item.docente || "A designar"}</span>
+                      </div>
                     </div>
                     <span className="font-mono text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-lg border border-primary/20 shrink-0">
                       {item.hora_inicio} - {item.hora_fin}
