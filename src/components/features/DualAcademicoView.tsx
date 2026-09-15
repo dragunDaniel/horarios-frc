@@ -11,15 +11,15 @@ export default function DualAcademicoView() {
   return (
     <div className="flex flex-col h-full bg-background relative select-none">
       {/* Top Header Controls */}
-      <div className="px-4 lg:px-6 pt-3 pb-2 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface/80 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 z-20">
+      <div className="px-3 sm:px-4 lg:px-6 pt-2 landscape:pt-1 pb-2 landscape:pb-1 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface/80 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 landscape:gap-1.5 shrink-0 z-20">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">
               Plan 2023 · UTN FRC
             </span>
           </div>
-          <h1 className="font-headline-md text-lg sm:text-xl font-bold text-on-surface">
+          <h1 className="font-headline-md text-base sm:text-xl font-bold text-on-surface leading-tight">
             {view === "graph" ? "Árbol Dinámico de Correlativas" : "Avance Académico y Materias"}
           </h1>
         </div>

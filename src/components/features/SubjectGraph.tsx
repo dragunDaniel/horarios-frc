@@ -13,7 +13,11 @@ import {
   Position, 
   Node, 
   Edge,
-  MarkerType
+  MarkerType,
+  BaseEdge,
+  EdgeLabelRenderer,
+  getBezierPath,
+  type EdgeProps
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Search, Network, CheckCircle2, Clock, Hourglass, Lock, Sparkles, BookOpen, ZoomIn, ZoomOut, Crosshair } from 'lucide-react';
@@ -183,6 +187,70 @@ const CustomSubjectNode = ({ data, selected }: any) => {
 
 const nodeTypes = {
   subjectNode: CustomSubjectNode,
+};
+
+const CustomSubjectEdge = ({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  sourcePosition,
+  targetPosition,
+  style = {},
+  markerEnd,
+  data,
+}: EdgeProps) => {
+  const [edgePath, labelX, labelY] = getBezierPath({
+    sourceX,
+    sourceY,
+    sourcePosition,
+    targetX,
+    targetY,
+    targetPosition,
+  });
+
+  const label = data?.label as string | undefined;
+  const isApprovedReq = data?.isApprovedReq as boolean;
+  const isDark = data?.isDark as boolean;
+  const isHighlighted = data?.isHighlighted as boolean;
+
+  return (
+    <>
+      <BaseEdge id={id} path={edgePath} markerEnd={markerEnd} style={style} />
+      {label && isHighlighted && (
+        <EdgeLabelRenderer>
+          <div
+            style={{
+              position: 'absolute',
+              transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
+              pointerEvents: 'all',
+              zIndex: 1000,
+            }}
+            className="nodrag nopan select-none"
+          >
+            <div
+              className={`px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold tracking-tight border shadow-xl backdrop-blur-md whitespace-nowrap transition-all duration-200 ${
+                isApprovedReq
+                  ? isDark
+                    ? 'bg-slate-950/95 text-emerald-400 border-emerald-500/90 shadow-emerald-950/70'
+                    : 'bg-white/95 text-emerald-700 border-emerald-500 shadow-emerald-200/50'
+                  : isDark
+                    ? 'bg-slate-950/95 text-amber-400 border-amber-500/90 shadow-amber-950/70'
+                    : 'bg-white/95 text-amber-700 border-amber-500 shadow-amber-200/50'
+              }`}
+            >
+              {label}
+            </div>
+          </div>
+        </EdgeLabelRenderer>
+      )}
+    </>
+  );
+};
+
+const edgeTypes = {
+  subjectEdge: CustomSubjectEdge,
 };
 
 const FlowContent = ({ originalData, isPublic = false }: { originalData: any; isPublic?: boolean }) => {
@@ -407,15 +475,17 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
 
       return {
         id: edgeId,
+        type: 'subjectEdge',
         source: c.source.toString(),
         target: c.target.toString(),
         animated: true,
         hidden: isDimmed,
-        label: isHighlighted ? labelText : undefined,
-        labelStyle: { fill: highlightColor, fontWeight: 700, fontSize: 10, fontFamily: 'monospace' },
-        labelBgStyle: { fill: bgFill, fillOpacity: 0.98, stroke: bgStroke, strokeWidth: 1.5 },
-        labelBgBorderRadius: 8,
-        labelBgPadding: [8, 5],
+        data: {
+          label: isHighlighted ? labelText : undefined,
+          isApprovedReq,
+          isDark,
+          isHighlighted,
+        },
         markerEnd: {
           type: MarkerType.ArrowClosed,
           color: isHighlighted ? highlightColor : baseStroke,
@@ -555,6 +625,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
           setSearchText('');
         }}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         fitView
         colorMode={isDark ? "dark" : "light"}
         className="w-full h-full"
@@ -565,8 +636,8 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         <Background gap={24} size={1} color={isDark ? "#1E293B" : "#cbd5e1"} />
       </ReactFlow>
 
-      {/* Floating Canvas Controls (Especially crucial for mobile touch navigation) */}
-      <div className="absolute bottom-20 lg:bottom-6 right-4 z-30 flex items-center gap-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xl select-none">
+      {/* Floating Canvas Controls (Positioned cleanly for mobile portrait, landscape & desktop) */}
+      <div className="absolute bottom-16 landscape:bottom-12 lg:bottom-6 right-3 sm:right-4 z-30 flex items-center gap-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xl select-none">
         <button
           type="button"
           onClick={() => zoomOut({ duration: 300 })}

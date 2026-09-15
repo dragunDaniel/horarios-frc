@@ -13,7 +13,7 @@ export default async function AcademicProgressPage() {
   }
 
   return (
-    <main className="flex flex-col h-[calc(100dvh-64px)] lg:h-screen overflow-hidden">
+    <main className="flex flex-col h-[calc(100dvh-64px)] landscape:h-[calc(100dvh-44px)] lg:h-screen overflow-hidden">
       <DualAcademicoView />
     </main>
   );

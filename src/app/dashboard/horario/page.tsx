@@ -13,7 +13,7 @@ export default async function HorarioPage() {
   }
 
   return (
-    <main className="p-0 lg:p-10 lg:max-w-7xl mx-auto font-body-md h-[calc(100dvh-64px)] lg:h-screen flex flex-col">
+    <main className="p-0 lg:p-10 lg:max-w-7xl mx-auto font-body-md h-[calc(100dvh-64px)] landscape:h-[calc(100dvh-44px)] lg:h-screen flex flex-col">
       <ScheduleGrid />
     </main>
   );

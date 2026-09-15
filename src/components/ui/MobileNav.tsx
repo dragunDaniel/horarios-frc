@@ -23,7 +23,7 @@ export default function MobileNav() {
   ];
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-2xl border-t border-outline-variant/80 z-40 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 h-16 landscape:h-11 bg-surface-container-lowest/95 backdrop-blur-2xl border-t border-outline-variant/80 z-40 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
       <nav className="flex justify-around items-center h-full px-2 max-w-md mx-auto">
         {navItems.map((item) => {
           const isActive = item.match(pathname);
@@ -33,16 +33,16 @@ export default function MobileNav() {
             <Link 
               key={item.href} 
               href={item.href}
-              className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 transition-all duration-150 active:scale-90 ${
+              className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 landscape:py-0.5 transition-all duration-150 active:scale-90 ${
                 isActive 
                   ? "text-primary font-bold" 
                   : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
-              <div className={`p-1 rounded-xl transition-colors ${isActive ? "bg-primary/10 text-primary" : ""}`}>
-                <Icon className={`w-5 h-5 ${isActive ? "stroke-[2.5px]" : "stroke-[1.75px]"}`} />
+              <div className={`p-1 landscape:p-0.5 rounded-xl transition-colors ${isActive ? "bg-primary/10 text-primary" : ""}`}>
+                <Icon className={`w-5 h-5 landscape:w-4 landscape:h-4 ${isActive ? "stroke-[2.5px]" : "stroke-[1.75px]"}`} />
               </div>
-              <span className={`text-[10px] font-mono tracking-tight leading-none mt-0.5 ${isActive ? "font-bold text-primary" : "text-on-surface-variant"}`}>
+              <span className={`text-[10px] landscape:text-[9px] font-mono tracking-tight leading-none mt-0.5 ${isActive ? "font-bold text-primary" : "text-on-surface-variant"}`}>
                 {item.label}
               </span>
               {isActive && (

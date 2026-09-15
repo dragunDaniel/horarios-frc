@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo, useRef } from "react";
-import { Calendar, Clock, MapPin, List, User, Sparkles, ChevronLeft, ChevronRight, Layers, Share2, Download, ArrowRightLeft, SlidersHorizontal } from "lucide-react";
+import { Calendar, Clock, MapPin, List, User, Sparkles, ChevronLeft, ChevronRight, Layers, Share2, Download, SlidersHorizontal } from "lucide-react";
 import { getSubjectColors } from "@/lib/colors";
 import { ScheduleGridSkeleton } from "@/components/ui/LoadingState";
 import ScheduleExportModal from "./ScheduleExportModal";
@@ -92,42 +92,43 @@ export default function ScheduleGrid() {
   }
 
   return (
-    <div className="flex flex-col h-full overflow-hidden relative select-none pb-20 lg:pb-6 px-3 lg:px-6 pt-2">
+    <div className="flex flex-col h-full overflow-hidden relative select-none pb-16 landscape:pb-12 lg:pb-6 px-2 sm:px-4 lg:px-6 pt-1.5 sm:pt-2">
       
       {/* Top Header & View Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 shrink-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2 shrink-0">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">
               Horario Semanal Oficial
             </span>
           </div>
-          <h1 className="font-headline-md text-xl sm:text-2xl font-bold text-on-surface">Mi Horario</h1>
-          <p className="font-body-sm text-xs text-on-surface-variant">
+          <h1 className="font-headline-md text-lg sm:text-2xl font-bold text-on-surface leading-tight">Mi Horario</h1>
+          <p className="font-body-sm text-xs text-on-surface-variant hidden sm:block">
             {blocks.length} materias inscriptas para este ciclo lectivo.
           </p>
         </div>
 
         {/* View Mode Segmented Switcher & Action Buttons */}
-        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          <div className="flex bg-surface-container p-1 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-inner w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          {/* Segmented Switcher */}
+          <div className="flex bg-surface-container p-0.5 sm:p-1 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-inner">
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`px-2.5 sm:px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-primary text-white shadow-md shadow-blue-500/20"
                   : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
               <Calendar className="w-3.5 h-3.5" /> 
-              <span className="hidden sm:inline">Grilla Semanal</span>
-              <span className="sm:hidden">Grilla</span>
+              <span className="hidden md:inline">Grilla Semanal</span>
+              <span className="md:hidden">Grilla</span>
             </button>
 
             <button
               onClick={() => setViewMode("day")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`px-2.5 sm:px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "day"
                   ? "bg-primary text-white shadow-md shadow-blue-500/20"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -138,7 +139,7 @@ export default function ScheduleGrid() {
 
             <button
               onClick={() => setViewMode("week")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`px-2.5 sm:px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "week"
                   ? "bg-primary text-white shadow-md shadow-blue-500/20"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -148,26 +149,26 @@ export default function ScheduleGrid() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Export / Share Button */}
             <button
               type="button"
               onClick={() => setIsExportModalOpen(true)}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary px-3 py-2 rounded-xl font-mono text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary px-2.5 sm:px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Exportar / Compartir</span>
-              <span className="sm:hidden">Exportar</span>
+              <span className="hidden lg:inline">Exportar / Compartir</span>
+              <span className="lg:hidden">Exportar</span>
             </button>
 
-            {/* Armar / Modificar Horario (Now accessible on mobile too!) */}
+            {/* Armar / Modificar Horario */}
             <a
               href="/dashboard/configurar-horario"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-surface-container hover:bg-surface-container-high border border-slate-200/80 dark:border-slate-800/80 px-3 py-2 rounded-xl font-mono text-xs font-bold text-primary transition-colors shadow-sm active:scale-95"
+              className="inline-flex items-center justify-center gap-1.5 bg-surface-container hover:bg-surface-container-high border border-slate-200/80 dark:border-slate-800/80 px-2.5 sm:px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-primary transition-colors shadow-sm active:scale-95"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Armar / Modificar →</span>
-              <span className="sm:hidden">Armar</span>
+              <span className="hidden lg:inline">Armar / Modificar →</span>
+              <span className="lg:hidden">Armar</span>
             </a>
           </div>
         </div>
@@ -177,23 +178,7 @@ export default function ScheduleGrid() {
       <div ref={gridContainerRef} className="flex-1 flex flex-col min-h-0 overflow-hidden bg-transparent">
         {/* VIEW MODE 1: 7-COLUMN FULL CALENDAR GRID (Default Hero) */}
         {viewMode === "grid" && (
-          <div className="flex-1 flex flex-col min-h-0">
-            {/* Mobile Scroll Hint Banner */}
-            <div className="sm:hidden flex items-center justify-between px-3 py-1.5 mb-2 rounded-2xl bg-primary/10 border border-primary/20 text-[11px] font-mono text-primary shrink-0">
-              <span className="flex items-center gap-1.5 font-semibold">
-                <ArrowRightLeft className="w-3.5 h-3.5 shrink-0" />
-                <span>Desliza para ver la semana</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setViewMode("day")}
-                className="font-bold underline text-primary hover:text-primary/80 shrink-0 ml-1"
-              >
-                Por día →
-              </button>
-            </div>
-
-            <div className="flex-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl overflow-hidden shadow-sm overflow-x-auto overscroll-x-contain hide-scrollbar relative">
+          <div className="flex-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl overflow-hidden shadow-sm overflow-x-auto overscroll-x-contain hide-scrollbar relative">
             <div className="min-w-[800px] h-full flex flex-col">
             {/* Header Columns */}
             <div className="grid grid-cols-7 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface-container z-20 sticky top-0">
@@ -279,7 +264,6 @@ export default function ScheduleGrid() {
               </div>
             </div>
           </div>
-        </div>
         </div>
       )}
 
