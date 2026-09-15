@@ -36,7 +36,7 @@ export default async function Home() {
       <AnimatedBackground />
 
       {/* Top Navbar */}
-      <header className="h-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface/80 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-8 flex items-center justify-between max-w-6xl w-full mx-auto">
+      <header className="h-16 border-b border-black/[0.06] dark:border-white/[0.06] bg-surface/80 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-8 flex items-center justify-between max-w-6xl w-full mx-auto">
         <Link href="/" className="flex items-center gap-3 group">
           <Logo size="md" showText={true} />
         </Link>
@@ -59,7 +59,7 @@ export default async function Home() {
         {/* Hero Section: Centered & Balanced Viewport */}
         <section className="flex flex-col items-center justify-center max-w-4xl mx-auto py-8 sm:py-14 lg:py-16 min-h-[calc(100svh-5rem)] flex-1">
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 bg-surface-container/85 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800/80 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-on-surface-variant shadow-xs mb-4">
+          <div className="inline-flex items-center gap-2 bg-surface-container/85 backdrop-blur-sm border border-black/[0.06] dark:border-white/[0.08] px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-on-surface-variant shadow-xs mb-4">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-primary font-bold">Plan de Estudio 2023</span>
             <span>•</span>
@@ -99,7 +99,7 @@ export default async function Home() {
             {/* Direct Full Graph Link */}
             <Link
               href="/plan"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800/80 text-on-surface font-mono font-bold text-xs py-3.5 px-5 rounded-2xl active:scale-95 transition-all shadow-sm backdrop-blur-md"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-black/[0.08] dark:border-white/[0.08] text-on-surface font-mono font-bold text-xs py-3.5 px-5 rounded-2xl active:scale-95 transition-all shadow-sm backdrop-blur-md"
             >
               <Network className="w-4 h-4 text-primary" />
               <span>Ver Grafo Libre</span>
@@ -120,7 +120,7 @@ export default async function Home() {
         </section>
 
         {/* Feature Highlights Section: Dedicated & Uncluttered */}
-        <section className="w-full py-12 sm:py-16 border-t border-slate-200/60 dark:border-slate-800/60">
+        <section className="w-full py-12 sm:py-16 border-t border-black/[0.06] dark:border-white/[0.06]">
           <div className="text-center max-w-xl mx-auto mb-8 sm:mb-12 space-y-2">
             <span className="font-mono text-[10px] sm:text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
               Funcionalidades Clave
@@ -135,7 +135,7 @@ export default async function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
             
-            <div className="group bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="group bg-white/85 dark:bg-slate-900/85 border border-black/[0.06] dark:border-white/[0.08] rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-primary/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
               <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/15 transition-all" />
               <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3.5 group-hover:scale-105 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-xs">
                 <Network className="w-5 h-5" />
@@ -148,7 +148,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="group bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="group bg-white/85 dark:bg-slate-900/85 border border-black/[0.06] dark:border-white/[0.08] rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
               <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl group-hover:bg-emerald-500/15 transition-all" />
               <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mb-3.5 group-hover:scale-105 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-xs">
                 <Calendar className="w-5 h-5" />
@@ -161,7 +161,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="group bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-purple-500/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="group bg-white/85 dark:bg-slate-900/85 border border-black/[0.06] dark:border-white/[0.08] rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-purple-500/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
               <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 rounded-full blur-xl group-hover:bg-purple-500/15 transition-all" />
               <div className="w-11 h-11 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500 mb-3.5 group-hover:scale-105 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300 shadow-xs">
                 <Sparkles className="w-5 h-5" />
@@ -174,7 +174,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="group bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
+            <div className="group bg-white/85 dark:bg-slate-900/85 border border-black/[0.06] dark:border-white/[0.08] rounded-3xl p-5 shadow-xs hover:shadow-xl hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden backdrop-blur-md">
               <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 rounded-full blur-xl group-hover:bg-cyan-500/15 transition-all" />
               <div className="w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500 mb-3.5 group-hover:scale-105 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300 shadow-xs">
                 <GraduationCap className="w-5 h-5" />
@@ -218,7 +218,7 @@ export default async function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="py-6 border-t border-slate-200/60 dark:border-slate-800/60 text-center font-mono text-[11px] text-on-surface-variant bg-surface/50">
+      <footer className="py-6 border-t border-black/[0.06] dark:border-white/[0.06] text-center font-mono text-[11px] text-on-surface-variant bg-surface/50">
         Horarios FRC · ISI Plan 2023 · UTN Facultad Regional Córdoba
       </footer>
     </div>

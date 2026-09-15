@@ -11,7 +11,7 @@ export default function DualAcademicoView() {
   return (
     <div className="flex flex-col h-full bg-background relative select-none">
       {/* Top Header Controls */}
-      <div className="px-3 sm:px-4 lg:px-6 pt-2 landscape:pt-1 pb-2 landscape:pb-1 border-b border-slate-200/80 dark:border-slate-800/80 bg-surface/80 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 landscape:gap-1.5 shrink-0 z-20">
+      <div className="px-3 sm:px-4 lg:px-6 pt-2 landscape:pt-1 pb-2 landscape:pb-1 border-b border-black/[0.06] dark:border-white/[0.06] bg-surface/80 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 landscape:gap-1.5 shrink-0 z-20">
         <div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -25,7 +25,7 @@ export default function DualAcademicoView() {
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex bg-surface-container p-1 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-inner self-start sm:self-auto">
+        <div className="flex bg-surface-container p-1 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] shadow-inner self-start sm:self-auto">
           <button 
             onClick={() => setView("graph")}
             className={`px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${

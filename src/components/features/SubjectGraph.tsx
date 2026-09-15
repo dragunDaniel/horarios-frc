@@ -114,8 +114,8 @@ const CustomSubjectNode = ({ data, selected }: any) => {
   const estado = isPublic ? "publico" : (data.estado || "pendiente");
   const isSelected = selected || isHovered;
 
-  let badgeBorder = isDark ? "border-slate-800" : "border-slate-200";
-  let badgeBg = isDark ? "bg-slate-900/95" : "bg-white";
+  let badgeBorder = isDark ? "border-white/[0.08]" : "border-slate-200/80";
+  let badgeBg = isDark ? "bg-slate-900/90" : "bg-white/95";
   let statusBadge = null;
   let glowEffect = "";
 
@@ -513,9 +513,9 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
           padding: 0.35,
         });
       } else {
-        fitView({ duration: 600, padding: 0.1 });
+        fitView({ duration: 600, padding: 0.12 });
       }
-    }, 60);
+    }, 120);
 
     return () => clearTimeout(timer);
   }, [originalData, hoveredNode, isDark, isPublic, fitView, setNodes, setEdges]);
@@ -531,10 +531,10 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
   };
 
   return (
-    <div className="w-full h-full relative flex bg-slate-50 dark:bg-[#090D16]">
+    <div className="absolute inset-0 w-full h-full flex flex-col bg-slate-50 dark:bg-[#090D16] overflow-hidden select-none">
       {/* Top Omni-Search Box */}
       <div className="absolute top-4 left-4 z-30 w-72 sm:w-80 max-w-[calc(100vw-32px)]">
-        <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 rounded-2xl flex items-center px-3.5 py-2 shadow-xl focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+        <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.08] rounded-2xl flex items-center px-3.5 py-2 shadow-xl shadow-black/10 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
           <Search className="w-4 h-4 text-slate-400 shrink-0" />
           <input 
             ref={searchInputRef}
@@ -565,7 +565,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         
         {/* Autocomplete Dropdown List with Keyboard Support */}
         {isDropdownOpen && searchText.trim() !== '' && (
-          <ul className="absolute top-full left-0 mt-1.5 w-full max-h-64 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-2xl flex flex-col py-1 z-40 hide-scrollbar">
+          <ul className="absolute top-full left-0 mt-1.5 w-full max-h-64 overflow-y-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-black/[0.08] dark:border-white/[0.08] rounded-2xl shadow-2xl flex flex-col py-1 z-40 hide-scrollbar">
             {searchResults.map((m: any, idx: number) => {
               const isItemFocused = idx === selectedIndex;
               return (
@@ -573,10 +573,10 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
                   key={m.id}
                   onClick={() => handleSelectMateriaFromSearch(m)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`px-3.5 py-2.5 cursor-pointer flex items-center justify-between border-b border-slate-100 dark:border-slate-800/60 last:border-0 transition-colors ${
+                  className={`px-3.5 py-2.5 cursor-pointer flex items-center justify-between border-b border-black/[0.04] dark:border-white/[0.04] last:border-0 transition-colors ${
                     isItemFocused 
                       ? 'bg-primary/10 border-l-4 border-l-primary text-primary font-bold dark:bg-primary/20' 
-                      : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'hover:bg-slate-100 dark:hover:bg-slate-800/80'
                   }`}
                 >
                   <div className="min-w-0 pr-2">
@@ -627,6 +627,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         fitView
+        fitViewOptions={{ padding: 0.12 }}
         colorMode={isDark ? "dark" : "light"}
         className="w-full h-full"
         minZoom={0.15}
@@ -637,7 +638,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
       </ReactFlow>
 
       {/* Floating Canvas Controls (Positioned cleanly for mobile portrait, landscape & desktop) */}
-      <div className="absolute bottom-16 landscape:bottom-12 lg:bottom-6 right-3 sm:right-4 z-30 flex items-center gap-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xl select-none">
+      <div className="absolute bottom-16 landscape:bottom-12 lg:bottom-6 right-3 sm:right-4 z-30 flex items-center gap-1 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-1 sm:p-1.5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-2xl select-none">
         <button
           type="button"
           onClick={() => zoomOut({ duration: 300 })}
@@ -656,7 +657,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
           <ZoomIn className="w-4 h-4" />
         </button>
 
-        <div className="w-px h-5 bg-slate-200 dark:border-slate-800 mx-0.5" />
+        <div className="w-px h-5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5" />
 
         <button
           type="button"
@@ -696,7 +697,7 @@ export default function SubjectGraph({ isPublic = false }: { isPublic?: boolean 
   }, [isPublic]);
 
   return (
-    <div className="w-full h-full min-h-[550px] lg:border border-slate-200/80 dark:border-slate-800/80 lg:rounded-2xl overflow-hidden bg-slate-50 dark:bg-[#090D16] relative">
+    <div className="w-full h-full min-h-[450px] relative overflow-hidden bg-slate-50 dark:bg-[#090D16]">
       {loading && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-background/90 backdrop-blur-sm">
           <PageLoading 
