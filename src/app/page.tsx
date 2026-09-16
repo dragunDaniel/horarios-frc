@@ -12,15 +12,20 @@ import {
   GraduationCap,
   ChevronDown,
   Share2,
-  QrCode,
-  FileImage,
   Clock,
-  BarChart3,
   Eye,
   Target,
   Zap,
   TrendingUp,
+  Sparkles,
 } from "lucide-react";
+import { 
+  ScheduleGridPreview,
+  GraphInteractivePreview,
+  DayClassesPreview,
+  ShareExportPreview,
+  AcademicProgressPreview
+} from "@/components/features/LandingPreviewCards";
 
 export const runtime = "edge";
 
@@ -161,96 +166,15 @@ export default async function Home() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2">
-              <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-500/10 via-emerald-600/5 to-cyan-500/10 dark:from-emerald-500/15 dark:via-emerald-600/10 dark:to-cyan-500/15 backdrop-blur-sm">
-                <div className="absolute inset-0 flex flex-col p-5 sm:p-6 gap-2">
-                  {/* Simulated schedule grid header */}
-                  <div className="flex gap-2">
-                    {["Lun", "Mar", "Mié", "Jue", "Vie"].map((day) => (
-                      <div key={day} className="flex-1 text-center text-[10px] sm:text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 py-1.5 rounded-xl bg-emerald-500/10">{day}</div>
-                    ))}
-                  </div>
-                  {/* Simulated time blocks */}
-                  <div className="flex-1 grid grid-cols-5 gap-2 pt-1">
-                    <div className="col-span-1 row-span-2 bg-emerald-500/20 dark:bg-emerald-500/25 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300 text-center leading-tight px-1">AED<br/>8:00</span>
-                    </div>
-                    <div className="col-start-2 col-span-1 bg-blue-500/20 dark:bg-blue-500/25 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300 text-center leading-tight px-1">AM I<br/>9:00</span>
-                    </div>
-                    <div className="col-start-3 col-span-1 row-span-2 bg-purple-500/20 dark:bg-purple-500/25 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-purple-700 dark:text-purple-300 text-center leading-tight px-1">ACO<br/>10:00</span>
-                    </div>
-                    <div className="col-start-4 col-span-1 bg-amber-500/20 dark:bg-amber-500/25 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-700 dark:text-amber-300 text-center leading-tight px-1">IyS<br/>14:00</span>
-                    </div>
-                    <div className="col-start-5 col-span-1 row-span-2 bg-cyan-500/20 dark:bg-cyan-500/25 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-cyan-700 dark:text-cyan-300 text-center leading-tight px-1">FIS I<br/>16:00</span>
-                    </div>
-                    <div className="col-start-2 col-span-1 bg-emerald-500/15 dark:bg-emerald-500/20 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300 text-center leading-tight px-1">AGA<br/>11:00</span>
-                    </div>
-                    <div className="col-start-4 col-span-1 bg-rose-500/20 dark:bg-rose-500/25 rounded-xl flex items-center justify-center">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-rose-700 dark:text-rose-300 text-center leading-tight px-1">QUI<br/>16:00</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-background/80 to-transparent" />
-              </div>
+            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2 w-full">
+              <ScheduleGridPreview />
             </ScrollReveal>
           </section>
 
           {/* ── Section 2: Árbol de Correlatividades ── */}
           <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" delay={150} className="flex-1 order-1">
-              <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-blue-500/10 via-indigo-600/5 to-primary/10 dark:from-blue-500/15 dark:via-indigo-600/10 dark:to-primary/15 backdrop-blur-sm">
-                <div className="absolute inset-0 p-5 sm:p-6 flex items-center justify-center">
-                  {/* Simulated graph nodes */}
-                  <div className="relative w-full h-full">
-                    {/* Connecting lines (behind nodes) */}
-                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M100 80 L200 60" stroke="currentColor" strokeWidth="1.5" className="text-blue-500/30 dark:text-blue-400/30" strokeDasharray="4 3" />
-                      <path d="M100 80 L200 130" stroke="currentColor" strokeWidth="1.5" className="text-blue-500/30 dark:text-blue-400/30" strokeDasharray="4 3" />
-                      <path d="M100 160 L200 130" stroke="currentColor" strokeWidth="1.5" className="text-emerald-500/30 dark:text-emerald-400/30" strokeDasharray="4 3" />
-                      <path d="M100 220 L200 200" stroke="currentColor" strokeWidth="1.5" className="text-blue-500/30 dark:text-blue-400/30" strokeDasharray="4 3" />
-                      <path d="M200 60 L320 90" stroke="currentColor" strokeWidth="1.5" className="text-amber-500/30 dark:text-amber-400/30" strokeDasharray="4 3" />
-                      <path d="M200 130 L320 150" stroke="currentColor" strokeWidth="1.5" className="text-blue-500/30 dark:text-blue-400/30" strokeDasharray="4 3" />
-                      <path d="M200 200 L320 210" stroke="currentColor" strokeWidth="1.5" className="text-purple-500/30 dark:text-purple-400/30" strokeDasharray="4 3" />
-                    </svg>
-                    {/* Nodes - Column 1 */}
-                    <div className="absolute left-[5%] top-[18%] bg-blue-500/20 dark:bg-blue-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300">AM I</span>
-                    </div>
-                    <div className="absolute left-[5%] top-[45%] bg-emerald-500/20 dark:bg-emerald-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">AED</span>
-                    </div>
-                    <div className="absolute left-[5%] top-[68%] bg-blue-500/20 dark:bg-blue-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300">FIS I</span>
-                    </div>
-                    {/* Nodes - Column 2 */}
-                    <div className="absolute left-[38%] top-[12%] bg-blue-500/20 dark:bg-blue-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300">AM II</span>
-                    </div>
-                    <div className="absolute left-[38%] top-[38%] bg-primary/25 dark:bg-primary/35 rounded-xl px-3 py-2 backdrop-blur-sm ring-2 ring-primary/40">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-primary">SSL</span>
-                    </div>
-                    <div className="absolute left-[38%] top-[62%] bg-blue-500/20 dark:bg-blue-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300">FIS II</span>
-                    </div>
-                    {/* Nodes - Column 3 */}
-                    <div className="absolute right-[8%] top-[22%] bg-amber-500/20 dark:bg-amber-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-700 dark:text-amber-300">EST</span>
-                    </div>
-                    <div className="absolute right-[8%] top-[42%] bg-blue-500/20 dark:bg-blue-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-blue-700 dark:text-blue-300">DSI</span>
-                    </div>
-                    <div className="absolute right-[8%] top-[65%] bg-purple-500/20 dark:bg-purple-500/30 rounded-xl px-3 py-2 backdrop-blur-sm">
-                      <span className="text-[9px] sm:text-[10px] font-mono font-bold text-purple-700 dark:text-purple-300">COM</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-background/80 to-transparent" />
-              </div>
+            <ScrollReveal animation="fade-right" delay={150} className="flex-1 order-1 w-full">
+              <GraphInteractivePreview />
             </ScrollReveal>
 
             <ScrollReveal animation="fade-left" className="flex-1 order-2">
@@ -311,55 +235,15 @@ export default async function Home() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2">
-              <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-cyan-500/10 via-sky-600/5 to-blue-500/10 dark:from-cyan-500/15 dark:via-sky-600/10 dark:to-blue-500/15 backdrop-blur-sm">
-                <div className="absolute inset-0 p-5 sm:p-6 flex flex-col gap-3">
-                  <div className="text-center">
-                    <span className="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Lunes 15 de Septiembre</span>
-                  </div>
-                  {/* Simulated day schedule cards */}
-                  {[
-                    { time: "08:00 – 10:00", subject: "Análisis Matemático I", room: "Aula 303 · Edificio Central", color: "blue" },
-                    { time: "10:15 – 12:15", subject: "Algoritmos y Estructura de Datos", room: "Lab 102 · Edificio Nuevo", color: "emerald" },
-                    { time: "14:00 – 16:00", subject: "Ingeniería y Sociedad", room: "Aula 201 · Edificio Central", color: "amber" },
-                  ].map((item, i) => (
-                    <div key={i} className={`flex items-start gap-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm rounded-2xl px-4 py-3 transition-all`}>
-                      <div className={`w-1 h-full min-h-[40px] rounded-full shrink-0 ${item.color === 'blue' ? 'bg-blue-500' : item.color === 'emerald' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-                      <div className="min-w-0">
-                        <span className="font-mono text-[10px] text-on-surface-variant font-bold">{item.time}</span>
-                        <p className="text-xs sm:text-sm font-bold text-on-surface leading-tight">{item.subject}</p>
-                        <p className="text-[10px] font-mono text-on-surface-variant mt-0.5">{item.room}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="absolute bottom-0 inset-x-0 h-12 bg-gradient-to-t from-background/80 to-transparent" />
-              </div>
+            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2 w-full">
+              <DayClassesPreview />
             </ScrollReveal>
           </section>
 
           {/* ── Section 4: Compartir y Exportar ── */}
           <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" delay={150} className="flex-1 order-1">
-              <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-purple-500/10 via-fuchsia-600/5 to-violet-500/10 dark:from-purple-500/15 dark:via-fuchsia-600/10 dark:to-violet-500/15 backdrop-blur-sm">
-                <div className="absolute inset-0 p-5 sm:p-6 flex flex-col items-center justify-center gap-4">
-                  {/* QR mock */}
-                  <div className="bg-white/90 dark:bg-slate-800/90 rounded-2xl p-4 shadow-xl backdrop-blur-sm">
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 grid grid-cols-8 grid-rows-8 gap-[2px]">
-                      {Array.from({ length: 64 }).map((_, i) => (
-                        <div key={i} className={`rounded-[2px] ${Math.random() > 0.4 ? 'bg-purple-900 dark:bg-purple-200' : 'bg-transparent'}`} />
-                      ))}
-                    </div>
-                  </div>
-                  {/* Export buttons mock */}
-                  <div className="flex gap-2">
-                    {["PNG", "JPG", "PDF"].map((fmt) => (
-                      <span key={fmt} className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/15 px-3 py-1.5 rounded-xl">{fmt}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="absolute bottom-0 inset-x-0 h-12 bg-gradient-to-t from-background/80 to-transparent" />
-              </div>
+            <ScrollReveal animation="fade-right" delay={150} className="flex-1 order-1 w-full">
+              <ShareExportPreview />
             </ScrollReveal>
 
             <ScrollReveal animation="fade-left" className="flex-1 order-2">
@@ -377,10 +261,10 @@ export default async function Home() {
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-3 py-1.5 rounded-full">
-                    <QrCode className="w-3 h-3" /> Código QR
+                    <Share2 className="w-3 h-3" /> Código QR
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-3 py-1.5 rounded-full">
-                    <FileImage className="w-3 h-3" /> PNG · JPG · PDF
+                    <Clock className="w-3 h-3" /> PNG · JPG · PDF
                   </span>
                 </div>
               </div>
@@ -404,45 +288,17 @@ export default async function Home() {
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-full">
-                    <BarChart3 className="w-3 h-3" /> Porcentaje de avance
+                    <TrendingUp className="w-3 h-3" /> Porcentaje de avance
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-full">
-                    <TrendingUp className="w-3 h-3" /> Créditos y electivas
+                    <Sparkles className="w-3 h-3" /> Créditos y electivas
                   </span>
                 </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2">
-              <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br from-amber-500/10 via-orange-600/5 to-yellow-500/10 dark:from-amber-500/15 dark:via-orange-600/10 dark:to-yellow-500/15 backdrop-blur-sm">
-                <div className="absolute inset-0 p-5 sm:p-6 flex flex-col items-center justify-center gap-5">
-                  {/* Circular progress mock */}
-                  <div className="relative w-28 h-28 sm:w-36 sm:h-36">
-                    <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="8" className="text-amber-500/15 dark:text-amber-500/20" />
-                      <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="8" strokeDasharray="264" strokeDashoffset="132" strokeLinecap="round" className="text-amber-500" />
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="text-2xl sm:text-3xl font-black text-amber-500">50%</span>
-                      <span className="text-[9px] font-mono font-bold text-on-surface-variant">de la carrera</span>
-                    </div>
-                  </div>
-                  {/* Stats row */}
-                  <div className="flex gap-4 sm:gap-6">
-                    {[
-                      { label: "Obligatorias", value: "24/48" },
-                      { label: "Electivas", value: "2/4" },
-                      { label: "Créditos", value: "120" },
-                    ].map((stat) => (
-                      <div key={stat.label} className="text-center">
-                        <span className="text-sm sm:text-base font-black text-on-surface">{stat.value}</span>
-                        <p className="text-[9px] sm:text-[10px] font-mono text-on-surface-variant font-bold">{stat.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="absolute bottom-0 inset-x-0 h-12 bg-gradient-to-t from-background/80 to-transparent" />
-              </div>
+            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2 w-full">
+              <AcademicProgressPreview />
             </ScrollReveal>
           </section>
 
