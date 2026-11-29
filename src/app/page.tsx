@@ -98,7 +98,7 @@ export default async function Home() {
               {/* Google Login Button */}
               <Link
                 href="/api/auth/google"
-                className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2.5 bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-blue-500/25 active:scale-95 transition-all text-sm group"
+                className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2.5 bg-accent hover:bg-accent/90 text-on-accent font-bold py-3.5 px-6 rounded-2xl active:scale-95 transition-all text-sm group"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#FFF"></path>
@@ -314,7 +314,7 @@ export default async function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <Link
                   href="/api/auth/google"
-                  className="flex items-center justify-center gap-2.5 bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-8 rounded-2xl shadow-lg shadow-blue-500/25 active:scale-95 transition-all text-sm group"
+                  className="flex items-center justify-center gap-2.5 bg-accent hover:bg-accent/90 text-on-accent font-bold py-3.5 px-8 rounded-2xl active:scale-95 transition-all text-sm group"
                 >
                   <span>Empezar ahora</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

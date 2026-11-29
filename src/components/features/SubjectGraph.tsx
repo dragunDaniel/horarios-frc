@@ -666,7 +666,7 @@ const FlowContent = ({ originalData, isPublic = false }: { originalData: any; is
             setSearchText('');
             fitView({ duration: 500, padding: 0.15 });
           }}
-          className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-primary hover:bg-primary/90 text-white font-mono text-xs font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-accent hover:bg-accent/90 text-on-accent font-mono text-xs font-bold active:scale-95 transition-all cursor-pointer"
           title="Centrar todo el árbol"
         >
           <Crosshair className="w-3.5 h-3.5" />

@@ -117,7 +117,7 @@ export default function ScheduleGrid() {
               onClick={() => setViewMode("grid")}
               className={`px-2.5 sm:px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-primary text-white shadow-md shadow-blue-500/20"
+                  ? "bg-accent text-on-accent"
                   : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
@@ -130,7 +130,7 @@ export default function ScheduleGrid() {
               onClick={() => setViewMode("day")}
               className={`px-2.5 sm:px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "day"
-                  ? "bg-primary text-white shadow-md shadow-blue-500/20"
+                  ? "bg-accent text-on-accent"
                   : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
@@ -141,7 +141,7 @@ export default function ScheduleGrid() {
               onClick={() => setViewMode("week")}
               className={`px-2.5 sm:px-3.5 py-1.5 font-mono text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 viewMode === "week"
-                  ? "bg-primary text-white shadow-md shadow-blue-500/20"
+                  ? "bg-accent text-on-accent"
                   : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
@@ -284,16 +284,16 @@ export default function ScheduleGrid() {
                   onClick={() => setSelectedDay(d.num)}
                   className={`py-2 px-1 rounded-2xl font-mono flex flex-col items-center justify-center transition-all duration-200 border ${
                     isSelected
-                      ? "bg-primary text-white border-primary shadow-md shadow-blue-500/20 scale-[1.02]"
+                      ? "bg-accent text-on-accent border-accent scale-[1.02]"
                       : "bg-surface-container border-slate-200/60 dark:border-slate-800/60 text-on-surface-variant hover:bg-surface-container-high"
                   }`}
                 >
                   <span className="text-[11px] font-bold">{d.label}</span>
-                  <span className={`text-[9px] mt-0.5 ${isSelected ? "text-blue-100" : "opacity-70"}`}>
+                  <span className={`text-[9px] mt-0.5 ${isSelected ? "text-on-accent/80" : "opacity-70"}`}>
                     {count > 0 ? `${count}` : "-"}
                   </span>
                   {isToday && (
-                    <span className={`w-1 h-1 rounded-full mt-0.5 ${isSelected ? "bg-white" : "bg-primary"}`} />
+                    <span className={`w-1 h-1 rounded-full mt-0.5 ${isSelected ? "bg-on-accent" : "bg-accent"}`} />
                   )}
                 </button>
               );

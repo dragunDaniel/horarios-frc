@@ -213,7 +213,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
                 isDone 
                   ? "bg-emerald-500" 
                   : isCurrent 
-                    ? "bg-primary shadow-sm shadow-blue-500/50" 
+                    ? "bg-primary" 
                     : "bg-surface-container-high"
               }`} />
               <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
@@ -298,7 +298,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
           <button 
             type="submit" 
             disabled={loading}
-            className="w-full flex justify-center items-center gap-2 py-3.5 px-4 rounded-2xl shadow-lg shadow-blue-500/25 font-bold text-white bg-primary hover:bg-primary/90 active:scale-95 disabled:opacity-50 transition-all mt-6 text-sm group"
+            className="w-full flex justify-center items-center gap-2 py-3.5 px-4 rounded-2xl font-bold text-on-accent bg-accent hover:bg-accent/90 active:scale-95 disabled:opacity-50 transition-all mt-6 text-sm group"
           >
             {loading ? (
               <>
@@ -403,7 +403,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
                                 ? "bg-emerald-500 text-white border-emerald-500"
                                 : st === "regular"
                                   ? "bg-amber-500 text-white border-amber-500"
-                                  : "bg-primary text-white border-primary"
+                                  : "bg-accent text-on-accent border-accent"
                               : "bg-surface-container border-outline-variant text-on-surface-variant"
                           }`}
                         >
@@ -435,7 +435,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
               type="button"
               disabled={loading}
               onClick={handleStep2Submit}
-              className="flex-1 flex justify-center items-center gap-2 py-3.5 px-4 rounded-2xl shadow-lg shadow-blue-500/25 font-bold text-white bg-primary hover:bg-primary/90 active:scale-95 transition-all text-sm group"
+              className="flex-1 flex justify-center items-center gap-2 py-3.5 px-4 rounded-2xl font-bold text-on-accent bg-accent hover:bg-accent/90 active:scale-95 transition-all text-sm group"
             >
               {loading ? (
                 <>
@@ -476,7 +476,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
                 onClick={() => setActiveNivelFilter(y)}
                 className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition-all ${
                   activeNivelFilter === y
-                    ? "bg-primary text-white border-primary shadow-sm"
+                    ? "bg-accent text-on-accent border-accent shadow-sm"
                     : "bg-surface-container border-outline-variant/60 text-on-surface-variant hover:bg-surface-container-high"
                 }`}
               >
@@ -527,15 +527,15 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
                               onClick={() => toggleComision(sub.id, com.id)}
                               className={`p-2 rounded-xl font-mono text-left border transition-all flex flex-col justify-between ${
                                 isEnrolled
-                                  ? "bg-primary text-white border-primary shadow-sm"
+                                  ? "bg-accent text-on-accent border-accent shadow-sm"
                                   : "bg-surface-container-lowest border-outline-variant/60 text-on-surface hover:border-primary/40"
                               }`}
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-bold text-xs">{com.nombre}</span>
-                                {isEnrolled && <Check className="w-3.5 h-3.5 text-white" />}
+                                {isEnrolled && <Check className="w-3.5 h-3.5" />}
                               </div>
-                              <span className={`text-[10px] truncate ${isEnrolled ? "text-blue-100" : "text-on-surface-variant"}`}>
+                              <span className={`text-[10px] truncate ${isEnrolled ? "text-on-accent/80" : "text-on-surface-variant"}`}>
                                 {com.aula_oficial} • {com.docente}
                               </span>
                             </button>
@@ -566,7 +566,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
               type="button"
               disabled={loading}
               onClick={handleStep3Submit}
-              className="flex-1 flex justify-center items-center gap-2 py-3.5 px-4 rounded-2xl shadow-lg shadow-blue-500/25 font-bold text-white bg-primary hover:bg-primary/90 active:scale-95 transition-all text-sm group"
+              className="flex-1 flex justify-center items-center gap-2 py-3.5 px-4 rounded-2xl font-bold text-on-accent bg-accent hover:bg-accent/90 active:scale-95 transition-all text-sm group"
             >
               {loading ? (
                 <>
@@ -625,7 +625,7 @@ export default function OnboardingForm({ googleData, planes }: { googleData: any
           <button
             type="button"
             onClick={() => router.push("/dashboard")}
-            className="w-full max-w-sm mx-auto flex justify-center items-center gap-2 py-4 px-6 rounded-2xl shadow-xl shadow-blue-500/30 font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 transition-all text-base group"
+            className="w-full max-w-sm mx-auto flex justify-center items-center gap-2 py-4 px-6 rounded-2xl font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 transition-all text-base group"
           >
             <span>Ir a mi Dashboard</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

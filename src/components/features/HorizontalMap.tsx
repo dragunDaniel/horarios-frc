@@ -301,7 +301,7 @@ export default function HorizontalMap() {
           <div className="flex items-center gap-4 sm:gap-6">
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-inner">
               <GraduationCap className="w-8 h-8 sm:w-10 sm:h-10 text-primary opacity-90" />
-              <div className="absolute -bottom-1 -right-1 bg-primary text-background font-mono text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md shadow">
+              <div className="absolute -bottom-1 -right-1 bg-accent text-on-accent font-mono text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md shadow">
                 {stats.percentAprobadas}%
               </div>
             </div>
@@ -427,7 +427,7 @@ export default function HorizontalMap() {
                   onClick={() => setStatusFilter(f.id)}
                   className={`px-3 py-1.5 font-mono text-[11px] font-bold rounded-lg transition-all whitespace-nowrap border ${
                     active
-                      ? "bg-primary text-background border-primary shadow-sm"
+                      ? "bg-accent text-on-accent border-accent shadow-sm"
                       : "bg-surface-container border-outline-variant/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-high"
                   }`}
                 >
@@ -698,7 +698,7 @@ export default function HorizontalMap() {
                   title={opt.title}
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl font-mono text-[11px] font-bold border transition-all active:scale-95 flex items-center justify-center ${
                     isCurrent
-                      ? "bg-primary text-white border-primary shadow-sm shadow-blue-500/30 scale-105"
+                      ? "bg-accent text-on-accent border-accent scale-105"
                       : `bg-surface-container border-slate-200/70 dark:border-slate-800/70 text-on-surface-variant ${opt.bg}`
                   }`}
                 >

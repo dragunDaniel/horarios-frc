@@ -1,105 +1,70 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
-@import '@fontsource/geist-sans/400.css';
-@import '@fontsource/geist-sans/500.css';
-@import '@fontsource/geist-mono/400.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Tokens: ver docs/DESIGN.md. Canales RGB para que funcionen los modificadores de opacidad (bg-accent/10). */
 @layer base {
   :root {
-    --color-background: #f8fafc;
-    --color-surface: #ffffff;
-    --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #f8fafc;
-    --color-surface-container: #f1f5f9;
-    --color-surface-container-high: #e2e8f0;
-    --color-surface-container-highest: #cbd5e1;
-    
-    --color-primary: #2563eb;
-    --color-primary-container: #dbeafe;
-    --color-on-primary: #ffffff;
-    --color-on-primary-container: #1e3a8a;
-    
-    --color-secondary: #0891b2;
-    --color-secondary-container: #cffafe;
-    --color-on-secondary: #ffffff;
-    --color-on-secondary-container: #164e63;
-    
-    --color-tertiary: #7c3aed;
-    --color-tertiary-container: #ede9fe;
-    --color-on-tertiary: #ffffff;
-    --color-on-tertiary-container: #4c1d95;
-    
-    --color-error: #dc2626;
-    --color-error-container: #fee2e2;
-    --color-on-error: #ffffff;
-    --color-on-error-container: #7f1d1d;
-    
-    --color-on-background: #0f172a;
-    --color-on-surface: #0f172a;
-    --color-on-surface-variant: #64748b;
-    --color-outline: #cbd5e1;
-    --color-outline-variant: rgba(15, 23, 42, 0.08);
-
-    --color-surface-bright: #ffffff;
-    --color-surface-dim: #e2e8f0;
-    --color-surface-variant: #e2e8f0;
-    --color-inverse-surface: #0f172a;
-    --color-inverse-on-surface: #f8fafc;
-    --color-inverse-primary: #93c5fd;
+    --canvas: 245 245 246;
+    --surface: 255 255 255;
+    --surface-2: 240 240 242;
+    --surface-3: 230 230 233;
+    --line: 228 228 231;
+    --line-strong: 207 207 212;
+    --fg: 24 24 27;
+    --fg-muted: 91 91 99;
+    --fg-subtle: 138 138 147;
+    --accent: 52 81 209;
+    --on-accent: 255 255 255;
+    --success: 30 122 70;
+    --warning: 143 91 0;
+    --danger: 196 43 43;
+    color-scheme: light;
   }
 
   .dark {
-    --color-background: #090a0f;
-    --color-surface: #0f1118;
-    --color-surface-container-lowest: #0f111a;
-    --color-surface-container-low: #131620;
-    --color-surface-container: #171b26;
-    --color-surface-container-high: #1f2433;
-    --color-surface-container-highest: #282f42;
-    
-    --color-primary: #3b82f6;
-    --color-primary-container: #1d4ed8;
-    --color-on-primary: #ffffff;
-    --color-on-primary-container: #dbeafe;
-    
-    --color-secondary: #06b6d4;
-    --color-secondary-container: #0e7490;
-    --color-on-secondary: #ffffff;
-    --color-on-secondary-container: #cffafe;
-    
-    --color-tertiary: #a855f7;
-    --color-tertiary-container: #6b21a8;
-    --color-on-tertiary: #ffffff;
-    --color-on-tertiary-container: #f3e8ff;
-    
-    --color-error: #ef4444;
-    --color-error-container: #7f1d1d;
-    --color-on-error: #ffffff;
-    --color-on-error-container: #fecaca;
-    
-    --color-on-background: #f8fafc;
-    --color-on-surface: #f8fafc;
-    --color-on-surface-variant: #94a3b8;
-    --color-outline: #334155;
-    --color-outline-variant: rgba(255, 255, 255, 0.08);
-
-    --color-surface-bright: #1e2433;
-    --color-surface-dim: #090a0f;
-    --color-surface-variant: #1f2433;
-    --color-inverse-surface: #f8fafc;
-    --color-inverse-on-surface: #090a0f;
-    --color-inverse-primary: #2563eb;
+    --canvas: 17 17 19;
+    --surface: 24 24 27;
+    --surface-2: 31 31 35;
+    --surface-3: 42 42 47;
+    --line: 44 44 49;
+    --line-strong: 61 61 68;
+    --fg: 236 236 239;
+    --fg-muted: 161 161 170;
+    --fg-subtle: 107 107 116;
+    --accent: 139 157 255;
+    --on-accent: 15 16 32;
+    --success: 92 201 138;
+    --warning: 227 176 75;
+    --danger: 240 113 113;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-background text-on-surface font-body-lg antialiased transition-colors duration-200;
+    @apply bg-canvas text-fg antialiased;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  /* Provisorio: evita el zoom automático de iOS al enfocar un campo, ahora que el zoom no está bloqueado.
+     Se borra cuando los campos usen el input base de DESIGN.md (text-base sm:text-sm). */
+  @media (max-width: 639px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -112,11 +77,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgb(var(--fg-muted) / 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: rgb(var(--fg-muted) / 0.45);
 }
 
 @layer utilities {
@@ -140,7 +105,7 @@
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 1rem);
   }
-  
+
   .pt-safe {
     padding-top: env(safe-area-inset-top, 0.5rem);
   }

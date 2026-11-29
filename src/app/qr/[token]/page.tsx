@@ -99,7 +99,7 @@ function ErrorScreen({ message }: { message: string }) {
         <XCircle className="w-12 h-12 text-error mb-4" />
         <h1 className="font-headline-sm text-2xl font-bold text-on-surface mb-2">Error de Acceso</h1>
         <p className="text-on-surface-variant mb-6">{message}</p>
-        <a href="/dashboard" className="block w-full bg-primary text-on-primary font-bold py-2 rounded-lg hover:bg-primary/90 transition-colors text-center">
+        <a href="/dashboard" className="block w-full bg-accent text-on-accent font-bold py-2 rounded-lg hover:bg-accent/90 transition-colors text-center">
           Volver al Dashboard
         </a>
       </div>

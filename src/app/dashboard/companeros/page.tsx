@@ -68,7 +68,7 @@ export default function CompanerosPage() {
         </button>
         
         <div className="mb-8 flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline-md text-2xl font-bold">
+          <div className="w-16 h-16 rounded-full bg-accent/10 text-accent flex items-center justify-center font-headline-md text-2xl font-bold">
             {friendData.amigo.nombre_visible.substring(0,2).toUpperCase()}
           </div>
           <div>
@@ -99,7 +99,7 @@ export default function CompanerosPage() {
                               <span className="font-bold text-on-surface text-sm sm:text-base">{block.materia}</span>
                               <div className="flex flex-wrap gap-2">
                                 <span className="flex items-center gap-1 text-xs sm:text-sm bg-surface-container py-1 px-2 rounded-full border border-outline-variant shrink-0"><Clock className="w-3 h-3 text-primary" /> {block.hora_inicio} - {block.hora_fin}</span>
-                                <span className="flex items-center gap-1 text-xs sm:text-sm bg-surface-container py-1 px-2 rounded-full border border-outline-variant shrink-0"><MapPin className="w-3 h-3 text-secondary" /> {block.aula_oficial}</span>
+                                <span className="flex items-center gap-1 text-xs sm:text-sm bg-surface-container py-1 px-2 rounded-full border border-outline-variant shrink-0"><MapPin className="w-3 h-3 text-fg-muted" /> {block.aula_oficial}</span>
                               </div>
                             </div>
                           ))}
@@ -184,7 +184,7 @@ export default function CompanerosPage() {
               className="bg-surface-container border border-outline-variant rounded-xl p-6 text-left hover:-translate-y-1 hover:shadow-lg transition-all group"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center font-bold text-lg group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                <div className="w-12 h-12 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold text-lg group-hover:bg-accent group-hover:text-on-accent transition-colors">
                   {friend.nombre_visible.substring(0,2).toUpperCase()}
                 </div>
                 <div>

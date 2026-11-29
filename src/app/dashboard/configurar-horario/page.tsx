@@ -280,7 +280,7 @@ export default function ConfigurarHorarioPage() {
                 onClick={() => setSelectedYear(null)}
                 className={`px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold whitespace-nowrap transition-colors border ${
                   selectedYear === null
-                    ? "bg-primary text-white border-primary shadow-sm"
+                    ? "bg-accent text-on-accent border-accent shadow-sm"
                     : "bg-white dark:bg-slate-950 text-on-surface-variant border-slate-200/80 dark:border-slate-800/80 hover:bg-surface-container-high"
                 }`}
               >
@@ -292,7 +292,7 @@ export default function ConfigurarHorarioPage() {
                   onClick={() => setSelectedYear(year)}
                   className={`px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold whitespace-nowrap transition-colors border ${
                     selectedYear === year
-                      ? "bg-primary text-white border-primary shadow-sm"
+                      ? "bg-accent text-on-accent border-accent shadow-sm"
                       : "bg-white dark:bg-slate-950 text-on-surface-variant border-slate-200/80 dark:border-slate-800/80 hover:bg-surface-container-high"
                   }`}
                 >
@@ -454,7 +454,7 @@ export default function ConfigurarHorarioPage() {
                               className={`w-full sm:w-auto px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all shrink-0 border flex items-center justify-center gap-2 ${
                                 c.isEnrolled
                                   ? "bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30 hover:bg-red-500/25"
-                                  : "bg-primary text-white border-primary hover:bg-primary/90 shadow-md shadow-blue-500/20 active:scale-95"
+                                  : "bg-accent text-on-accent border-accent hover:bg-accent/90 active:scale-95"
                               } ${loadingEnroll?.id === c.id ? "opacity-80 cursor-wait" : ""}`}
                             >
                               {loadingEnroll?.id === c.id ? (

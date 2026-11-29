@@ -143,7 +143,7 @@ export default function StudentHub() {
       {/* 1. Mobile-First Greeting Header */}
       <div className="flex items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
             {profile?.nombre_visible?.substring(0, 2).toUpperCase() || "UT"}
           </div>
           <div>
@@ -207,12 +207,12 @@ export default function StudentHub() {
                     onClick={() => setSelectedDay(d.num)}
                     className={`py-1.5 px-1 rounded-xl font-mono flex flex-col items-center justify-center transition-all border ${
                       isSelected
-                        ? "bg-primary text-white border-primary shadow-sm shadow-blue-500/20"
+                        ? "bg-accent text-on-accent border-accent"
                         : "bg-surface-container/60 border-slate-200/60 dark:border-slate-800/60 text-on-surface-variant hover:bg-surface-container-high"
                     }`}
                   >
                     <span className="text-[10px] font-bold">{d.label}</span>
-                    <span className={`text-[8px] ${isSelected ? "text-blue-100" : "opacity-60"}`}>
+                    <span className={`text-[8px] ${isSelected ? "text-on-accent/80" : "opacity-60"}`}>
                       {count > 0 ? count : "-"}
                     </span>
                   </button>

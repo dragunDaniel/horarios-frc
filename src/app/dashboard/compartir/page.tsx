@@ -95,7 +95,7 @@ function CompartirContent() {
           <button 
             onClick={() => setShowQRModal(true)}
             disabled={!qrToken || loading}
-            className={`flex-1 lg:flex-none py-3 lg:py-6 rounded-xl font-bold transition-colors flex flex-col items-center justify-center gap-2 border ${qrToken && !loading ? 'bg-primary text-background hover:bg-tertiary-container' : 'bg-surface-container-highest text-on-surface-variant/50 border-outline-variant cursor-not-allowed'}`}
+            className={`flex-1 lg:flex-none py-3 lg:py-6 rounded-xl font-bold transition-colors flex flex-col items-center justify-center gap-2 border ${qrToken && !loading ? 'bg-accent text-on-accent hover:bg-accent/90' : 'bg-surface-container-highest text-on-surface-variant/50 border-outline-variant cursor-not-allowed'}`}
           >
             {loading ? (
               <Spinner size="lg" color="text-primary" />

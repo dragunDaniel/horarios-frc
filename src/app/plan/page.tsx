@@ -39,7 +39,7 @@ export default function PublicPlanPage() {
 
           <Link
             href="/api/auth/google"
-            className="bg-primary hover:bg-primary/90 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5"
+            className="bg-accent hover:bg-accent/90 text-on-accent text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5"
           >
             <span>Iniciar Sesión</span>
             <span>→</span>

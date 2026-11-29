@@ -24,15 +24,8 @@ export default function PerfilPage() {
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    // Theme logic
-    const theme = localStorage.getItem("theme") || "dark";
-    if (theme === "dark") {
-      setIsDarkMode(true);
-      document.documentElement.classList.add("dark");
-    } else {
-      setIsDarkMode(false);
-      document.documentElement.classList.remove("dark");
-    }
+    // El tema ya lo aplicó el script de src/app/layout.tsx
+    setIsDarkMode(document.documentElement.classList.contains("dark"));
 
     // Animations logic
     const anims = localStorage.getItem("animationsEnabled");
@@ -67,13 +60,8 @@ export default function PerfilPage() {
   const toggleTheme = () => {
     const newMode = !isDarkMode;
     setIsDarkMode(newMode);
-    if (newMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    document.documentElement.classList.toggle("dark", newMode);
+    localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
   const toggleAnimations = () => {
@@ -160,7 +148,7 @@ export default function PerfilPage() {
                   <button 
                     onClick={handleSaveProfile}
                     disabled={isSaving}
-                    className="px-4 py-2 bg-primary text-background rounded font-body-sm transition-colors disabled:opacity-50 font-bold flex items-center gap-2"
+                    className="px-4 py-2 bg-accent text-on-accent rounded font-body-sm transition-colors disabled:opacity-50 font-bold flex items-center gap-2"
                   >
                     {isSaving ? (
                       <>

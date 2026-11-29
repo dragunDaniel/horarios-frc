@@ -61,11 +61,11 @@ export default function Sidebar() {
               href={item.href} 
               className={`flex items-center gap-3 py-2.5 px-3 rounded-xl transition-all duration-200 font-body-sm font-medium ${
                 isActive 
-                  ? "bg-primary text-white shadow-sm font-bold" 
+                  ? "bg-accent text-on-accent shadow-sm font-bold" 
                   : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : ""}`} />
+              <Icon className="w-4 h-4 shrink-0" />
               <span>{item.label}</span>
             </Link>
           );
@@ -78,7 +78,7 @@ export default function Sidebar() {
           href="/dashboard/perfil" 
           className={`flex items-center gap-3 py-2.5 px-3 rounded-xl transition-all duration-200 font-body-sm font-medium ${
             pathname === "/dashboard/perfil"
-              ? "bg-primary text-white shadow-sm font-bold"
+              ? "bg-accent text-on-accent shadow-sm font-bold"
               : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
           }`}
         >

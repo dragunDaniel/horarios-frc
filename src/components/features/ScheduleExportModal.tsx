@@ -552,7 +552,7 @@ export default function ScheduleExportModal({
               onClick={() => setScope("grid")}
               className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                 scope === "grid"
-                  ? "bg-primary text-white border-primary shadow-sm font-bold"
+                  ? "bg-accent text-on-accent border-accent shadow-sm font-bold"
                   : "bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800/80 text-slate-600 dark:text-slate-400"
               }`}
             >
@@ -563,7 +563,7 @@ export default function ScheduleExportModal({
               onClick={() => setScope("day")}
               className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                 scope === "day"
-                  ? "bg-primary text-white border-primary shadow-sm font-bold"
+                  ? "bg-accent text-on-accent border-accent shadow-sm font-bold"
                   : "bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800/80 text-slate-600 dark:text-slate-400"
               }`}
             >
@@ -574,7 +574,7 @@ export default function ScheduleExportModal({
               onClick={() => setScope("list")}
               className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
                 scope === "list"
-                  ? "bg-primary text-white border-primary shadow-sm font-bold"
+                  ? "bg-accent text-on-accent border-accent shadow-sm font-bold"
                   : "bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800/80 text-slate-600 dark:text-slate-400"
               }`}
             >
@@ -603,14 +603,14 @@ export default function ScheduleExportModal({
                   onClick={() => setFormat(f.id as any)}
                   className={`p-3 rounded-2xl border font-mono text-left flex flex-col justify-between transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-primary text-white border-primary shadow-md shadow-blue-500/20 scale-[1.02]"
+                      ? "bg-accent text-on-accent border-accent scale-[1.02]"
                       : "bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isSelected ? "text-white" : "text-primary"}`} />
+                  <Icon className={`w-4 h-4 ${isSelected ? "text-on-accent" : "text-accent"}`} />
                   <div className="mt-2">
                     <span className="font-bold text-xs block">{f.label}</span>
-                    <span className={`text-[9px] ${isSelected ? "text-blue-100" : "text-slate-400"}`}>{f.sub}</span>
+                    <span className={`text-[9px] ${isSelected ? "text-on-accent/80" : "text-slate-400"}`}>{f.sub}</span>
                   </div>
                 </button>
               );
@@ -633,7 +633,7 @@ export default function ScheduleExportModal({
               type="button"
               onClick={handleDownload}
               disabled={isProcessing}
-              className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold text-xs py-3 px-4 rounded-2xl shadow-md shadow-blue-500/20 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-on-accent font-bold text-xs py-3 px-4 rounded-2xl active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
             >
               {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               <span>Descargar {format.toUpperCase()}</span>
