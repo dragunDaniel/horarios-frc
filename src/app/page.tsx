@@ -1,342 +1,307 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import AnimatedBackground from "@/components/ui/AnimatedBackground";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { ChevronDown } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { 
-  Network, 
-  Calendar, 
-  ShieldCheck, 
-  ArrowRight,
-  GraduationCap,
-  ChevronDown,
-  Share2,
-  Clock,
-  Eye,
-  Target,
-  Zap,
-  TrendingUp,
-  Sparkles,
-} from "lucide-react";
-import { 
-  ScheduleGridPreview,
-  GraphInteractivePreview,
-  DayClassesPreview,
-  ShareExportPreview,
-  AcademicProgressPreview
-} from "@/components/features/LandingPreviewCards";
 
 export const runtime = "edge";
 
+// Comisiones 1K1 de primer año, primer cuatrimestre (db/seed_reales_final.sql).
+// `short` se muestra en pantallas angostas cuando el nombre no entra en la columna.
+const EXAMPLE_DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+const EXAMPLE_CLASSES: { name: string; short?: string; day: number; start: string; end: string }[] = [
+  { name: "Análisis I", day: 0, start: "08:00", end: "10:25" },
+  { name: "Álgebra", day: 0, start: "10:25", end: "12:50" },
+  { name: "Inglés I", day: 0, start: "13:15", end: "14:45" },
+  { name: "Análisis I", day: 1, start: "08:00", end: "09:30" },
+  { name: "Física I", day: 1, start: "09:40", end: "11:10" },
+  { name: "Algoritmos", short: "AED", day: 1, start: "11:20", end: "14:00" },
+  { name: "Algoritmos", short: "AED", day: 2, start: "08:00", end: "09:30" },
+  { name: "Física I", day: 2, start: "09:40", end: "12:05" },
+  { name: "Álgebra", day: 2, start: "12:05", end: "14:00" },
+  { name: "Lógica", day: 3, start: "08:00", end: "10:25" },
+  { name: "Sistemas y Procesos", short: "SPN", day: 3, start: "10:25", end: "12:50" },
+  { name: "Sistemas y Procesos", short: "SPN", day: 4, start: "08:00", end: "10:25" },
+  { name: "Lógica", day: 4, start: "10:25", end: "12:50" },
+];
+const FIRST_HOUR = 8;
+const LAST_HOUR = 15;
+// Columna de horas + cinco días. La comparten el encabezado y el cuerpo de la grilla.
+const WEEK_COLUMNS = "grid-cols-[2.75rem_repeat(5,minmax(0,1fr))]";
+
+const FEATURES: { title: string; text: ReactNode }[] = [
+  {
+    title: "Armar el horario",
+    text: "Elegís una comisión por materia y te avisa si se superpone con otra que ya tenés.",
+  },
+  {
+    title: "Ver las correlativas",
+    text: (
+      <>
+        El plan entero como grafo: qué necesitás para cursar cada materia y qué te habilita aprobarla.{" "}
+        <Link href="/plan" className="font-medium text-accent underline underline-offset-4 hover:no-underline">
+          Probalo sin cuenta
+        </Link>
+      </>
+    ),
+  },
+  {
+    title: "Seguir tu avance",
+    text: "Marcás las materias aprobadas y regulares y ves cuánto te falta, incluidos los créditos de electivas por nivel.",
+  },
+  {
+    title: "Compartir con compañeros",
+    text: "Generás un QR para que otra persona vea tu horario y tu situación. Vos ves los de quienes te compartieron el suyo.",
+  },
+  {
+    title: "Exportar tu grilla",
+    text: "La bajás en PNG, JPG o PDF para tenerla en el celular.",
+  },
+];
+
+const FAQ = [
+  {
+    question: "¿Es oficial de la UTN?",
+    answer: "No. Es un proyecto de estudiantes y no reemplaza a Autogestión ni a la información oficial de la FRC.",
+  },
+  {
+    question: "¿Necesito la contraseña de Autogestión?",
+    answer: "No te la pedimos. Entrás con tu cuenta de Google y cargás vos tus materias y tu situación.",
+  },
+  {
+    question: "¿Qué carrera y plan cubre?",
+    answer: "Ingeniería en Sistemas de Información, plan 2023. Por ahora no hay otras carreras ni planes.",
+  },
+  {
+    question: "¿De dónde salen los horarios?",
+    answer:
+      "De la publicación oficial de comisiones de la FRC. Pueden cambiar durante el cuatrimestre, así que confirmá aulas y horarios en Autogestión.",
+  },
+  {
+    question: "¿Cuesta algo?",
+    answer: "No, es gratis.",
+  },
+];
+
 export default async function Home() {
   const cookieStore = await cookies();
-  const sessionToken = cookieStore.get("session_token");
-
-  if (sessionToken?.value) {
+  if (cookieStore.get("session_token")?.value) {
     redirect("/dashboard");
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-surface flex flex-col font-sans relative overflow-x-hidden select-none">
-      {/* Animated Canvas Background */}
-      <AnimatedBackground />
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
+      >
+        Saltar al contenido
+      </a>
 
-      {/* Top Navbar */}
-      <header className="h-16 border-b border-black/[0.06] dark:border-white/[0.06] bg-surface/80 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-8 flex items-center justify-between max-w-6xl w-full mx-auto">
-        <Link href="/" className="flex items-center gap-3 group">
-          <Logo size="md" showText={true} />
-        </Link>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/plan"
-            className="flex items-center gap-1.5 text-xs font-mono font-bold text-primary hover:text-primary/80 transition-colors px-3 py-1.5 rounded-xl bg-primary/10"
-          >
-            <Network className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Ver Grafo Completo</span>
-            <span className="sm:hidden">Grafo</span>
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+          <Link href="/" className="rounded-md">
+            <Logo size="md" showText />
           </Link>
+          {/* Botones más compactos que los del contenido para que entren junto al logo en 375px. */}
+          <nav className="flex items-center gap-1 sm:gap-2">
+            <Link
+              href="/plan"
+              className="inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+            >
+              Ver el plan
+            </Link>
+            <a
+              href="/api/auth/google"
+              className="inline-flex h-10 items-center rounded-md border border-line-strong px-3 text-sm font-medium text-fg transition-colors hover:bg-surface-2"
+            >
+              Ingresar
+            </a>
+          </nav>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col items-center relative z-10">
-        
-        {/* ═══════════════════════ HERO SECTION ═══════════════════════ */}
-        <section className="flex flex-col items-center justify-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16 min-h-[calc(100svh-5rem)] flex-1 text-center">
-          {/* Status Badge */}
-          <ScrollReveal animation="fade-in" delay={100}>
-            <div className="inline-flex items-center gap-2 bg-surface-container/85 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-on-surface-variant shadow-xs mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-primary font-bold">Plan de Estudio 2023</span>
-              <span>•</span>
-              <span>UTN Facultad Regional Córdoba</span>
-            </div>
-          </ScrollReveal>
-
-          {/* Hero Title */}
-          <ScrollReveal animation="fade-up" delay={200}>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-on-surface leading-[1.12] max-w-3xl">
-              Tu plan de estudio y tus horarios en la UTN FRC,{" "}
-              <span className="text-primary bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
-                claros y organizados.
-              </span>
+      <main id="contenido" className="flex-1">
+        <section className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
+          <div>
+            <h1 className="text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+              Armá tu horario de la FRC sin que se te pisen las materias
             </h1>
-          </ScrollReveal>
-
-          {/* Subtitle — Voseo cordobés, enfocado en valor */}
-          <ScrollReveal animation="fade-up" delay={350}>
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base text-on-surface-variant max-w-2xl leading-relaxed">
-              Armá tus horarios, explorá las correlatividades del plan y seguí tu progreso académico en una sola plataforma. Diseñada por y para estudiantes de ISI en la FRC.
+            <p className="mt-5 max-w-xl text-pretty text-lg text-fg-muted">
+              Elegís una comisión por materia, ves tu semana completa y sabés qué podés cursar según tus correlativas.
+              Para Ingeniería en Sistemas, plan 2023.
             </p>
-          </ScrollReveal>
-
-          {/* Compact Inline CTAs */}
-          <ScrollReveal animation="fade-up" delay={500}>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md mx-auto">
-              {/* Google Login Button */}
-              <Link
-                href="/api/auth/google"
-                className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2.5 bg-accent hover:bg-accent/90 text-on-accent font-bold py-3.5 px-6 rounded-2xl active:scale-95 transition-all text-sm group"
-              >
-                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#FFF"></path>
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#FFF"></path>
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FFF"></path>
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#FFF"></path>
-                </svg>
-                <span>Continuar con Google</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-
-              {/* Direct Full Graph Link */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <GoogleSignIn />
               <Link
                 href="/plan"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white/90 dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface font-mono font-bold text-xs py-3.5 px-5 rounded-2xl active:scale-95 transition-all shadow-sm backdrop-blur-md"
+                className="inline-flex h-11 items-center justify-center rounded-md border border-line-strong bg-surface px-5 text-sm font-medium text-fg transition-colors hover:bg-surface-2"
               >
-                <Network className="w-4 h-4 text-primary" />
-                <span>Ver Grafo Libre</span>
+                Ver el plan sin cuenta
               </Link>
             </div>
-          </ScrollReveal>
-
-          {/* Privacy Note */}
-          <ScrollReveal animation="fade-in" delay={650}>
-            <div className="mt-4 flex items-center justify-center gap-2 font-mono text-[11px] text-on-surface-variant">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-              <span>Sin contraseñas de Autogestión · Privacidad 100% garantizada</span>
-            </div>
-          </ScrollReveal>
-
-          {/* Gentle Scroll Prompt */}
-          <div className="mt-8 sm:mt-12 flex flex-col items-center gap-1 text-on-surface-variant/60 text-[11px] font-mono select-none">
-            <span>Descubrí todo lo que podés hacer</span>
-            <ChevronDown className="w-4 h-4 animate-bounce text-primary" />
+            <p className="mt-4 text-sm text-fg-muted">
+              Entrás con tu cuenta de Google. No te pedimos la contraseña de Autogestión.
+            </p>
           </div>
+
+          <ExampleWeek />
         </section>
 
-
-        {/* ═══════════════════════ VALUE SECTIONS ═══════════════════════ */}
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-24 sm:space-y-32">
-
-          {/* ── Section 1: Armado de Horarios ── */}
-          <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" className="flex-1 order-2 lg:order-1">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-emerald-500 font-mono text-xs font-bold uppercase tracking-wider">
-                  <Calendar className="w-4 h-4" />
-                  Gestión de Horarios
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-on-surface tracking-tight leading-tight">
-                  Armá tus horarios{" "}
-                  <span className="text-emerald-500">en minutos</span>
-                </h2>
-                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-lg">
-                  Elegí tus comisiones, compará los turnos disponibles y armá tu grilla semanal sin choques de horario. Gestioná tu tiempo con eficacia y sencillez, sin planillas ni cálculos manuales.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full">
-                    <Zap className="w-3 h-3" /> Selección de comisiones
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full">
-                    <Clock className="w-3 h-3" /> Grilla semanal
-                  </span>
-                </div>
+        <Section id="que-podes-hacer" title="Qué podés hacer">
+          <dl className="grid gap-x-10 sm:grid-cols-2">
+            {FEATURES.map((feature) => (
+              <div key={feature.title} className="border-t border-line py-5">
+                <dt className="font-semibold text-fg">{feature.title}</dt>
+                <dd className="mt-1.5 text-pretty text-fg-muted">{feature.text}</dd>
               </div>
-            </ScrollReveal>
+            ))}
+          </dl>
+        </Section>
 
-            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2 w-full">
-              <ScheduleGridPreview />
-            </ScrollReveal>
-          </section>
+        <Section id="preguntas" title="Preguntas frecuentes">
+          <div className="divide-y divide-line border-y border-line">
+            {FAQ.map((item) => (
+              <details key={item.question} className="group">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-medium text-fg [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <ChevronDown
+                    aria-hidden
+                    className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="max-w-prose pb-4 text-fg-muted">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </Section>
 
-          {/* ── Section 2: Árbol de Correlatividades ── */}
-          <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" delay={150} className="flex-1 order-1 w-full">
-              <GraphInteractivePreview />
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-left" className="flex-1 order-2">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase tracking-wider">
-                  <Network className="w-4 h-4" />
-                  Árbol de Correlativas
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-on-surface tracking-tight leading-tight">
-                  Visualizá el árbol de{" "}
-                  <span className="text-primary">correlatividades</span>
-                </h2>
-                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-lg">
-                  Explorá un grafo interactivo que muestra las dependencias entre todas las materias de la carrera. Priorizá qué cursar de forma más inteligente y tomá mejores decisiones académicas.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full">
-                    <Eye className="w-3 h-3" /> Grafo interactivo
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full">
-                    <Target className="w-3 h-3" /> Búsqueda por siglas
-                  </span>
-                </div>
-                <Link
-                  href="/plan"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-primary hover:text-primary/80 transition-all group mt-2"
-                >
-                  <span>Explorar grafo sin registrarse</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </ScrollReveal>
-          </section>
-
-          {/* ── Section 3: Horarios del Día ── */}
-          <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" className="flex-1 order-2 lg:order-1">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-cyan-500 font-mono text-xs font-bold uppercase tracking-wider">
-                  <Clock className="w-4 h-4" />
-                  Tu día al instante
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-on-surface tracking-tight leading-tight">
-                  Consultá tus clases{" "}
-                  <span className="text-cyan-500">del día al instante</span>
-                </h2>
-                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-lg">
-                  Accedé a tus horarios del día de forma inmediata, con el aula y la ubicación de cada clase incluidas. Más fácil, más rápido. Sin buscar en PDFs ni planillas.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-3 py-1.5 rounded-full">
-                    <Zap className="w-3 h-3" /> Acceso inmediato
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-3 py-1.5 rounded-full">
-                    <Eye className="w-3 h-3" /> Aulas y ubicación
-                  </span>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2 w-full">
-              <DayClassesPreview />
-            </ScrollReveal>
-          </section>
-
-          {/* ── Section 4: Compartir y Exportar ── */}
-          <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" delay={150} className="flex-1 order-1 w-full">
-              <ShareExportPreview />
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-left" className="flex-1 order-2">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-purple-500 font-mono text-xs font-bold uppercase tracking-wider">
-                  <Share2 className="w-4 h-4" />
-                  Compartir y Exportar
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-on-surface tracking-tight leading-tight">
-                  Compartí tu horario y{" "}
-                  <span className="text-purple-500">tu estado académico</span>
-                </h2>
-                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-lg">
-                  Generá un código QR para que tus compañeros vean tu situación académica o tus horarios directamente en la plataforma. Exportá tu grilla a PNG, JPG o PDF y compartila por WhatsApp o redes sociales. Encontrá tiempos en común y organizá mejor el cursado con tus compañeros.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-3 py-1.5 rounded-full">
-                    <Share2 className="w-3 h-3" /> Código QR
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-3 py-1.5 rounded-full">
-                    <Clock className="w-3 h-3" /> PNG · JPG · PDF
-                  </span>
-                </div>
-              </div>
-            </ScrollReveal>
-          </section>
-
-          {/* ── Section 5: Progreso Académico ── */}
-          <section className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-            <ScrollReveal animation="fade-right" className="flex-1 order-2 lg:order-1">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-amber-500 font-mono text-xs font-bold uppercase tracking-wider">
-                  <GraduationCap className="w-4 h-4" />
-                  Progreso en la Carrera
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-on-surface tracking-tight leading-tight">
-                  Seguí tu avance{" "}
-                  <span className="text-amber-500">hacia el título</span>
-                </h2>
-                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-lg">
-                  Visualizá tu progreso en forma porcentual: materias obligatorias aprobadas, electivas completadas, créditos acumulados y cuánto te falta para recibirte. Todo claro, en un solo lugar.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-full">
-                    <TrendingUp className="w-3 h-3" /> Porcentaje de avance
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-full">
-                    <Sparkles className="w-3 h-3" /> Créditos y electivas
-                  </span>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-left" delay={150} className="flex-1 order-1 lg:order-2 w-full">
-              <AcademicProgressPreview />
-            </ScrollReveal>
-          </section>
-
-          {/* ── Final CTA ── */}
-          <ScrollReveal animation="fade-up">
-            <section className="text-center py-8 sm:py-12 space-y-5">
-              <h2 className="text-xl sm:text-3xl font-black text-on-surface tracking-tight">
-                ¿Listo para organizar tu carrera?
-              </h2>
-              <p className="text-sm text-on-surface-variant max-w-md mx-auto">
-                Ingresá con tu cuenta de Google y empezá a gestionar tu plan de estudio. O explorá las correlativas del plan sin registrarte.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <Link
-                  href="/api/auth/google"
-                  className="flex items-center justify-center gap-2.5 bg-accent hover:bg-accent/90 text-on-accent font-bold py-3.5 px-8 rounded-2xl active:scale-95 transition-all text-sm group"
-                >
-                  <span>Empezar ahora</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link
-                  href="/plan"
-                  className="flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface font-mono font-bold text-xs py-3.5 px-5 rounded-2xl active:scale-95 transition-all"
-                >
-                  <Network className="w-4 h-4 text-primary" />
-                  <span>Ver Árbol de Correlativas</span>
-                </Link>
-              </div>
-            </section>
-          </ScrollReveal>
-
-        </div>
+        <section className="border-t border-line bg-surface">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-fg">Empezá con tu cuenta de Google</h2>
+              <p className="mt-2 text-fg-muted">Cargás lo que ya aprobaste y elegís tus comisiones.</p>
+            </div>
+            <GoogleSignIn />
+          </div>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="py-6 border-t border-black/[0.06] dark:border-white/[0.06] text-center font-mono text-[11px] text-on-surface-variant bg-surface/50">
-        Horarios FRC · ISI Plan 2023 · UTN Facultad Regional Córdoba
+      <footer className="border-t border-line">
+        <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-fg-muted sm:px-8">
+          Horarios FRC. Proyecto de estudiantes, no es un sistema oficial de la UTN.
+        </p>
       </footer>
     </div>
+  );
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:py-24">
+        <h2 id={id} className="text-2xl font-semibold tracking-tight text-fg">
+          {title}
+        </h2>
+        <div className="mt-8 lg:mt-0">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function GoogleSignIn() {
+  return (
+    <a
+      href="/api/auth/google"
+      className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
+    >
+      <svg aria-hidden className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+      </svg>
+      Continuar con Google
+    </a>
+  );
+}
+
+const toMinutes = (time: string) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
+// Posición vertical (en %) de una hora dentro de la grilla de ejemplo.
+const toPercent = (minutes: number) =>
+  ((minutes - FIRST_HOUR * 60) / ((LAST_HOUR - FIRST_HOUR) * 60)) * 100;
+
+function ExampleWeek() {
+  const hours = Array.from({ length: LAST_HOUR - FIRST_HOUR }, (_, i) => FIRST_HOUR + i);
+
+  return (
+    <figure>
+      <div className="overflow-hidden rounded-lg border border-line bg-surface">
+        <div className={`grid ${WEEK_COLUMNS} border-b border-line`}>
+          <span />
+          {EXAMPLE_DAYS.map((day) => (
+            <span key={day} className="border-l border-line py-2 text-center text-xs font-medium text-fg-muted">
+              {day}
+            </span>
+          ))}
+        </div>
+
+        <div className={`relative grid h-[26rem] ${WEEK_COLUMNS} sm:h-[30rem]`}>
+          {hours.map((hour) => (
+            <div
+              key={hour}
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 border-t border-line"
+              style={{ top: `${toPercent(hour * 60)}%` }}
+            />
+          ))}
+
+          <div className="relative">
+            {hours.map((hour) => (
+              <span
+                key={hour}
+                className="absolute inset-x-0 pt-0.5 text-center text-xs tabular-nums text-fg-muted"
+                style={{ top: `${toPercent(hour * 60)}%` }}
+              >
+                {String(hour).padStart(2, "0")}
+              </span>
+            ))}
+          </div>
+
+          {EXAMPLE_DAYS.map((day, dayIndex) => (
+            <div key={day} className="relative border-l border-line">
+              {EXAMPLE_CLASSES.filter((block) => block.day === dayIndex).map((block) => {
+                const start = toMinutes(block.start);
+                const end = toMinutes(block.end);
+                return (
+                  <div
+                    key={block.start}
+                    className="absolute inset-x-0.5 overflow-hidden rounded-md border border-line-strong bg-surface-2 px-1 py-1 sm:px-1.5"
+                    // 2px menos de alto para que las clases seguidas no se toquen.
+                    style={{ top: `${toPercent(start)}%`, height: `calc(${toPercent(end) - toPercent(start)}% - 2px)` }}
+                  >
+                    <p className="text-xs font-medium leading-tight text-fg">
+                      <span className="sm:hidden">{block.short ?? block.name}</span>
+                      <span className="hidden sm:inline">{block.name}</span>
+                    </p>
+                    <p className="mt-0.5 hidden text-xs tabular-nums text-fg-muted sm:block">
+                      {block.start}–{block.end}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+      <figcaption className="mt-3 text-sm text-fg-muted">
+        Ejemplo: las comisiones 1K1 de primer año, primer cuatrimestre.
+      </figcaption>
+    </figure>
   );
 }
